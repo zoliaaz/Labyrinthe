@@ -31,7 +31,7 @@ canvas{position:fixed;inset:0;width:100vw;height:100dvh;display:block;border-rad
 .mapbar .sw.on{border-color:#fff}
 #mphint{color:#e6d9b8;font:13px system-ui;opacity:.9;text-align:center;max-width:94vw}
 #mapcv{position:static;inset:auto;display:block;flex:none;width:min(96vw,1200px);height:min(76vh,760px);border-radius:8px;background:#d9c9a0;touch-action:none;cursor:grab}
-.standalone #ebtn,.standalone #sbtn,.standalone #ed,.standalone #snd,.standalone #cre,.standalone #mworld,.standalone label:has(#mworld){display:none!important}
+.standalone #ebtn,.standalone #sbtn,.standalone #ed,.standalone #snd,.standalone #cre,.standalone #mus,.standalone #mworld,.standalone label:has(#mworld){display:none!important}
 #ed{position:fixed;left:0;right:0;bottom:0;width:100vw;max-width:none;margin:0;background:rgba(21,27,32,.92);backdrop-filter:blur(6px);border:none;border-top:1px solid #2f3a43;border-radius:0;padding:10px calc(14px + env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) calc(14px + env(safe-area-inset-left,0px));display:grid;gap:6px;color:#cfd8dc;font:13px system-ui;z-index:3}
 #ed[hidden]{display:none}
 #ed .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
@@ -54,6 +54,11 @@ canvas{position:fixed;inset:0;width:100vw;height:100dvh;display:block;border-rad
 /* ===== Éditeur de sons plein écran ===== */
 #snd{position:fixed;inset:0;background:#11161a;display:flex;flex-direction:column;z-index:6;touch-action:auto;user-select:auto;-webkit-user-select:auto;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 #snd[hidden]{display:none}
+#mus{position:fixed;inset:0;background:rgba(8,10,12,.9);display:grid;place-items:center;z-index:6;touch-action:auto;user-select:auto;-webkit-user-select:auto}
+#mus[hidden]{display:none}
+#mus [hidden]{display:none!important}
+#mus canvas{position:static;inset:auto;width:auto;height:auto;max-width:none;display:block;touch-action:none;cursor:crosshair}
+#mus .roll{overflow:auto;max-height:44vh;border:1px solid #2c353d;border-radius:8px;background:#0c1013}
 #cre{position:fixed;inset:0;background:rgba(8,10,12,.9);display:grid;place-items:center;z-index:6;touch-action:auto;user-select:auto;-webkit-user-select:auto}
 #cre[hidden]{display:none}
 #cre [hidden]{display:none!important}
@@ -151,11 +156,11 @@ canvas{position:fixed;inset:0;width:100vw;height:100dvh;display:block;border-rad
 <div id="chalkui" hidden><input id="chtxt" maxlength="14" autocomplete="off" placeholder="Mot court (vide = flèche)"><button id="chok" title="Poser la marque">Poser</button><button id="cher" title="Effacer la marque la plus proche">Effacer</button><button id="chx" title="Fermer">✕</button></div>
 <div id="mapov" hidden><div class="mapbar"><button id="mpmove" class="on" title="Déplacer la carte">✋ Main</button><button id="mppen" title="Dessiner au crayon">✎ Crayon</button><button id="mptxt" title="Écrire un mot sur la carte" hidden>Aa Texte</button><button id="mpera" title="Gomme : efface la partie du trait sous le curseur" hidden>⌫ Gomme</button><span id="mpcols" style="display:flex;gap:6px"></span><button id="mpundo" title="Annuler le dernier trait">↶ Annuler</button><button id="mpzin" title="Zoom +">＋</button><button id="mpzout" title="Zoom −">－</button><button id="mpclose" title="Fermer la carte">✕ Fermer</button></div><div id="mphint"></div><canvas id="mapcv"></canvas></div>
 <div id="ed" hidden>
-<div class="row" id="tools"><button data-t="#" title="Roche">Roche</button><button data-t="." title="Vide">Vide</button><button data-t="B" title="Mur creux cassable">Creux</button><button data-t="h" title="Salle cachée">Caché</button><button data-t="L" title="Levier (bascule, main ou caillou)">Levier</button><button data-t="K" title="Bouton (monostable/bistable, main ou caillou)">Bouton</button><button data-t="Y" title="Piston (pousse / rétracte)">Piston</button><button data-t="G" title="Porte logique ET / OU">Logique</button><button data-t="R" title="Relier : clique une source (levier, bouton, porte logique), puis sa cible">Relier</button><button data-t="S" title="Déclencheur de son au passage">Son zone</button><button data-t="M" title="Créature : insecte ou animal">Créature</button><button data-t="W" title="Mur des touches : poser les touches une par une">Touches</button><button data-t="Z" title="Écrans : nom et ambiance sonore de chaque écran">Écrans</button><button data-t="N" title="Messages à la craie : textes et tracés permanents dans le monde">Messages</button><button data-t="l" title="Placer une source de lumière">Lumière</button><button data-t="E" title="Déplacer piliers, stèle, orbes et puzzles">Éléments</button><button data-t="s" title="Point de départ du test">Départ</button><button data-t="m" title="Déplacer la vue">Main</button><button data-t="X" title="Supprimer l'élément cliqué (levier, bouton, piston, pilier, orbe, tuile, plaque, zone son, lumière)">Suppr. clic</button></div>
+<div class="row" id="tools"><button data-t="#" title="Roche">Roche</button><button data-t="." title="Vide">Vide</button><button data-t="B" title="Mur creux cassable">Creux</button><button data-t="h" title="Salle cachée">Caché</button><button data-t="C" title="Sélection : glisse un rectangle, puis copie, coupe, efface ou enregistre en motif (Ctrl+C / Ctrl+X / Ctrl+V)">Sélection</button><button data-t="T" title="Bibliothèque de motifs : pose un décor enregistré, en le pivotant ou en le retournant">Bibliothèque</button><button data-t="L" title="Levier (bascule, main ou caillou)">Levier</button><button data-t="K" title="Bouton (monostable/bistable, main ou caillou)">Bouton</button><button data-t="Y" title="Piston (pousse / rétracte)">Piston</button><button data-t="G" title="Porte logique ET / OU">Logique</button><button data-t="R" title="Relier : clique une source (levier, bouton, porte logique), puis sa cible">Relier</button><button data-t="S" title="Déclencheur de son au passage">Son zone</button><button data-t="M" title="Créature : insecte ou animal">Créature</button><button data-t="W" title="Mur des touches : poser les touches une par une">Touches</button><button data-t="Z" title="Écrans : nom et ambiance sonore de chaque écran">Écrans</button><button data-t="N" title="Messages à la craie : textes et tracés permanents dans le monde">Messages</button><button data-t="l" title="Placer une source de lumière">Lumière</button><button data-t="E" title="Déplacer piliers, stèle, orbes et puzzles">Éléments</button><button data-t="s" title="Point de départ du test">Départ</button><button data-t="m" title="Déplacer la vue">Main</button><button data-t="X" title="Supprimer l'élément cliqué (levier, bouton, piston, pilier, orbe, tuile, plaque, zone son, lumière)">Suppr. clic</button></div>
 <div id="ctx-panels">
  <div class="row ctx-box" id="mech-picker"><span style="color:#e8b04a;font-weight:600">Élément sélectionné :</span><select id="emechsel" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit"><option value="">— Aucun —</option></select><button type="button" id="efocusmech" title="Centrer la vue sur l'élément sélectionné">🎯</button><button type="button" id="edelmech" title="Supprimer l'élément sélectionné">🗑 Supprimer</button></div>
  <div class="row ctx-box" id="note-opts"><span style="color:#eef3f4;font-weight:600">Message à la craie :</span><select id="enmode" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:5px"><option value="t">Texte</option><option value="s">Tracé libre</option></select><textarea id="entxt" rows="2" maxlength="300" placeholder="Votre message… (Entrée = nouvelle ligne)" style="width:200px;background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:5px;font:inherit"></textarea><span id="encols" style="display:flex;gap:4px"></span><input type="color" id="encol" value="#eef3f4" style="width:34px;height:28px;padding:0;border:0;background:none"><label>Taille <input id="enS" type="range" min="10" max="48" value="18" style="width:70px"> <b id="enSv" style="color:#eef3f4">18</b></label><label>Inclinaison <input id="enR" type="range" min="-30" max="30" value="0" style="width:70px"> <b id="enRv" style="color:#eef3f4">0°</b></label><label><input type="checkbox" id="enG"> Lumineux (visible dans le noir)</label><button id="endel">Supprimer ce message</button><small style="color:#8a99a4">Texte : clic = poser, clic sur un message = le choisir, glisser = le déplacer. Tracé libre : maintenez et dessinez. « Suppr. clic » retire un message ou un tracé. Les messages sont permanents : le joueur ne peut pas les effacer.</small></div>
- <div class="row ctx-box" id="scr-opts"><span style="color:#7ec4e8;font-weight:600">Écran <b id="zname">—</b> :</span><label>Nom <input id="znm" type="text" maxlength="30" style="width:120px;background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:5px"></label><label>Ambiance <select id="zamb" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:5px"></select></label><label>Toutes les <input id="ziv" type="range" min="1" max="20" value="4" style="width:80px"> <b id="zivv" style="color:#7ec4e8">4 s</b></label><label>Volume <input id="zvol" type="range" min="0" max="100" value="50" style="width:70px"> <b id="zvolv" style="color:#7ec4e8">50%</b></label><label><input type="checkbox" id="zgrid"> Grille d’écrans</label><span style="color:#8a99a4">Taille d’un écran :</span><input id="zsw" type="number" min="8" max="128" style="width:58px;background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:5px"><span>×</span><input id="zsh" type="number" min="6" max="96" style="width:58px;background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:5px"><button id="zsap">Appliquer</button><small style="color:#8a99a4">Clic = choisir un écran. Seuls l’écran du joueur et ses voisins sont chargés et actifs.</small></div>
+ <div class="row ctx-box" id="scr-opts"><span style="color:#7ec4e8;font-weight:600">Écran <b id="zname">—</b> :</span><label>Nom <input id="znm" type="text" maxlength="30" style="width:120px;background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:5px"></label><label>Ambiance <select id="zamb" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:5px"></select></label><label>Toutes les <input id="ziv" type="range" min="1" max="20" value="4" style="width:80px"> <b id="zivv" style="color:#7ec4e8">4 s</b></label><label>Volume <input id="zvol" type="range" min="0" max="100" value="50" style="width:70px"> <b id="zvolv" style="color:#7ec4e8">50%</b></label><label>Musique <select id="zmus" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:5px"></select></label><label>Vol. <input id="zmv" type="range" min="0" max="100" value="100" style="width:64px"> <b id="zmvv" style="color:#7ec4e8">100%</b></label><button id="zmplay" title="Écouter">▶</button><label>Musique par défaut du monde <select id="zmdef" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:5px"></select></label><button id="zmed">♫ Éditeur de musique…</button><label><input type="checkbox" id="zgrid"> Grille d’écrans</label><span style="color:#8a99a4">Taille d’un écran :</span><input id="zsw" type="number" min="8" max="128" style="width:58px;background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:5px"><span>×</span><input id="zsh" type="number" min="6" max="96" style="width:58px;background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:5px"><button id="zsap">Appliquer</button><small style="color:#8a99a4">Clic = choisir un écran. Seuls l’écran du joueur et ses voisins sont chargés et actifs.</small></div>
  <div class="row ctx-box" id="keys-opts"><span style="color:#cfd8dc;font-weight:600">Touche du mur :</span><label>Action <select id="ekact" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:5px"></select></label><label style="flex-direction:row;display:flex;gap:6px;align-items:center"><input type="checkbox" id="ekw"> Touche large</label><label style="flex-direction:row;display:flex;gap:6px;align-items:center"><input type="checkbox" id="eku"> ??? tant que non débloquée</label><button id="ekdel">Supprimer cette touche</button><button id="ekreset">Mur d’origine</button><small style="color:#8a99a4">Clic = poser une touche · clic sur une touche = la choisir, glisser = la déplacer · « Suppr. clic » = retirer.</small></div>
  <div class="row ctx-box" id="mon-opts"><span style="color:#d86f8c;font-weight:600">Créature :</span><label>Type <select id="emkind" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:5px"></select></label><button id="emedit" style="background:#222b33;color:#dfe8ec;border:1px solid #3a4650;border-radius:8px;padding:5px 10px;cursor:pointer">✎ Créatures…</button><label>Ouïe <input id="emrad" type="range" min="80" max="520" value="260" style="width:80px"> <b id="emradv" style="color:#d86f8c">260</b></label><label>Vitesse <input id="emspd" type="range" min="50" max="200" value="100" style="width:70px"> <b id="emspdv" style="color:#d86f8c">100%</b></label><label style="display:flex;gap:4px;align-items:center"><input type="checkbox" id="emng"> Ne tombe pas des plateformes (sol)</label><label>Zone <input id="emzone" type="range" min="0" max="600" value="0" style="width:80px"> <b id="emzonev" style="color:#d86f8c">libre</b></label><small style="color:#8a99a4">Clic = poser, clic sur une créature = la retirer. Elle est aveugle : elle réagit aux coups, aux pierres et à la ruée. Une pierre ou une ruée l’assomme.</small></div>
  <div class="row ctx-box" id="lever-opts"><span style="color:#e8b04a;font-weight:600">Levier :</span><label>Sens <select id="elside" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit"><option value="left">Penche à gauche ↙</option><option value="right">Penche à droite ↘</option></select></label><label>Caillou <select id="elstone" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit"><option value="tilt">Côté d'inclinaison (défaut)</option><option value="any">Tous côtés</option><option value="none">Jamais</option></select></label><label>Action <select id="eltarget" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit"><option value="piston">Piston</option><option value="wall">Mur cassable</option><option value="gate">Porte</option><option value="light">Lumière</option><option value="logic">→ Porte logique</option></select></label><select id="elpistonid" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit"></select><label>Usage <select id="elonce" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit"><option value="">Illimité</option><option value="1">Unique (reste actif)</option></select></label><label><input type="checkbox" id="elstart"> Actif au départ</label><span style="color:#8a99a4">+<b id="elmore" style="color:#6fd49a">0</b> cible(s)</span><button type="button" id="elmoreclr" title="Retirer les cibles supplémentaires">Vider</button></div>
@@ -166,10 +171,12 @@ canvas{position:fixed;inset:0;width:100vw;height:100dvh;display:block;border-rad
  <div class="row ctx-box" id="pillar-opts"><span style="color:#c9d3da;font-weight:600">Pilier :</span><span id="epstat" style="color:#cfd8dc"></span><label><input type="checkbox" id="epstart"> Allumé au départ</label><label>Usage <select id="eponce" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit"><option value="">Bascule (allumé / éteint)</option><option value="1">Une seule fois (reste allumé)</option></select></label><span style="color:#8a99a4">+<b id="epmore" style="color:#c9d3da">0</b> cible(s)</span><button type="button" id="epunlink" title="Retirer tous les liens de ce pilier">Délier</button><small style="color:#8a99a4">Outil Relier : clique ce pilier, puis la cible (piston, porte, mur cassable, lumière, porte logique). Alt + clic = ajouter une cible. Un pilier relié ne fait plus partie de l’énigme d’origine.</small></div>
  <div class="row ctx-box" id="trg-opts"><span style="color:#7ec4e8;font-weight:600">Son zone :</span><label>Son <select id="etrsnd" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit"></select></label><label>Déclenchement <select id="etrmode" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit"><option value="repeat">À chaque passage</option><option value="once">1 fois</option></select></label><label>Déclenche <select id="etrwho" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit"><option value="p">Personnage</option><option value="s">Caillou</option><option value="ps">Personnage ou caillou</option></select></label><label>Rayon <input id="etrrad" type="range" min="16" max="120" value="36" style="width:70px"><b id="etrradv" style="color:#7ec4e8">36</b></label></div>
  <div class="row ctx-box" id="light-opts"><span style="color:#f5dc96;font-weight:600">Lumière :</span><label>Couleur <input type="color" id="elcol" value="#f5dc96" style="width:32px;height:26px;padding:0;border:none;background:none;cursor:pointer"></label><label>Rayon <input id="elrad" type="range" min="60" max="360" value="180" style="width:80px"><b id="elradv" style="color:#f5dc96">180</b></label><label>Angle <input id="elang" type="range" min="20" max="360" value="360" style="width:80px"><b id="elangv" style="color:#f5dc96">360°</b></label><label>Orientation <input id="eldir" type="range" min="0" max="355" step="5" value="90" style="width:80px"><b id="eldirv" style="color:#f5dc96">90°</b></label><label>Intensité <input id="elgain" type="range" min="10" max="100" value="90" style="width:70px"><b id="elgainv" style="color:#f5dc96">90%</b></label><label><input type="checkbox" id="elshadow" checked> La roche bloque la lumière</label><label>Ambiance <input id="elight" type="range" min="20" max="200" value="100" style="width:70px"><b id="elightv" style="color:#e8b04a">100%</b></label><label><input type="checkbox" id="elctl"> Commandée (éteinte au début)</label><small style="color:#8a99a4">Clic = poser · clic sur une lampe = la sélectionner (réglages, glisser pour la déplacer) · Supprimer pour la retirer. Orientation : 0° = droite, 90° = bas. Relie-la avec l'outil Relier.</small></div>
- <div class="row ctx-box" id="style-opts"><span style="color:#cfd8dc;font-weight:600">Style bloc :</span><select id="ebstyle" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit"><option value="default">Roche (défaut)</option><option value="snow">Neige</option><option value="moss">Mousse</option><option value="veg">Végétation</option><option value="custom">Couleur…</option></select><input type="color" id="ebcol" value="#5b7c99" title="Couleur personnalisée" style="width:32px;height:26px;padding:0;border:none;background:none;cursor:pointer"></div>
+ <div class="row ctx-box" id="sel-opts"><span style="color:#7ec4e8;font-weight:600">Sélection :</span><span id="selinfo" style="color:#cfd8dc">Glisse pour sélectionner une zone</span><button type="button" id="selcopy" title="Ctrl+C">Copier</button><button type="button" id="selcut" title="Ctrl+X">Couper</button><button type="button" id="selclr" title="Suppr">Effacer</button><input type="text" id="selname" maxlength="30" placeholder="Nom du motif (facultatif)" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit;width:150px"><input type="text" id="selcat" list="motcats" maxlength="24" placeholder="Catégorie (facultatif)" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit;width:130px"><datalist id="motcats"></datalist><button type="button" id="selsave">★ Enregistrer en motif</button><button type="button" id="selpaste" title="Ctrl+V">Coller</button><small style="color:#8a99a4">Copie le terrain (roche, vide, creux, salles cachées) avec ses textures. Les leviers, pistons, lumières et portes ne sont pas copiés. Échap = annuler la sélection.</small></div>
+ <div class="row ctx-box" id="mot-opts"><span style="color:#e8b04a;font-weight:600">Bibliothèque :</span><div id="motlib" style="flex:1 1 100%;max-height:210px;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:2px"></div><button type="button" id="mtfold" title="Replier toutes les catégories">▸ Tout replier</button><button type="button" id="mtunfold" title="Déplier toutes les catégories">▾ Tout déplier</button><button type="button" id="mtrot" title="Pivoter de 90°">↻ Pivoter</button><button type="button" id="mtfh" title="Miroir gauche/droite">↔</button><button type="button" id="mtfv" title="Miroir haut/bas">↕</button><label><input type="checkbox" id="mtvoid"> Vide inclus</label><label>Texture <select id="mttex" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit"><option value="tile">celle du motif</option><option value="current">celle choisie (Style bloc)</option></select></label><input type="text" id="mtname" maxlength="30" placeholder="Nom du motif" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit;width:150px"><input type="text" id="mtcat" list="motcats" maxlength="24" placeholder="Catégorie" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit;width:130px"><button type="button" id="mtrn" title="Applique le nom et la catégorie saisis au motif sélectionné (catégorie vide = sans catégorie)">✔ Appliquer nom et catégorie</button><button type="button" id="mtdel">🗑 Supprimer</button><button type="button" id="mtexp" title="Enregistre la bibliothèque et la palette de textures dans un fichier à partager">⬇ Exporter</button><button type="button" id="mtimp" title="Ajoute les motifs et textures d'un fichier à ta bibliothèque">⬆ Importer</button><input type="file" id="mtfile" accept=".json,application/json" hidden><small style="color:#8a99a4">Clique un motif puis clique sur la carte pour le poser (autant de fois que voulu). « Vide inclus » : les cases vides du motif effacent aussi le terrain. Échap = lâcher le motif.</small></div>
+ <div class="row ctx-box" id="style-opts"><span style="color:#cfd8dc;font-weight:600">Style bloc :</span><select id="ebstyle" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit"><option value="default">Roche (défaut)</option><option value="snow">Neige</option><option value="moss">Mousse</option><option value="veg">Végétation</option><option value="custom">Couleur…</option></select><input type="color" id="ebcol" value="#5b7c99" title="Couleur personnalisée" style="width:32px;height:26px;padding:0;border:none;background:none;cursor:pointer"><button type="button" id="ebpip" title="Pipette : clique un bloc pour copier son style">💧 Pipette</button><button type="button" id="ebtexsave" title="Enregistrer cette couleur dans la palette de textures">＋ Enregistrer</button><span id="ebtex" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"></span></div>
  <div class="row ctx-box" id="ent-opts"><span style="color:#7ec4e8;font-weight:600">Poser / Déplacer :</span><select id="eentplace" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit"><option value="">✋ Déplacer seulement</option><option value="pillar">Pilier</option><option value="orb_dj">Orbe pouvoir : Double saut</option><option value="orb_dash">Orbe pouvoir : Ruée</option><option value="orb_st">Orbe pouvoir : Pierre</option><option value="orb_L">Orbe pouvoir : Lumière</option><option value="orb_map">Objet : Carte (papier)</option><option value="orb_pencil">Objet : Crayon</option><option value="orb_pencil2">Objet : Crayons de couleur</option><option value="orb_chalk">Objet : Craie</option><option value="orb_eraser">Objet : Gomme (effacer sur la carte)</option><option value="orb_compass">Objet : Boussole (position sur la carte)</option><option value="checkpoint">Point de contrôle</option><option value="stone">Caillou posé</option><option value="breakwall">Mur cassable (bloc)</option><option value="gate">Porte (bloc)</option><option value="fistwall">Mur au poing (bloc, 3 coups)</option><option value="steleBox">Stèle séquence</option><option value="pillarBox">Indice piliers</option><option value="tile">Tuile puzzle</option><option value="plate">Plaque note</option></select><small style="color:#8a99a4">Choisis un élément puis clique sur la carte pour le poser · glisse un élément pour le déplacer</small><select id="eentsel" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit"></select><button type="button" id="edelent" title="Supprimer l'élément sélectionné">🗑</button><label>Mode <select id="epuzmode" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit"><option value="normal">Normal</option><option value="strict">Strict (reset à l'erreur)</option><option value="timed">Chrono (14s)</option></select></label><label>Détours <input id="epuzshuf" type="range" min="1" max="8" value="4" style="width:55px"><b id="epuzshufv" style="color:#7ec4e8">4</b></label></div>
 </div>
-<div class="row" id="brush-row"><button id="eshape" title="Forme du pinceau : Rond / Carré">●</button><label><input type="checkbox" id="etags" checked> Repères</label><label>Pinceau <input id="esz" type="range" min="0" max="16" value="4"></label><button id="eun" title="Annuler">↶</button><button id="etest" title="Tester">▶</button><button id="esave" title="Sauvegarder ce monde">💾 Sauvegarder</button><button id="ehtml" title="Générer un fichier HTML autonome jouable sans éditeur">📦 HTML jouable</button><button id="eexp" title="Exporter le monde (fichier .json)">⤓</button><button id="eimp" title="Importer un monde (.json ou HTML jouable)">⤒</button><input id="efile" type="file" accept=".json,.html,.htm,application/json,text/html" hidden><button id="edef" title="Niveau d'origine">⟲</button><button id="esnd" title="Éditeur de sons">♪</button><button id="eout" title="Quitter">✕</button></div>
+<div class="row" id="brush-row"><button id="eshape" title="Forme du pinceau : Rond / Carré">●</button><label><input type="checkbox" id="etags" checked> Repères</label><label>Pinceau <input id="esz" type="range" min="0" max="16" value="4"></label><button id="eun" title="Annuler">↶</button><button id="etest" title="Tester">▶</button><button id="esave" title="Sauvegarder ce monde">💾 Sauvegarder</button><button id="ehtml" title="Générer un fichier HTML autonome jouable sans éditeur">📦 HTML jouable</button><button id="eexp" title="Exporter le monde (fichier .json)">⤓</button><button id="eimp" title="Importer un monde (.json ou HTML jouable)">⤒</button><input id="efile" type="file" accept=".json,.html,.htm,application/json,text/html" hidden><button id="edef" title="Niveau d'origine">⟲</button><button id="emus" title="Éditeur de musique">♫</button><button id="esnd" title="Éditeur de sons">♪</button><button id="eout" title="Quitter">✕</button></div>
 <div class="row" id="world-opts"><label><input type="checkbox" id="ekeys" checked> Afficher les touches</label><label>Luminosité du monde <input id="ewl" type="range" min="20" max="200" value="100" style="width:90px"> <b id="ewlv" style="color:#e8b04a">100%</b></label><button id="efit" title="Dézoomer pour voir le monde entier">Tout voir</button><span style="color:#8a99a4">Taille du monde :</span><input id="eww" type="number" min="128" max="640" style="width:66px;background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 6px;font:inherit"><span>×</span><input id="ehh" type="number" min="36" max="192" style="width:62px;background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 6px;font:inherit"><button id="ewap">Appliquer</button><button data-ws="128,36" title="Taille d'origine">×1</button><button data-ws="256,72" title="4 fois la surface">×4</button><button data-ws="384,108" title="9 fois la surface">×9</button><button data-ws="448,128" title="Environ 12 fois la surface">×12</button><small id="ewinfo" style="color:#8a99a4"></small></div>
 <div class="row"><label style="display:flex;align-items:center;gap:6px;flex:1;min-width:180px">Monde <select id="eworld" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:5px 8px;font:inherit;flex:1"></select></label><button id="edelw" title="Supprimer ce monde sauvegardé" style="color:#eb9ca9;border-color:#6b3540">🗑</button><span id="emsg" style="color:#74d6a8;font-size:12px"></span></div>
 <textarea id="edt" hidden rows="3" placeholder="Niveau exporté / à importer"></textarea>
@@ -182,6 +189,7 @@ canvas{position:fixed;inset:0;width:100vw;height:100dvh;display:block;border-rad
  <small id="msaveinfo" style="color:#8a99a4"></small>
 <label>Volume général<input id="vg" type="range" min="0" max="100"></label>
 <label>Volume des coups (toquer)<input id="vk" type="range" min="0" max="100"></label>
+<label>Volume de la musique<input id="vm" type="range" min="0" max="100"></label>
 <label>Luminosité (ta préférence)<input id="vl" type="range" min="20" max="200"></label>
 <small style="color:#8a99a4">Cliquez sur un bouton, puis appuyez sur une touche <b>ou un bouton de la souris</b> (clic gauche, droit, molette, boutons latéraux).</small>
 <div id="keys"></div>
@@ -189,6 +197,18 @@ canvas{position:fixed;inset:0;width:100vw;height:100dvh;display:block;border-rad
 </div></div>
 
 <!-- ===== Éditeur de sons à 3 colonnes ===== -->
+<div id="mus" hidden><div class="box wide2">
+<div class="stick"><div class="row"><select id="musel"></select><button id="munew" class="primary">+ Nouvelle</button><button id="mudup">⧉ Copier</button><button id="mudel" class="danger">Supprimer</button><button id="muclose" aria-label="Fermer">✕</button></div>
+<div class="row"><small>Bibliothèque :</small><button id="muexp">⤓ Sauvegarder (.json)</button><button id="muexp1">⤓ Ce morceau</button><button id="muimp">⤒ Charger (.json)</button><label style="color:#9fb0ba;font:12px system-ui"><input type="checkbox" id="murepl"> Remplacer toute la bibliothèque (sinon : ajouter)</label><input id="mufile" type="file" accept=".json,application/json" hidden></div><small id="mustatus"></small></div>
+<div id="mubody" style="display:grid;gap:10px">
+<div class="row"><label style="flex:2;min-width:150px"><span>Nom</span><input type="text" id="muname" maxlength="40"></label><label style="min-width:130px"><span>Tempo <b id="mubpmv"></b></span><input type="range" id="mubpm" min="50" max="200"></label><label><span>Longueur</span><select id="musteps"><option value="16">1 mesure</option><option value="32">2 mesures</option><option value="48">3 mesures</option><option value="64">4 mesures</option></select></label><label><span>Gamme</span><select id="muscale"></select></label><label><span>Note de base</span><select id="muroot"></select></label><label style="flex-direction:row;display:flex;gap:6px;align-items:center"><input type="checkbox" id="mulock"> Notes de la gamme seulement</label></div>
+<div class="row"><label style="min-width:170px"><span>Réverbération de grotte <b id="murvv"></b></span><input type="range" id="murv" min="0" max="100"></label><label style="min-width:170px"><span>Écho <b id="mudlv"></b></span><input type="range" id="mudl" min="0" max="80"></label></div>
+<div class="row" id="muchs"></div>
+<div class="row" id="muchopts"><label id="muwl"><span>Instrument</span><select id="muw"></select></label><label style="min-width:110px"><span>Volume <b id="muvv"></b></span><input type="range" id="muv" min="0" max="100"></label><label style="flex-direction:row;display:flex;gap:6px;align-items:center"><input type="checkbox" id="mum"> Muet</label><label class="muenv" style="min-width:100px"><span>Attaque <b id="muav"></b></span><input type="range" id="mua" min="0" max="30"></label><label class="muenv" style="min-width:100px"><span>Relâche <b id="murr"></b></span><input type="range" id="mur" min="3" max="150"></label><label class="muenv" style="min-width:100px"><span>Filtre <b id="mufv"></b></span><input type="range" id="muf" min="0" max="100"></label><label id="muoct"><span>Fenêtre</span><span style="display:flex;gap:4px"><button id="muoctd">▼ octave</button><button id="muoctu">▲ octave</button></span></label><label><span>Longueur des notes</span><select id="mulen"><option value="1">1 pas</option><option value="2">2 pas</option><option value="4" selected>4 pas</option><option value="8">8 pas</option></select></label></div>
+<div class="roll" id="muroll"><canvas id="mucv"></canvas></div>
+<div class="row"><button id="muplay" class="primary">▶ Écouter</button><button id="mustop">■ Stop</button><button id="muundo">↶ Annuler</button><button id="muhasard">🎲 Hasard (ce canal)</button><button id="muclr">Vider ce canal</button><small>Clic = poser une note (glisser = la rallonger) · clic sur une note ou clic droit = la retirer · clic sur le nom d’une note = l’écouter.</small></div>
+</div><div id="muempty" hidden><small>Aucune musique pour l’instant. Cliquez sur « + Nouvelle » : un morceau est généré, à vous de le modifier.</small></div>
+</div></div>
 <div id="cre" hidden><div class="box wide2">
 <div class="stick"><div class="row"><select id="crsel"></select><button id="crnew" class="primary">+ Nouvelle</button><button id="crdup">⧉ Copier</button><button id="crdel" class="danger">Supprimer</button><button id="crclose" aria-label="Fermer">✕</button></div>
 <div class="row"><small>Partir d’un modèle :</small><button id="crmodb">Scarabée</button><button id="crmodt">Chauve-souris</button><button id="crmodl">Luciole</button></div>
@@ -450,7 +470,7 @@ let CPS=[],CP=null,RSH=0,START={x:336,y:981},chOn=0,chMode='chalk',LOGICS=[],DRA
 
 // ===== Créatures : scarabée aveugle (insecte) et chauve-souris (animal) =====
 const inField=e=>{const t=e.target;return !!t&&(t.tagName==='TEXTAREA'||(t.tagName==='INPUT'&&!['range','checkbox','button','color'].includes(t.type)))};
-let MSGS=[],GLOG=new Map(),SAVE_AUTO=ld('echoAutoSave',true)!==false,SCR={w:32,h:18},SCREENS={},pScr=[0,0],ambT=0,ambKey='',UL=Math.max(.2,Math.min(2,+ld('echoUL',1)||1)),MONS=[],SHOWKEYS=true,hasCompass=0,hasEraser=0,FIST=new Set(),LC=null,LPC=new Map(),KEYS=[],PT=11;
+let MSGS=[],GLOG=new Map(),SAVE_AUTO=ld('echoAutoSave',true)!==false,SCR={w:32,h:18},SCREENS={},pScr=[0,0],ambT=0,ambKey='',UL=Math.max(.2,Math.min(2,+ld('echoUL',1)||1)),MONS=[],SHOWKEYS=true,hasCompass=0,hasEraser=0,FIST=new Set(),TLIB=null,TEXL=null,LC=null,LPC=new Map(),KEYS=[],PT=11;
 const KLg=k=>({ArrowLeft:'←',ArrowRight:'→',ArrowUp:'↑',ArrowDown:'↓',' ':'Esp',Enter:'⏎',Shift:'⇧',Mouse0:'ClG',Mouse1:'ClM',Mouse2:'ClD',Mouse3:'S4',Mouse4:'S5'}[k]||String(k).toUpperCase());
 // ===== Messages à la craie (permanents, posés dans l'éditeur) =====
 const NOTE_FONT='"Segoe Script","Bradley Hand","Brush Script MT","Lucida Handwriting",cursive',NCTX=document.createElement('canvas').getContext('2d');
@@ -465,10 +485,62 @@ function noteAt(wx,wy,mode){for(let q=MSGS.length-1;q>=0;q--){const n=MSGS[q];
  if(n.k==='t'){if(mode==='s')continue;const b=noteBox(n);if(wx>=b[0]&&wx<=b[2]&&wy>=b[1]&&wy<=b[3])return q}
  else if(n.p&&n.p.length>1){for(let i=1;i<n.p.length;i++){const a=n.p[i-1],c=n.p[i],dx=c[0]-a[0],dy=c[1]-a[1],l2=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((wx-a[0])*dx+(wy-a[1])*dy)/l2));if(Math.hypot(wx-(a[0]+t*dx),wy-(a[1]+t*dy))<8+n.w)return q}}}return -1}
 function drawNoteSel(){if(!edit||ed.tool!=='N')return;const n=MSGS[ed.nSel];if(!n||n.k!=='t')return;const b=noteBox(n);x.save();x.setLineDash([5/ed.zoom,4/ed.zoom]);x.lineWidth=1.5/ed.zoom;x.strokeStyle='#e8b04a';x.strokeRect(b[0],b[1],b[2]-b[0],b[3]-b[1]);x.restore()}
+// ===== Musique synthétisée (une musique par écran) =====
+const clampN=(v,a,b)=>Math.max(a,Math.min(b,v));
+const MSC={chrom:['Chromatique',[0,1,2,3,4,5,6,7,8,9,10,11]],maj:['Majeure',[0,2,4,5,7,9,11]],min:['Mineure',[0,2,3,5,7,8,10]],pmin:['Pentatonique mineure',[0,3,5,7,10]],pmaj:['Pentatonique majeure',[0,2,4,7,9]],blues:['Blues',[0,3,5,6,7,10]],dor:['Dorienne (mystérieuse)',[0,2,3,5,7,9,10]],phr:['Phrygienne (sombre)',[0,1,3,5,7,8,10]],hmin:['Mineure harmonique',[0,2,3,5,7,8,11]],whole:['Tons entiers (onirique)',[0,2,4,6,8,10]]};
+const MNAME=['Do','Do♯','Ré','Ré♯','Mi','Fa','Fa♯','Sol','Sol♯','La','La♯','Si'];
+const MWAVES={square:'Carrée (8 bits)',pulse:'Impulsion fine',sawtooth:'Dent de scie',triangle:'Triangle',sine:'Sinus (doux)'};
+const MDRUMS=['Grosse caisse','Caisse claire','Charley','Tom'];
+let MTRACKS=EMB?{}:ld('echoMusic',{}),MUSDEF='',musCur=null,musKey='\0',MMG=null,PW25=null;
+vol.m=clampN(+ld('echoVm',.5),0,1);
+const mfreq=m=>440*Math.pow(2,(m-69)/12);
+const mkTrack=q=>{const t={id:q.id||('mu_'+Date.now().toString(36)+Math.random().toString(36).slice(2,4)),name:String(q.name||'Musique').slice(0,40),bpm:clampN(+q.bpm||96,50,220),steps:[16,32,48,64].includes(q.steps)?q.steps:32,scale:MSC[q.scale]?q.scale:'min',root:clampN(q.root==null?9:q.root|0,0,11),lock:q.lock!==false,rv:clampN(q.rv==null?.35:+q.rv,0,1),dl:clampN(+q.dl||0,0,.8),ch:[]};
+ const D=[['Mélodie','square',.35],['Harmonie','triangle',.3],['Basse','triangle',.45],['Percussions','drum',.5]];
+ D.forEach((d,i)=>{const c=(q.ch&&q.ch[i])||{},w=i===3?'drum':(MWAVES[c.w]?c.w:d[1]);t.ch.push({n:d[0],w,v:clampN(c.v==null?d[2]:+c.v,0,1),m:c.m?1:0,a:clampN(c.a==null?.01:+c.a,0,.3),r:clampN(c.r==null?.25:+c.r,.03,1.5),f:clampN(+c.f||0,0,8000),notes:Array.isArray(c.notes)?c.notes.slice(0,700).map(a=>[a[0]|0,a[1]|0,Math.max(1,a[2]|0)]):[]})});
+ return t};
+const musIndex=t=>t.ch.map(c=>{const m=new Map();c.notes.forEach(n=>{let l=m.get(n[0]);if(!l){l=[];m.set(n[0],l)}l.push(n)});return m});
+function musMaster(a){if(!MMG||MMG.context!==a){MMG=a.createGain();MMG.connect(a.destination)}MMG.gain.value=vol.m;return MMG}
+function pulseWave(a){if(!PW25||PW25.ac!==a){const N=40,re=new Float32Array(N),im=new Float32Array(N);for(let n=1;n<N;n++)re[n]=2/(n*Math.PI)*Math.sin(n*Math.PI*.25);PW25={ac:a,w:a.createPeriodicWave(re,im)}}return PW25.w}
+function musDrum(a,dest,row,when,v){const pk=Math.max(.001,v*.45),env=(g,p,d)=>{g.gain.setValueAtTime(p,when);g.gain.exponentialRampToValueAtTime(.0001,when+d)};
+ if(row===0||row===3){const o=a.createOscillator(),g=a.createGain(),f0=row===0?150:230,f1=row===0?42:110,d=row===0?.22:.24;o.type='sine';o.frequency.setValueAtTime(f0,when);o.frequency.exponentialRampToValueAtTime(f1,when+d*.6);env(g,pk,d);o.connect(g);g.connect(dest);o.start(when);o.stop(when+d+.05)}
+ else{const s=a.createBufferSource(),g=a.createGain(),f=a.createBiquadFilter();s.buffer=noiseB(a);s.loop=true;f.type=row===1?'bandpass':'highpass';f.frequency.value=row===1?1800:7000;f.Q.value=row===1?.9:.7;env(g,row===1?pk*.9:pk*.6,row===1?.14:.05);s.connect(f);f.connect(g);g.connect(dest);s.start(when,Math.random()*.4);s.stop(when+.2)}}
+function musNote(a,dest,c,n,when,bpm){
+ if(c.w==='drum'){musDrum(a,dest,n[1],when,c.v);return}
+ const dur=Math.max(.05,n[2]*60/bpm/4),A=Math.max(.003,c.a),R=Math.max(.03,c.r),end=when+dur,t1=when+Math.min(A,dur*.8),pk=Math.max(.001,c.v*.3),o=a.createOscillator(),g=a.createGain();
+ if(c.w==='pulse')o.setPeriodicWave(pulseWave(a));else o.type=c.w;
+ o.frequency.setValueAtTime(mfreq(n[1]),when);
+ g.gain.setValueAtTime(.0001,when);g.gain.linearRampToValueAtTime(pk,t1);g.gain.setValueAtTime(pk,Math.max(t1,end));g.gain.exponentialRampToValueAtTime(.0001,end+R);
+ let out=o;if(c.f>0){const f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=c.f;f.Q.value=1.2;o.connect(f);out=f}
+ out.connect(g);g.connect(dest);o.start(when);o.stop(end+R+.05)}
+function musSched(P,until){const a=P.a,t=P.t;let g=0;while(P.next<until&&g++<4096){const s=P.step%t.steps;t.ch.forEach((c,i)=>{if(c.m)return;const l=P.idx[i].get(s);if(l)l.forEach(n=>musNote(a,P.out,c,n,P.next,t.bpm))});P.next+=60/t.bpm/4;P.step++}}
+function musPlay(t,vmul,fade){const a=ctx();try{a.resume()}catch(_){}
+ const P={t,a,tg:a.createGain(),out:a.createGain(),timer:0,step:0,on:1,next:a.currentTime+.1,t0:a.currentTime+.1,idx:musIndex(t)};
+ P.tg.gain.value=.0001;P.out.connect(P.tg);
+ if(t.rv>0){const c=a.createConvolver(),w=a.createGain();c.buffer=impulse(a,2.4);w.gain.value=t.rv;P.out.connect(c);c.connect(w);w.connect(P.tg)}
+ if(t.dl>0){const e=a.createDelay(1),f=a.createGain(),w=a.createGain();e.delayTime.value=Math.min(.95,60/t.bpm*.75);f.gain.value=.38;w.gain.value=t.dl;P.out.connect(e);e.connect(f);f.connect(e);e.connect(w);w.connect(P.tg)}
+ P.tg.connect(musMaster(a));P.tg.gain.setTargetAtTime(vmul==null?1:vmul,a.currentTime,Math.max(.02,(fade||.05)/3));
+ musSched(P,a.currentTime+.18);P.timer=setInterval(()=>{if(P.on)musSched(P,a.currentTime+.18)},40);return P}
+function musStop(P,fade){if(!P||!P.on)return;P.on=0;clearInterval(P.timer);const a=P.a,f=Math.max(.05,fade||.4);try{P.tg.gain.cancelScheduledValues(a.currentTime);P.tg.gain.setTargetAtTime(.0001,a.currentTime,f/3)}catch(_){}setTimeout(()=>{try{P.tg.disconnect()}catch(_){}},f*1000+2500)}
+const musStepNow=P=>Math.floor(Math.max(0,P.a.currentTime-P.t0)/(60/P.t.bpm/4))%P.t.steps;
+function musHalt(){if(musCur){musStop(musCur,.3);musCur=null}musKey='\0'}
+function musicTick(){const k=pScr[0]+','+pScr[1],S=SCREENS[k],want=(S&&S.mus)||MUSDEF||'';
+ if(want===musKey)return;musKey=want;if(musCur){musStop(musCur,1.6);musCur=null}
+ const tr=(want&&want!=='-')?MTRACKS[want]:null;if(tr)musCur=musPlay(tr,S&&S.mv!=null?S.mv:1,1.6)}
+function musicSnap(){const ids=new Set(Object.values(SCREENS).map(s=>s.mus).filter(x=>x&&x!=='-'));if(MUSDEF&&MUSDEF!=='-')ids.add(MUSDEF);const tracks={};ids.forEach(id=>{if(MTRACKS[id])tracks[id]=MTRACKS[id]});return(Object.keys(tracks).length||MUSDEF==='-')?{tracks,def:MUSDEF||undefined}:undefined}
+const mScaleNotes=(t,lo,hi)=>{const sc=MSC[t.scale][1],o=[];for(let m=lo;m<=hi;m++)if(sc.includes(((m-t.root)%12+12)%12))o.push(m);return o};
+function musGen(t,ci){const c=t.ch[ci],S=t.steps,R=a=>a[Math.random()*a.length|0],rm=48+t.root;c.notes=[];
+ if(c.w==='drum'){for(let b=0;b<S;b+=16){c.notes.push([b,0,1],[b+8,0,1],[b+4,1,1],[b+12,1,1]);if(Math.random()<.5)c.notes.push([b+10,0,1]);for(let s=0;s<16;s+=2)if(Math.random()<.7)c.notes.push([b+s,2,1]);if(Math.random()<.3)c.notes.push([b+14,3,1])}}
+ else if(ci===2){const pool=mScaleNotes(t,rm-12,rm+7);for(let s=0;s<S;s+=8){c.notes.push([s,s%16===0?rm-12:R(pool),Math.random()<.5?8:4]);if(Math.random()<.4)c.notes.push([s+4,R(pool.slice(0,5)),2])}}
+ else if(ci===1){const pool=mScaleNotes(t,rm,rm+14);for(let s=0;s<S;s+=8){const i=pool.indexOf(R(pool.slice(0,6)));[0,2,4].slice(0,Math.random()<.5?2:3).forEach(k=>c.notes.push([s,pool[Math.min(pool.length-1,i+k)],8]))}}
+ else{const pool=mScaleNotes(t,rm+12,rm+31);let i=Math.floor(pool.length/3);for(let s=0;s<S;s++)if(s%2===0&&Math.random()<.5){i=clampN(i+R([-2,-1,-1,0,1,1,2]),0,pool.length-1);c.notes.push([s,pool[i],R([1,2,2,3])])}}
+ c.notes=c.notes.filter(n=>n[0]<S)}
+function musNew(){const t=mkTrack({name:'Musique '+(Object.keys(MTRACKS).length+1)});for(let i=0;i<4;i++)musGen(t,i);MTRACKS[t.id]=t;return t}
+addEventListener('pointerdown',()=>{try{ctx().resume()}catch(_){}},{once:true,capture:true});
+addEventListener('keydown',()=>{try{ctx().resume()}catch(_){}},{once:true,capture:true});
 // ===== Sauvegarde de la partie =====
 const fnv=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)};
 function worldSig(){if(CUR_WORLD==='original')return'orig';let d,m;if(CUR_WORLD==='draft'){d=LVM;m=DRAFT_MECH}else if(WORLDS[CUR_WORLD]){d=WORLDS[CUR_WORLD].data;m=WORLDS[CUR_WORLD].mech}else return'x';
- return fnv(JSON.stringify(d||'')+'|'+JSON.stringify(m?{...m,monsters:undefined,ctypes:undefined}:''))}
+ return fnv(JSON.stringify(d||'')+'|'+JSON.stringify(m?{...m,monsters:undefined,ctypes:undefined,music:undefined}:''))}
 const saveKey=()=>'echoSave_'+worldSig();
 function buildSave(){return{v:1,t:Date.now(),w:CUR_WORLD,p:{x:p.x,y:p.y,face:p.face},cp:CP,ab:[hasDJ,hasDash,hasSt,hasMap,hasPencil,hasPencil2,hasChalk,hasCompass,hasEraser].map(v=>v?1:0),lights,done:done?1:0,
  O:O.map(o=>o.c?1:0),P:P.map(q=>q.lit?1:0),pat,TL:TL.map(t=>({...t})),PL:PL.map(q=>({...q})),seq,hist,lastPl,tilesOk,gopen,pz:PUZ_TIMER,
@@ -721,7 +793,7 @@ function chunkOf(cx,cy){const key=cx+','+cy;let c=CHK.get(key);if(!c){const cvs=
 function renderDirty(){if(dr){rr(dr[0],dr[1],dr[2],dr[3]);dr=null}}
 function init(){
  {const wm0=(CUR_WORLD==='draft'&&DRAFT_MECH)?DRAFT_MECH:((CUR_WORLD!=='original'&&CUR_WORLD!=='draft'&&WORLDS[CUR_WORLD]&&WORLDS[CUR_WORLD].mech)?WORLDS[CUR_WORLD].mech:null),sz=wm0&&wm0.size;
-  W=(sz&&sz.w>=128&&sz.w<=640)?sz.w|0:128;H=(sz&&sz.h>=36&&sz.h<=192)?sz.h|0:36;clearTerrain();SHOWKEYS=!(wm0&&wm0.keys===false);KEYS=(wm0&&Array.isArray(wm0.keywall))?wm0.keywall.map(mkKey):defaultKeys();ed.kSel=-1;PT=11;SCR=(wm0&&wm0.scr&&wm0.scr.w>=8&&wm0.scr.h>=6)?{w:wm0.scr.w|0,h:wm0.scr.h|0}:{w:32,h:18};SCREENS=(wm0&&wm0.screens)?JSON.parse(JSON.stringify(wm0.screens)):{};ed.zSel=null;ambKey='';MSGS=(wm0&&Array.isArray(wm0.notes))?wm0.notes.map(mkNote):[];ed.nSel=-1;ed.lightScale=(wm0&&typeof wm0.lightScale==='number')?wm0.lightScale:1}
+  W=(sz&&sz.w>=128&&sz.w<=640)?sz.w|0:128;H=(sz&&sz.h>=36&&sz.h<=192)?sz.h|0:36;clearTerrain();SHOWKEYS=!(wm0&&wm0.keys===false);KEYS=(wm0&&Array.isArray(wm0.keywall))?wm0.keywall.map(mkKey):defaultKeys();ed.kSel=-1;PT=11;SCR=(wm0&&wm0.scr&&wm0.scr.w>=8&&wm0.scr.h>=6)?{w:wm0.scr.w|0,h:wm0.scr.h|0}:{w:32,h:18};SCREENS=(wm0&&wm0.screens)?JSON.parse(JSON.stringify(wm0.screens)):{};ed.zSel=null;ambKey='';MSGS=(wm0&&Array.isArray(wm0.notes))?wm0.notes.map(mkNote):[];ed.nSel=-1;MUSDEF=(wm0&&wm0.music&&wm0.music.def)||'';if(wm0&&wm0.music&&wm0.music.tracks){let ch=0;for(const id in wm0.music.tracks)if(EMB||!MTRACKS[id]){MTRACKS[id]=mkTrack(wm0.music.tracks[id]);MTRACKS[id].id=id;ch=1}if(ch&&!EMB)sv('echoMusic',MTRACKS)}musHalt();ed.lightScale=(wm0&&typeof wm0.lightScale==='number')?wm0.lightScale:1}
  GLOG=new Map();g=Array.from({length:H*M},()=>Array(W*M).fill('#'));
  const box=(a,b,c,d,t='.')=>{for(let j=b*M;j<=d*M+M-1;j++)for(let i=a*M;i<=c*M+M-1;i++)g[j][i]=t};
  box(7,24,21,30);box(22,28,25,30);box(26,24,40,30);box(42,28,44,30);box(45,24,60,30);
@@ -1291,7 +1363,7 @@ function drawLogicEdit(){
  PLACED_LIGHTS.forEach(l=>{if(l.ctl){x.save();x.strokeStyle='#fff';x.lineWidth=1.2;x.setLineDash([2,2]);x.beginPath();x.arc(l.x,l.y,11,0,7);x.stroke();x.restore()}});
  LOGICS.forEach(lg=>{const sel=isSel('logic',lg.id);x.save();x.translate(lg.x,lg.y);x.fillStyle=sel?'#3a4a58':'#26323c';x.strokeStyle=sel?'#ffd27d':'#7ec4e8';x.lineWidth=sel?2.2:1.5;x.beginPath();x.moveTo(0,-14);x.lineTo(14,0);x.lineTo(0,14);x.lineTo(-14,0);x.closePath();x.fill();x.stroke();x.fillStyle='#dfe8ec';x.font='bold 9px system-ui';x.textAlign='center';x.textBaseline='middle';x.fillText(lg.op==='or'?'OU':'ET',0,1);x.restore()});
  if(ed.linkSrc){const m=mechById(ed.linkSrc);if(m){const mq=mpos(m);x.save();x.strokeStyle='#ffd27d';x.lineWidth=2;x.setLineDash([4,3]);x.beginPath();x.arc(mq.x,mq.y,20+Math.sin(performance.now()/200)*2,0,7);x.stroke();x.restore()}}
-if(ed.tags)drawEditLabels();drawGhost();
+if(ed.tags)drawEditLabels();drawTileOverlay();drawGhost();
 }
 function act(){
  let best=null,bd=40;
@@ -1309,7 +1381,7 @@ function respawnCP(){
 }
 function upd(){
  if(done)return;
- pScr=scrOf(p.x,p.y);ambientTick();updateMechs();updMons();carryRide();
+ pScr=scrOf(p.x,p.y);ambientTick();musicTick();updateMechs();updMons();carryRide();
  if(K.rs){RSH++;if(RSH>=48){respawnCP();RSH=0}}else RSH=0;
  const ax=(K.r?1:0)-(K.l?1:0);if(ax)p.face=ax;
  p.dcd--;
@@ -1476,6 +1548,196 @@ function renderLighting(cx,cy,sx,sy,ls,dkA){
  L.forEach(l=>fillLight(c2,l,cx,cy,'hole'));
  x.drawImage(LC,0,0);
  L.forEach(l=>{fillLight(x,l,cx,cy,'soft-light');fillLight(x,l,cx,cy,'screen')})}
+
+/* ===== Sélection, motifs (bibliothèque) et textures ===== */
+const TCH='#.Bh';
+const MOT_MAX=256;
+function getLib(){if(!TLIB){TLIB=ld('echoTiles',[]);if(!Array.isArray(TLIB))TLIB=[]}return TLIB}
+function saveLib(){sv('echoTiles',getLib().map(q=>({id:q.id,n:q.n,w:q.w,h:q.h,c:q.c,s:q.s||{},cat:q.cat||''})))}
+function getTex(){if(!TEXL){TEXL=ld('echoTex',[]);if(!Array.isArray(TEXL))TEXL=[]}return TEXL}
+function saveTex(){sv('echoTex',getTex())}
+function cloneStamp(S){return{id:S.id,n:S.n,w:S.w,h:S.h,c:S.c,s:{...(S.s||{})},cat:S.cat||''}}
+function getFold(){return ld('echoMotFold',[])}
+function setFold(a){sv('echoMotFold',a)}
+function stampFromRect(r){
+ const w=r[2]-r[0]+1,h=r[3]-r[1]+1;let c='';const sty={};
+ for(let j=r[1];j<=r[3];j++)for(let i=r[0];i<=r[2];i++){
+  const ch=g[j][i];c+=TCH.includes(ch)?ch:'.';
+  const sv0=TILE_STYLES[i+','+j];if(sv0&&(ch==='#'||ch==='B'))sty[(j-r[1])*w+(i-r[0])]=sv0}
+ return{w,h,c,s:sty}}
+function stampXf(S,mode){
+ const w=S.w,h=S.h;let nw=w,nh=h,map;
+ if(mode==='rot'){nw=h;nh=w;map=(nx,ny)=>[ny,h-1-nx]}
+ else if(mode==='fh')map=(nx,ny)=>[w-1-nx,ny];else map=(nx,ny)=>[nx,h-1-ny];
+ let c='';const sty={};
+ for(let ny=0;ny<nh;ny++)for(let nx=0;nx<nw;nx++){const m=map(nx,ny),oi=m[1]*w+m[0];c+=S.c[oi];if(S.s&&S.s[oi])sty[ny*nw+nx]=S.s[oi]}
+ return{id:S.id,n:S.n,w:nw,h:nh,c,s:sty}}
+function styleCol(st){return st==='snow'?'#e6eef3':st==='moss'?'#5f8f55':st==='veg'?'#4c9a58':(st&&st[0]==='#')?st:'#7d8a96'}
+function stampCanvas(S){
+ if(S._cv)return S._cv;
+ const cvs=document.createElement('canvas');cvs.width=S.w*U;cvs.height=S.h*U;const c=cvs.getContext('2d');
+ for(let y=0;y<S.h;y++)for(let xx=0;xx<S.w;xx++){const i=y*S.w+xx,ch=S.c[i];if(ch==='.')continue;c.fillStyle=ch==='#'?styleCol(S.s&&S.s[i]):ch==='B'?'#9c8460':'rgba(216,111,140,.55)';c.fillRect(xx*U,y*U,U,U)}
+ S._cv=cvs;return cvs}
+function stampThumb(S){
+ if(S._th)return S._th;
+ const m=Math.max(S.w,S.h),k=Math.min(4,56/(m*U)),t=document.createElement('canvas');
+ t.width=Math.max(1,Math.round(S.w*U*k));t.height=Math.max(1,Math.round(S.h*U*k));
+ const c=t.getContext('2d');c.fillStyle='#0d1114';c.fillRect(0,0,t.width,t.height);c.imageSmoothingEnabled=false;c.drawImage(stampCanvas(S),0,0,t.width,t.height);
+ return S._th=t.toDataURL()}
+function updSel(wx,wy){
+ const ci=Math.max(1,Math.min(W*M-2,Math.floor(wx/U))),cj=Math.max(1,Math.min(H*M-2,Math.floor(wy/U))),a=ed.selStart;
+ ed.selR=[Math.min(a[0],ci),Math.min(a[1],cj),Math.max(a[0],ci),Math.max(a[1],cj)]}
+function finishSel(){const r=ed.selR;if(r&&r[0]===r[2]&&r[1]===r[3])ed.selR=null;updateToolPanels()}
+function setCellsRec(list){ // list: [i,j,ch,style]
+ const rec=[];
+ list.forEach(([i,j,ch,sty])=>{
+  if(i<1||j<1||i>=W*M-1||j>=H*M-1)return;
+  const prevCh=g[j][i];if(!TCH.includes(prevCh))return;
+  const prevSt=TILE_STYLES[i+','+j]||'default',nst=sty||'default';
+  if(prevCh===ch&&prevSt===nst)return;
+  rec.push([i,j,prevCh,prevSt]);
+  if(nst==='default')delete TILE_STYLES[i+','+j];else TILE_STYLES[i+','+j]=nst;
+  st(i,j,ch)});
+ if(rec.length){pushUndoEntry({type:'tiles',tiles:rec});saveLv()}
+ return rec.length}
+function selCopy(cut){
+ if(!ed.selR)return;
+ ed.clip=stampFromRect(ed.selR);
+ if(cut){selClear(true);setEdMsg('Zone coupée : Ctrl+V pour la coller')}else setEdMsg('Zone copiée ('+ed.clip.w+'×'+ed.clip.h+') : Ctrl+V pour la coller')
+ updateToolPanels()}
+function selClear(quiet){
+ if(!ed.selR)return;const r=ed.selR,l=[];
+ for(let j=r[1];j<=r[3];j++)for(let i=r[0];i<=r[2];i++)l.push([i,j,'.','default']);
+ const n=setCellsRec(l);if(!quiet)setEdMsg(n?'Zone effacée (Ctrl+Z pour annuler)':'Rien à effacer');updateToolPanels()}
+function startPaste(){
+ if(!ed.clip)return;ed.stamp=cloneStamp(ed.clip);ed.stampId=null;
+ const b=document.querySelector('#tools [data-t="T"]');if(b)b.click();
+ setEdMsg('Motif prêt : clique pour le poser')}
+function placeStamp(wx,wy){
+ const S=ed.stamp;if(!S)return;
+ const ci=Math.floor(wx/U),cj=Math.floor(wy/U),i0=ci-(S.w>>1),j0=cj-(S.h>>1),incl=!!ed.stVoid,cur=ed.stTex==='current';
+ const l=[];
+ for(let y=0;y<S.h;y++)for(let xx=0;xx<S.w;xx++){
+  const idx=y*S.w+xx,ch=S.c[idx];if(ch==='.'&&!incl)continue;
+  let sty='default';
+  if(ch==='#'||ch==='B')sty=cur?currentTileStyle():((S.s&&S.s[idx])||'default');
+  l.push([i0+xx,j0+y,ch,sty])}
+ const n=setCellsRec(l);
+ setEdMsg(n?'Motif posé (Ctrl+Z pour annuler)':'Rien n’a changé à cet endroit')}
+function drawTileOverlay(){
+ if(!edit)return;
+ if(ed.tool==='C'&&ed.selR){
+  const r=ed.selR;x.save();x.fillStyle='rgba(126,196,232,.14)';x.strokeStyle='#7ec4e8';x.lineWidth=1.5;x.setLineDash([6,4]);
+  x.fillRect(r[0]*U,r[1]*U,(r[2]-r[0]+1)*U,(r[3]-r[1]+1)*U);x.strokeRect(r[0]*U,r[1]*U,(r[2]-r[0]+1)*U,(r[3]-r[1]+1)*U);x.restore()}
+ if(ed.tool==='T'&&ed.stamp&&ed.hover){
+  const S=ed.stamp,ci=Math.floor(ed.mx/U),cj=Math.floor(ed.my/U),i0=ci-(S.w>>1),j0=cj-(S.h>>1);
+  x.save();x.globalAlpha=.72;x.drawImage(stampCanvas(S),i0*U,j0*U);x.globalAlpha=1;x.strokeStyle='#e8b04a';x.lineWidth=1.2;x.setLineDash([4,3]);x.strokeRect(i0*U,j0*U,S.w*U,S.h*U);x.restore()}}
+function pickStyleAt(wx,wy){
+ ed.pip=false;
+ const i=Math.floor(wx/U),j=Math.floor(wy/U);
+ if(!g[j]||(g[j][i]!=='#'&&g[j][i]!=='B')){setEdMsg('Pipette : pas de bloc ici');updTilePanels();return}
+ const stv=TILE_STYLES[i+','+j]||'default';
+ if(stv&&stv[0]==='#'){ed.bStyle='custom';ed.bCol=stv}else ed.bStyle=stv;
+ const es=document.getElementById('ebstyle'),ec=document.getElementById('ebcol');
+ if(es)es.value=ed.bStyle;if(ec&&ed.bCol)ec.value=ed.bCol;
+ setEdMsg('Pipette : style copié ('+(stv==='default'?'roche':stv[0]==='#'?stv:stv)+')');updTilePanels()}
+function renderTex(){
+ const box=document.getElementById('ebtex');if(!box)return;box.innerHTML='';
+ getTex().forEach((t,k)=>{
+  const w=document.createElement('span');w.style.cssText='display:inline-flex;align-items:center;gap:1px';
+  const b=document.createElement('button');b.type='button';b.title=t.n+' ('+t.col+')';
+  b.style.cssText='width:24px;height:24px;padding:0;border:2px solid '+((ed.bStyle==='custom'&&ed.bCol===t.col)?'#ffd27d':'#3a4650')+';border-radius:6px;background:'+t.col+';cursor:pointer';
+  b.onclick=()=>{ed.bStyle='custom';ed.bCol=t.col;const es=document.getElementById('ebstyle'),ec=document.getElementById('ebcol');if(es)es.value='custom';if(ec)ec.value=t.col;renderTex()};
+  const d=document.createElement('button');d.type='button';d.textContent='×';d.title='Retirer cette texture de la palette';d.style.cssText='padding:0 4px;font-size:11px;line-height:1';
+  d.onclick=()=>{getTex().splice(k,1);saveTex();renderTex()};
+  w.appendChild(b);w.appendChild(d);box.appendChild(w)})}
+function renderLib(){
+ const box=document.getElementById('motlib');if(!box)return;box.innerHTML='';
+ const lib=getLib(),fold=getFold();
+ const dl=document.getElementById('motcats');
+ if(dl){dl.innerHTML='';[...new Set(lib.map(q=>q.cat||'').filter(Boolean))].sort().forEach(c=>{const o=document.createElement('option');o.value=c;dl.appendChild(o)})}
+ if(!lib.length){const e=document.createElement('span');e.style.color='#8a99a4';e.textContent='Vide : sélectionne une zone puis « Enregistrer en motif »';box.appendChild(e);return}
+ const cats=[...new Set(lib.map(q=>q.cat||''))].sort((a,b)=>a===''?1:b===''?-1:a.localeCompare(b,'fr'));
+ cats.forEach(cat=>{
+  const items=lib.filter(q=>(q.cat||'')===cat),hid=fold.includes(cat);
+  const hd=document.createElement('button');hd.type='button';
+  hd.textContent=(hid?'▸ ':'▾ ')+(cat||'Sans catégorie')+' ('+items.length+')';
+  hd.style.cssText='align-self:flex-start;text-align:left;padding:3px 10px;border-radius:8px;cursor:pointer';
+  hd.onclick=()=>{const f=getFold(),k=f.indexOf(cat);if(k===-1)f.push(cat);else f.splice(k,1);setFold(f);renderLib()};
+  box.appendChild(hd);
+  if(hid)return;
+  const row=document.createElement('div');row.style.cssText='display:flex;gap:6px;flex-wrap:wrap;align-items:flex-start';
+  items.forEach(S=>{
+   const b=document.createElement('button');b.type='button';b.title=S.n+' — '+S.w+'×'+S.h;
+   b.style.cssText='display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px;max-width:84px;border:2px solid '+(ed.stampId===S.id?'#ffd27d':'#3a4650')+';border-radius:8px;cursor:pointer';
+   const im=document.createElement('img');im.src=stampThumb(S);im.style.cssText='display:block;max-width:56px;max-height:56px;image-rendering:pixelated';
+   const sm=document.createElement('small');sm.textContent=S.n;sm.style.cssText='max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
+   b.appendChild(im);b.appendChild(sm);
+   b.onclick=()=>{ed.stamp=cloneStamp(S);ed.stampId=S.id;document.getElementById('mtcat').value=S.cat||'';document.getElementById('mtname').value=S.n;updTilePanels();setEdMsg('Motif « '+S.n+' » : clique sur la carte pour le poser')};
+   row.appendChild(b)});
+  box.appendChild(row)})}
+function updTilePanels(){
+ const so=document.getElementById('sel-opts'),mo=document.getElementById('mot-opts');
+ if(so){so.classList.toggle('active',ed.tool==='C');
+  const r=ed.selR;
+  document.getElementById('selinfo').textContent=r?('Zone '+(r[2]-r[0]+1)+'×'+(r[3]-r[1]+1)+' cases'):'Glisse pour sélectionner une zone';
+  ['selcopy','selcut','selclr','selsave'].forEach(id=>document.getElementById(id).disabled=!r);
+  document.getElementById('selpaste').disabled=!ed.clip}
+ if(mo){mo.classList.toggle('active',ed.tool==='T');if(ed.tool==='T')renderLib();
+  ['mtrot','mtfh','mtfv'].forEach(id=>document.getElementById(id).disabled=!ed.stamp);
+  document.getElementById('mtrn').disabled=!ed.stampId;document.getElementById('mtname').disabled=!ed.stampId;document.getElementById('mtcat').disabled=!ed.stampId;document.getElementById('mtdel').disabled=!ed.stampId;
+  document.getElementById('mtvoid').checked=!!ed.stVoid;document.getElementById('mttex').value=ed.stTex||'tile'}
+ const pb=document.getElementById('ebpip');if(pb)pb.classList.toggle('on',!!ed.pip);
+ renderTex()}
+{
+ const $=id=>document.getElementById(id);
+ $('selcopy').onclick=()=>selCopy(false);$('selcut').onclick=()=>selCopy(true);$('selclr').onclick=()=>selClear();$('selpaste').onclick=()=>startPaste();
+ $('selsave').onclick=()=>{
+  if(!ed.selR)return;const S=stampFromRect(ed.selR);
+  if(S.c.indexOf('#')===-1&&S.c.indexOf('B')===-1&&S.c.indexOf('h')===-1){setEdMsg('La zone est vide : rien à enregistrer');return}
+  const nm=$('selname').value;
+  S.id='m'+Date.now().toString(36)+Math.random().toString(36).slice(2,4);S.n=(nm||'').trim().slice(0,30)||('Motif '+(getLib().length+1));S.cat=($('selcat').value||'').trim().slice(0,24);
+  getLib().push(S);saveLib();ed.clip=cloneStamp(S);$('selname').value='';setEdMsg('Motif « '+S.n+' » enregistré : il est dans l’outil Bibliothèque ('+getLib().length+' motif(s))');
+  const bl=document.querySelector('#tools [data-t="T"]');if(bl){bl.classList.add('on');setTimeout(()=>bl.classList.remove('on'),0)}updateToolPanels()};
+ $('mtrot').onclick=()=>{if(ed.stamp){ed.stamp=stampXf(ed.stamp,'rot')}};
+ $('mtfh').onclick=()=>{if(ed.stamp){ed.stamp=stampXf(ed.stamp,'fh')}};
+ $('mtfv').onclick=()=>{if(ed.stamp){ed.stamp=stampXf(ed.stamp,'fv')}};
+ $('mtvoid').onchange=e=>{ed.stVoid=e.target.checked};
+ $('mttex').onchange=e=>{ed.stTex=e.target.value};
+ $('mtfold').onclick=()=>{setFold([...new Set(getLib().map(q=>q.cat||''))]);renderLib()};
+ $('mtunfold').onclick=()=>{setFold([]);renderLib()};
+ $('mtrn').onclick=()=>{const S=getLib().find(q=>q.id===ed.stampId);if(!S){setEdMsg('Choisis d’abord un motif');return}
+  const nm=($('mtname').value||'').trim().slice(0,30)||S.n,cat=($('mtcat').value||'').trim().slice(0,24);
+  const chN=nm!==S.n,chC=cat!==(S.cat||'');
+  if(!chN&&!chC){setEdMsg('Rien à changer : modifie le nom ou la catégorie, puis clique « Appliquer »');return}
+  S.n=nm;S.cat=cat;if(ed.stamp){ed.stamp.n=S.n;ed.stamp.cat=S.cat}
+  saveLib();renderLib();setEdMsg('Motif « '+S.n+' » '+(cat?'rangé dans « '+cat+' »':'sans catégorie'))};
+ let delT=0;$('mtdel').onclick=()=>{const k=getLib().findIndex(q=>q.id===ed.stampId);if(k===-1)return;if(!delT){$('mtdel').textContent='Confirmer ?';delT=setTimeout(()=>{delT=0;$('mtdel').textContent='🗑 Supprimer'},3000);return}clearTimeout(delT);delT=0;$('mtdel').textContent='🗑 Supprimer';getLib().splice(k,1);saveLib();ed.stamp=null;ed.stampId=null;updateToolPanels();setEdMsg('Motif supprimé')};
+ $('mtexp').onclick=()=>{
+  const data={format:'echo-motifs',v:1,motifs:getLib().map(q=>({n:q.n,w:q.w,h:q.h,c:q.c,s:q.s||{},cat:q.cat||''})),textures:getTex()};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='echo-motifs.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);setEdMsg('Bibliothèque exportée ('+data.motifs.length+' motif(s), '+data.textures.length+' texture(s))')};
+ $('mtimp').onclick=()=>$('mtfile').click();
+ $('mtfile').onchange=e=>{
+  const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+  const rd=new FileReader();
+  rd.onload=()=>{try{
+   const d=JSON.parse(rd.result);if(!d||d.format!=='echo-motifs')throw new Error('format');
+   let nm=0,nt=0;
+   (d.motifs||[]).forEach(m=>{
+    if(!m||!Number.isInteger(m.w)||!Number.isInteger(m.h)||m.w<1||m.h<1||m.w>MOT_MAX||m.h>MOT_MAX||typeof m.c!=='string'||m.c.length!==m.w*m.h||/[^#.Bh]/.test(m.c))return;
+    const sty={};if(m.s&&typeof m.s==='object')for(const k in m.s){const v=m.s[k];if(typeof v==='string'&&(['snow','moss','veg'].includes(v)||/^#[0-9a-fA-F]{6}$/.test(v)))sty[k]=v}
+    getLib().push({id:'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),n:String(m.n||'Motif').slice(0,30),w:m.w,h:m.h,c:m.c,s:sty,cat:String(m.cat||'').slice(0,24)});nm++});
+   (d.textures||[]).forEach(t=>{if(t&&/^#[0-9a-fA-F]{6}$/.test(t.col)&&!getTex().some(q=>q.col.toLowerCase()===t.col.toLowerCase())){getTex().push({n:String(t.n||t.col).slice(0,24),col:t.col});nt++}});
+   saveLib();saveTex();updateToolPanels();setEdMsg('Importé : '+nm+' motif(s), '+nt+' texture(s) ajoutée(s)')
+  }catch(err){setEdMsg('Fichier non reconnu (attendu : export de la bibliothèque)')}};
+  rd.readAsText(f)};
+ $('ebpip').onclick=()=>{ed.pip=!ed.pip;updTilePanels();setEdMsg(ed.pip?'Pipette : clique un bloc pour copier son style':'Pipette désactivée')};
+ $('ebtexsave').onclick=()=>{
+  const col=ed.bStyle==='custom'?(ed.bCol||'#5b7c99'):null;
+  if(!col){setEdMsg('Choisis d’abord « Couleur… » (ou utilise la pipette sur un bloc coloré)');return}
+  if(getTex().some(q=>q.col.toLowerCase()===col.toLowerCase())){setEdMsg('Cette couleur est déjà dans la palette');return}
+  getTex().push({n:'Texture '+(getTex().length+1),col});saveTex();renderTex();setEdMsg('Texture enregistrée dans la palette')};
+}
 let last=0,acc=0;
 function loop(t){
  acc+=Math.min(50,t-last);last=t;
@@ -1490,16 +1752,19 @@ const kk=e=>{const n=typeof e==='string'?e:(e.key.length==1?e.key.toLowerCase():
 addEventListener('keydown',e=>{
  if(sndOn){if(e.key=='Escape'&&document.activeElement.tagName!=='INPUT')toggleSnd();return}
  if(creOn){if(e.key=='Escape'&&document.activeElement.tagName!=='INPUT')toggleCre();return}
+ if(muOn){if(e.key=='Escape'&&document.activeElement.tagName!=='INPUT')toggleMus();return}
  if(edit&&inField(e))return;
  if(listen){e.preventDefault();const n=e.key.length==1?e.key.toLowerCase():e.key;for(const a in BIND)BIND[a]=BIND[a].filter(q=>q!==n);BIND[listen]=[n];sv('echoBind',BIND);listen=null;keysUI();return}
+ if(e.key=='Escape'&&edit&&(ed.selR||ed.stamp||ed.pip)){ed.selR=null;ed.stamp=null;ed.pip=false;updateToolPanels();setEdMsg('Annulé');return}
  if(e.key=='Escape'){if(chOn){closeTxt();return}if(mapOn){closeMap();return}toggleMenu();return}
  if(chOn)return;
- if(edit&&(e.key==='Delete'||e.key==='Backspace')&&!['INPUT','TEXTAREA','SELECT'].includes((document.activeElement||{}).tagName)){e.preventDefault();deleteSelected();return}
+ if(edit&&(e.key==='Delete'||e.key==='Backspace')&&!['INPUT','TEXTAREA','SELECT'].includes((document.activeElement||{}).tagName)){e.preventDefault();if(ed.tool==='C'&&ed.selR){selClear();return}deleteSelected();return}
  if(edit&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!e.shiftKey){
   e.preventDefault();
   undoEdit();
   return;
  }
+ if(edit&&(e.ctrlKey||e.metaKey)&&!['INPUT','TEXTAREA','SELECT'].includes((document.activeElement||{}).tagName)){const kx=e.key.toLowerCase();if(kx==='c'&&ed.selR){e.preventDefault();selCopy(false);return}if(kx==='x'&&ed.selR){e.preventDefault();selCopy(true);return}if(kx==='v'&&ed.clip){e.preventDefault();startPaste();return}}
  if(menuOn)return;
  const k=kk(e);if(!k)return;
  actDown(k,e)});
@@ -1532,8 +1797,9 @@ document.querySelectorAll('#pad button').forEach(b=>{
  ['onpointerup','onpointerleave','onpointercancel'].forEach(n=>b[n]=()=>{K[k]=0});
 });
 const menu=document.getElementById('menu'),vg=document.getElementById('vg'),vk=document.getElementById('vk');
-vg.value=vol.g*100;vk.value=vol.k*100;
+vg.value=vol.g*100;vk.value=vol.k*100;document.getElementById('vm').value=vol.m*100;
 vg.oninput=()=>{vol.g=vg.value/100;sv('echoVg',vol.g)};
+document.getElementById('vm').oninput=e=>{vol.m=e.target.value/100;sv('echoVm',vol.m);if(MMG)MMG.gain.value=vol.m};
 vk.oninput=()=>{vol.k=vk.value/100;sv('echoVk',vol.k);toc(1)};
 function keysUI(){const d=document.getElementById('keys');d.innerHTML='';for(const a in ACT){const l=document.createElement('span');l.textContent=ACT[a];const b=document.createElement('button');b.textContent=BIND[a].map(k=>k==' '?'Espace':KN(k)).join(' / ');b.onclick=()=>{listen=a;b.textContent='Touche ou clic…'};d.append(l,b)}}
 function toggleMenu(){try{refreshSaveInfo()}catch(_){}menuOn=!menuOn;menu.hidden=!menuOn;K={};listen=null;if(menuOn){refreshWorldSelects();keysUI()}}
@@ -1594,7 +1860,7 @@ function mechSnapshot(){
   gates:GT.filter(q=>q[2]>4&&gateAlive(q)).map(q=>[q[0],q[1],q[2]]),fist:[...FIST].filter(id=>GT.some(q=>q[2]===id&&gateAlive(q))),
   tileStyles:{...TILE_STYLES},lightScale:ed.lightScale||1,
   pillars:P.map(q=>({x:q.x,y:q.y??31*T,...(pLinked(q)?{id:ensurePid(q),targetType:q.targetType,target:q.target||null,tref:rf(q),once:!!q.once,startOn:!!q.startOn,more:mo(q)}:{})})),tiles:TL.map(q=>({x:q.x,y:q.y??30*T,s:q.s,c:q.c,lit:!!q.lit})),plates:PL.map(q=>({x:q.x,y:q.y??12*T,k:q.k})),
-  orbs:O.map(q=>({x:q.x,y:q.y,t:q.t})),checkpoints:CPS.map(q=>({x:q.x,y:q.y})),size:{w:W,h:H},notes:MSGS.length?MSGS.map(n=>({k:n.k,x:n.x,y:n.y,t:n.t,c:n.c,s:n.s,r:n.r,g:n.g,w:n.w,p:n.p})):undefined,scr:{w:SCR.w,h:SCR.h},screens:Object.keys(SCREENS).length?SCREENS:undefined,keys:SHOWKEYS?undefined:false,keywall:KEYS.map(k=>({a:k.a,x:k.x,y:k.y,w:k.w,u:k.u})),monsters:MONS.map(q=>({id:q.id,k:q.k,x:Math.round(q.hx),y:Math.round(q.hy),r:q.r0||undefined,s:q.s0,ng:!!q.ng0,z:q.z0||undefined})),ctypes:usedCT(),pillarBox:{...PILLAR_BOX},steleBox:{...STELE_BOX},
+  orbs:O.map(q=>({x:q.x,y:q.y,t:q.t})),checkpoints:CPS.map(q=>({x:q.x,y:q.y})),size:{w:W,h:H},notes:MSGS.length?MSGS.map(n=>({k:n.k,x:n.x,y:n.y,t:n.t,c:n.c,s:n.s,r:n.r,g:n.g,w:n.w,p:n.p})):undefined,music:musicSnap(),scr:{w:SCR.w,h:SCR.h},screens:Object.keys(SCREENS).length?SCREENS:undefined,keys:SHOWKEYS?undefined:false,keywall:KEYS.map(k=>({a:k.a,x:k.x,y:k.y,w:k.w,u:k.u})),monsters:MONS.map(q=>({id:q.id,k:q.k,x:Math.round(q.hx),y:Math.round(q.hy),r:q.r0||undefined,s:q.s0,ng:!!q.ng0,z:q.z0||undefined})),ctypes:usedCT(),pillarBox:{...PILLAR_BOX},steleBox:{...STELE_BOX},
   puzRuleMode:ed.puzRuleMode||'normal',puzShuffleCount:ed.puzShuffleCount||4};
 }
 function saveLv(){
@@ -1609,7 +1875,7 @@ function currentTileStyle(){
  if(ed.bStyle==='custom')return ed.bCol||'#5b7c99';
  return ed.bStyle||'default';
 }
-function paint(wx,wy){const ci=Math.floor(wx/U),cj=Math.floor(wy/U),r=ed.size,t=ed.tool;if(t=='s'||t=='m'||t=='L'||t=='K'||t=='Y'||t=='S'||t=='l'||t=='E'||t=='R'||t=='G'||t=='X'||t=='M'||t=='W'||t=='Z'||t=='N')return;
+function paint(wx,wy){const ci=Math.floor(wx/U),cj=Math.floor(wy/U),r=ed.size,t=ed.tool;if(t=='s'||t=='m'||t=='L'||t=='K'||t=='Y'||t=='S'||t=='l'||t=='E'||t=='R'||t=='G'||t=='X'||t=='M'||t=='W'||t=='Z'||t=='N'||t=='C'||t=='T')return;
  const stSel=currentTileStyle();
  for(let dj=-r;dj<=r;dj++)for(let di=-r;di<=r;di++){if(ed.shape!='square'&&di*di+dj*dj>r*r)continue;const i=ci+di,j=cj+dj;if(i<1||j<1||i>=W*M-1||j>=H*M-1)continue;
   const prevSt=TILE_STYLES[i+','+j]||'default';
@@ -1687,6 +1953,9 @@ cv.onpointerdown=e=>{if(!edit)return;e.preventDefault();try{cv.setPointerCapture
    if(hitLg!==-1){ed.sel={kind:'logic',id:LOGICS[hitLg].id};ed.dragEnt={kind:'logic',idx:hitLg};updateToolPanels();return}
    if(ed.tool==='E'&&!e.shiftKey&&e.button===0){const kind=document.getElementById('eentplace').value;if(kind)addEntityAt(kind,wx,wy);else{ed.sel=null;updateToolPanels()}return}
  }
+ if(e.button===0&&ed.pip){pickStyleAt(wx,wy);return}
+ if(e.button===0&&ed.tool==='C'){const ci0=Math.max(1,Math.min(W*M-2,Math.floor(wx/U))),cj0=Math.max(1,Math.min(H*M-2,Math.floor(wy/U)));ed.selStart=[ci0,cj0];ed.selR=[ci0,cj0,ci0,cj0];ed.selDrag=1;return}
+ if(e.button===0&&ed.tool==='T'){if(ed.stamp)placeStamp(wx,wy);else setEdMsg('Choisis d’abord un motif dans la bibliothèque');return}
  if(e.button===1||ed.tool=='m'){
   if(hitLv!==-1){ed.sel={kind:'lever',id:LEVERS[hitLv].id};updateToolPanels()}
   else if(hitBt!==-1){ed.sel={kind:'button',id:BUTTONS[hitBt].id};updateToolPanels()}
@@ -1899,10 +2168,10 @@ cv.onpointermove=e=>{if(!edit)return;const[wx,wy]=pw(e);ed.mx=wx;ed.my=wy;ed.hov
   else if(de.kind==='logic'&&LOGICS[de.idx]){LOGICS[de.idx].x=Math.round(wx);LOGICS[de.idx].y=Math.round(wy)}
  }
  else if(ed.pan){const r=cv.getBoundingClientRect(),kx=CW/(r.width*ed.zoom),ky=CH/(r.height*ed.zoom),maxX=Math.max(0,W*T-CW/ed.zoom),maxY=Math.max(0,H*T-CH/ed.zoom+260);ed.vx=Math.max(0,Math.min(maxX,ed.vx-(e.clientX-ed.px)*kx));ed.vy=Math.max(0,Math.min(maxY,ed.vy-(e.clientY-ed.py)*ky));cam.x=ed.vx;cam.y=ed.vy;ed.px=e.clientX;ed.py=e.clientY}
- else if(ed.tool=='s')SP={x:wx,y:wy};
+ else if(ed.tool=='C'&&ed.selDrag){updSel(wx,wy)}else if(ed.tool=='T'){}else if(ed.tool=='s')SP={x:wx,y:wy};
  else{const n=Math.max(1,Math.ceil(Math.hypot(wx-ed.lx,wy-ed.ly)/(Math.max(1,ed.size)*U/2)));for(let k=1;k<=n;k++)paint(ed.lx+(wx-ed.lx)*k/n,ed.ly+(wy-ed.ly)*k/n)}
  ed.lx=wx;ed.ly=wy};
-cv.onpointerup=cv.onpointercancel=()=>{if(!edit||!ed.down)return;ed.down=0;ed.pan=0;if(ed.dragEnt){const de0=ed.dragEnt;ed.dragEnt=null;if(de0.kind==='stroke'&&de0.n.p.length<2){const ix=MSGS.indexOf(de0.n);if(ix!==-1)MSGS.splice(ix,1)}saveLv();setEdMsg(de0.kind==='stroke'?'Tracé enregistré':'Élément déplacé')}if(ed.cur&&ed.cur.length){ed.strokes.push(ed.cur);if(ed.strokes.length>30)ed.strokes.shift();saveLv();setEdMsg('Modifications en cours (non sauvegardées)')}ed.cur=null};
+cv.onpointerup=cv.onpointercancel=()=>{if(!edit||!ed.down)return;ed.down=0;ed.pan=0;if(ed.selDrag){ed.selDrag=0;finishSel()}if(ed.dragEnt){const de0=ed.dragEnt;ed.dragEnt=null;if(de0.kind==='stroke'&&de0.n.p.length<2){const ix=MSGS.indexOf(de0.n);if(ix!==-1)MSGS.splice(ix,1)}saveLv();setEdMsg(de0.kind==='stroke'?'Tracé enregistré':'Élément déplacé')}if(ed.cur&&ed.cur.length){ed.strokes.push(ed.cur);if(ed.strokes.length>30)ed.strokes.shift();saveLv();setEdMsg('Modifications en cours (non sauvegardées)')}ed.cur=null};
 cv.addEventListener('wheel',e=>{
  if(!edit)return;
  e.preventDefault();
@@ -1927,7 +2196,7 @@ cv.addEventListener('wheel',e=>{
   const[nwx,nwy]=pw(e);ed.mx=nwx;ed.my=nwy;
  }
 },{passive:false});
-function setEdit(on){edit=on?1:0;edn.hidden=!on;padE.style.display=on?'none':'';K={};edt.hidden=true;if(on){refreshWorldSelects();setEdMsg('');updateToolPanels()}}
+function setEdit(on){if(on)musHalt();edit=on?1:0;edn.hidden=!on;padE.style.display=on?'none':'';K={};edt.hidden=true;if(on){refreshWorldSelects();setEdMsg('');updateToolPanels()}}
 function enterEdit(){
  if(EMB)return;
  menuOn=0;menu.hidden=true;ed.zoom=1;ed.pan=0;
@@ -2053,7 +2322,7 @@ function buildStandaloneHTML(){
  const doc=document.documentElement.cloneNode(true);
  const titleEl=doc.querySelector('title');if(titleEl)titleEl.textContent=worldTitle;
  const pd=doc.querySelector('#pad');if(pd)pd.style.display='';
- ['#ed','#menu','#snd','#cre','#mapov'].forEach(q=>{const e=doc.querySelector(q);if(e)e.setAttribute('hidden','')});
+ ['#ed','#menu','#snd','#cre','#mus','#mapov'].forEach(q=>{const e=doc.querySelector(q);if(e)e.setAttribute('hidden','')});
  const first=doc.querySelector('script');
  const emb=document.createElement('script');
  emb.textContent='window.ECHO_EMBED='+JSON.stringify(payload).replace(/</g,'\\u003c')+';';
@@ -2285,6 +2554,7 @@ function updateToolPanels(){
 
  const so=document.getElementById('style-opts');
  if(so)so.classList.toggle('active',ed.tool==='#'||ed.tool==='B');
+ updTilePanels();
 
  const eo=document.getElementById('ent-opts');
  if(eo){
@@ -2313,7 +2583,7 @@ function updateToolPanels(){
  if(esz&&esz.parentElement)esz.parentElement.style.display=isBrushTool?'':'none';
 }
 document.querySelectorAll('#tools button').forEach(b=>{b.onclick=()=>{
- ed.tool=b.dataset.t;
+ ed.tool=b.dataset.t;ed.pip=false;
  if(b.dataset.t!=='L'&&b.dataset.t!=='K'&&b.dataset.t!=='Y'&&b.dataset.t!=='G'&&b.dataset.t!=='R'&&b.dataset.t!=='m')ed.sel=null;
   ed.selTr=null;ed.linkSrc=null;
  document.querySelectorAll('#tools button').forEach(c=>c.classList.toggle('on',c===b));
@@ -3158,8 +3428,13 @@ function syncScrPanel(){const z=ed.zSel,S=z&&SCREENS[z[0]+','+z[1]]||{},sel=docu
  document.getElementById('znm').value=S.n||'';document.getElementById('ziv').value=S.iv||4;document.getElementById('zivv').textContent=(S.iv||4)+' s';
  const v=Math.round((S.vol==null?.5:S.vol)*100);document.getElementById('zvol').value=v;document.getElementById('zvolv').textContent=v+'%';
  document.getElementById('zsw').value=SCR.w;document.getElementById('zsh').value=SCR.h;document.getElementById('zgrid').checked=!!ed.showScr;
- ['znm','zamb','ziv','zvol'].forEach(i=>document.getElementById(i).disabled=!z)}
-function scrSet(f){const z=ed.zSel;if(!z)return;const k=z[0]+','+z[1],S=SCREENS[k]||(SCREENS[k]={});f(S);if(!S.n&&!S.amb)delete SCREENS[k];saveLv()}
+ ['znm','zamb','ziv','zvol'].forEach(i=>document.getElementById(i).disabled=!z);
+ const fm=(sel,first,val)=>{sel.innerHTML='';first.forEach(([v,n])=>sel.add(new Option(n,v)));Object.values(MTRACKS).forEach(t=>sel.add(new Option(t.name,t.id)));sel.value=val;if(sel.value!==val)sel.value=first[0][0]};
+ fm(document.getElementById('zmus'),[['','(par défaut du monde)'],['-','(silence)']],S.mus||'');
+ const mv=Math.round((S.mv==null?1:S.mv)*100);document.getElementById('zmv').value=mv;document.getElementById('zmvv').textContent=mv+'%';
+ fm(document.getElementById('zmdef'),[['','(aucune)']],MUSDEF==='-'?'':MUSDEF);
+ ['zmus','zmv'].forEach(i=>document.getElementById(i).disabled=!z)}
+function scrSet(f){const z=ed.zSel;if(!z)return;const k=z[0]+','+z[1],S=SCREENS[k]||(SCREENS[k]={});f(S);if(!S.n&&!S.amb&&!S.mus)delete SCREENS[k];saveLv()}
 function updKeyPanel(){const el=document.getElementById('keys-opts');if(!el)return;el.classList.toggle('active',ed.tool==='W');if(ed.tool==='W')syncKeyPanel()}
 function syncKeyPanel(){const k=KEYS[ed.kSel],a=k?k.a:ed.kAct,e=document.getElementById('eku');document.getElementById('ekact').value=a;document.getElementById('ekw').checked=k?k.w>26:!!ed.kW;e.checked=k?!!k.u:!!ed.kU;e.disabled=!KEYLOCK[a];document.getElementById('ekdel').disabled=!k}
 document.getElementById('znm').oninput=e=>scrSet(S=>{S.n=e.target.value});
@@ -3186,6 +3461,109 @@ document.getElementById('ekreset').onclick=()=>{KEYS=defaultKeys();ed.kSel=-1;sa
  en('enR').oninput=e=>{en('enRv').textContent=e.target.value+'°';const n=sel();if(n){n.r=+e.target.value;saveLv()}else ed.nR=+e.target.value};
  en('enG').onchange=e=>{const n=sel();if(n){n.g=e.target.checked?1:0;saveLv()}else ed.nG=e.target.checked};
  en('endel').onclick=()=>{const n=sel();if(!n)return;pushUndoEntry({type:'delMech',kind:'note',obj:n,index:ed.nSel});MSGS.splice(ed.nSel,1);ed.nSel=-1;saveLv();syncNotePanel()}}
+{const $m=id=>document.getElementById(id);
+ const MU_L=64,MU_CW=26,MU_RH=16,MU_NR=25,MU_DRH=30,MU_COL=['#7ec4e8','#8bd5a0','#f7d774','#f28b82'];
+ let muOn=0,muId=null,muCh=0,muBase=[0,0,0,0],muPrev=null,muRaf=0,muUndo=[],muDrag=null,muSvT=null;
+ window.muOn=0;const setOn=v=>{muOn=v;window.muOn=v};
+ const muTr=()=>MTRACKS[muId],muSt=t=>{$m('mustatus').textContent=t};
+ const defBase=(t,ci)=>48+t.root+(ci===0?10:ci===1?-1:-14);
+ function muFit(t,ci){const c=t.ch[ci];if(c.w==='drum')return;let lo=1e9,hi=-1;c.notes.forEach(n=>{lo=Math.min(lo,n[1]);hi=Math.max(hi,n[1])});if(hi<0){muBase[ci]=defBase(t,ci);return}muBase[ci]=clampN(Math.min(muBase[ci]||defBase(t,ci),lo-1),0,127-MU_NR+1);if(hi>muBase[ci]+MU_NR-1)muBase[ci]=clampN(hi-MU_NR+2,0,127-MU_NR+1)}
+ function muSave(){sv('echoMusic',MTRACKS);clearTimeout(muSvT);muSvT=setTimeout(()=>{if(muId&&(MUSDEF===muId||Object.values(SCREENS).some(s=>s.mus===muId)))try{saveLv()}catch(_){}},500)}
+ function muReindex(){if(muPrev&&muPrev.on)muPrev.idx=musIndex(muPrev.t)}
+ function muChanged(){muReindex();muDraw();muSave()}
+ function muPush(){const t=muTr();if(!t)return;muUndo.push({id:muId,ch:muCh,n:JSON.stringify(t.ch[muCh].notes)});if(muUndo.length>40)muUndo.shift()}
+ function muGeom(){const t=muTr(),c=t.ch[muCh],drum=c.w==='drum';return{t,c,drum,nr:drum?4:MU_NR,rh:drum?MU_DRH:MU_RH,base:muBase[muCh]}}
+ function muDraw(){const t=muTr();if(!t)return;const{c,drum,nr,rh,base}=muGeom(),cv=$m('mucv'),W2=MU_L+t.steps*MU_CW,H2=nr*rh;
+  if(cv.width!==W2||cv.height!==H2){cv.width=W2;cv.height=H2}
+  const g2=cv.getContext('2d'),sc=MSC[t.scale][1];g2.clearRect(0,0,W2,H2);
+  for(let r=0;r<nr;r++){const y=r*rh;let lab,shade,bright=true;
+   if(drum){lab=MDRUMS[r];shade=r%2?'#151b20':'#12171b'}
+   else{const m=base+nr-1-r,pc=((m-t.root)%12+12)%12,ins=sc.includes(pc);shade=pc===0?'#26323a':ins?'#1a2228':'#0f1418';lab=MNAME[m%12]+(Math.floor(m/12)-1);bright=ins}
+   g2.fillStyle=shade;g2.fillRect(0,y,W2,rh);g2.fillStyle=bright?'#cfd8dc':'#4a5560';g2.font='11px system-ui';g2.textBaseline='middle';g2.textAlign='left';g2.fillText(lab,6,y+rh/2)}
+  g2.fillStyle='rgba(255,255,255,.04)';g2.fillRect(0,0,MU_L,H2);
+  for(let s=0;s<=t.steps;s++){const x=MU_L+s*MU_CW;g2.strokeStyle=s%16===0?'rgba(255,255,255,.38)':s%4===0?'rgba(255,255,255,.17)':'rgba(255,255,255,.06)';g2.beginPath();g2.moveTo(x+.5,0);g2.lineTo(x+.5,H2);g2.stroke()}
+  g2.strokeStyle='rgba(255,255,255,.05)';for(let r=1;r<nr;r++){g2.beginPath();g2.moveTo(MU_L,r*rh+.5);g2.lineTo(W2,r*rh+.5);g2.stroke()}
+  t.ch.forEach((o,k)=>{if(o===c||(o.w==='drum')!==drum)return;o.notes.forEach(n=>{const r=nr-1-(n[1]-base);if(r<0||r>=nr)return;g2.fillStyle=MU_COL[k]+'38';g2.fillRect(MU_L+n[0]*MU_CW+1,r*rh+rh*.3,Math.max(3,n[2]*MU_CW-2),rh*.4)})});
+  c.notes.forEach(n=>{const r=drum?n[1]:nr-1-(n[1]-base);if(r<0||r>=nr)return;g2.fillStyle=MU_COL[muCh];g2.fillRect(MU_L+n[0]*MU_CW+1,r*rh+1,Math.max(4,n[2]*MU_CW-2),rh-2)});
+  if(muPrev&&muPrev.on&&muPrev.t===t){const s=musStepNow(muPrev);g2.fillStyle='rgba(232,176,74,.2)';g2.fillRect(MU_L+s*MU_CW,0,MU_CW,H2)}}
+ function muLoop(){if(!muOn){muRaf=0;return}muDraw();muRaf=(muPrev&&muPrev.on)?requestAnimationFrame(muLoop):0}
+ function muStopPrev(){if(muPrev){musStop(muPrev,.15);muPrev=null}}
+ function muAudition(ci,midi){const t=muTr();if(!t)return;const a=ctx();try{a.resume()}catch(_){}const d=a.createGain();d.connect(musMaster(a));musNote(a,d,{...t.ch[ci],r:.25},[0,midi,2],a.currentTime+.01,t.bpm);setTimeout(()=>{try{d.disconnect()}catch(_){}},1800)}
+ function muRenderSel(){const s=$m('musel');s.innerHTML='';Object.values(MTRACKS).forEach(t=>s.add(new Option(t.name,t.id)));if(muId)s.value=muId}
+ function muRender(){const t=muTr(),has=!!t;$m('mubody').hidden=!has;$m('muempty').hidden=has;$m('mudup').disabled=$m('mudel').disabled=!has;muRenderSel();if(!has)return;
+  $m('muname').value=t.name;$m('mubpm').value=t.bpm;$m('mubpmv').textContent=t.bpm+' BPM';$m('musteps').value=t.steps;$m('muscale').value=t.scale;$m('muroot').value=t.root;$m('mulock').checked=!!t.lock;
+  $m('murv').value=Math.round(t.rv*100);$m('murvv').textContent=Math.round(t.rv*100)+'%';$m('mudl').value=Math.round(t.dl*100);$m('mudlv').textContent=Math.round(t.dl*100)+'%';
+  const chs=$m('muchs');chs.innerHTML='';t.ch.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c.n+(c.m?' (muet)':'');b.style.borderColor=i===muCh?MU_COL[i]:'';b.style.color=i===muCh?MU_COL[i]:'';b.onclick=()=>{muCh=i;muFit(t,i);muRender()};chs.append(b)});
+  const c=t.ch[muCh],drum=c.w==='drum';$m('muwl').hidden=drum;document.querySelectorAll('#mus .muenv').forEach(e=>e.hidden=drum);$m('muoct').hidden=drum;
+  if(!drum)$m('muw').value=c.w;$m('muv').value=Math.round(c.v*100);$m('muvv').textContent=Math.round(c.v*100)+'%';$m('mum').checked=!!c.m;
+  $m('mua').value=Math.round(c.a*100);$m('muav').textContent=c.a.toFixed(2)+' s';$m('mur').value=Math.round(c.r*100);$m('murr').textContent=c.r.toFixed(2)+' s';
+  $m('muf').value=c.f>0?Math.round(Math.log(c.f/200)/Math.log(40)*100):0;$m('mufv').textContent=c.f>0?Math.round(c.f)+' Hz':'aucun';
+  muDraw()}
+ // pointeur
+ const muXY=e=>{const cv=$m('mucv'),r=cv.getBoundingClientRect();return[(e.clientX-r.left)*(cv.width/r.width),(e.clientY-r.top)*(cv.height/r.height)]};
+ function muCell(e){const{t,drum,nr,rh,base}=muGeom(),[x,y]=muXY(e),s=Math.floor((x-MU_L)/MU_CW),r=Math.floor(y/rh);return{x,s,r,midi:drum?r:base+nr-1-r,ok:x>=MU_L&&s>=0&&s<t.steps&&r>=0&&r<nr}}
+ function muErase(cell){const{c}=muGeom(),ex=c.notes.findIndex(n=>n[1]===cell.midi&&cell.s>=n[0]&&cell.s<n[0]+n[2]);if(ex===-1)return false;muPush();c.notes.splice(ex,1);muChanged();return true}
+ $m('mucv').oncontextmenu=e=>{e.preventDefault();const cell=muCell(e);if(cell.ok)muErase(cell)};
+ $m('mucv').onpointerdown=e=>{if(!muTr()||e.button===2)return;e.preventDefault();const cv=$m('mucv');try{cv.setPointerCapture(e.pointerId)}catch(_){}
+  const{t,c,drum}=muGeom(),cell=muCell(e);
+  if(cell.x<MU_L){if(cell.r>=0)muAudition(muCh,cell.midi);return}
+  if(!cell.ok)return;
+  if(muErase(cell))return;
+  if(!drum&&t.lock&&!MSC[t.scale][1].includes(((cell.midi-t.root)%12+12)%12)){muSt('Cette note n’est pas dans la gamme (décochez « Notes de la gamme seulement » pour la poser).');return}
+  muPush();const n=[cell.s,cell.midi,Math.min(+$m('mulen').value,t.steps-cell.s)];c.notes.push(n);muDrag={n,s0:cell.s};muAudition(muCh,cell.midi);muChanged()};
+ $m('mucv').onpointermove=e=>{if(!muDrag)return;const t=muTr(),[x]=muXY(e),s=Math.floor((x-MU_L)/MU_CW);muDrag.n[2]=clampN(s-muDrag.s0+1,1,t.steps-muDrag.s0);muDraw()};
+ $m('mucv').onpointerup=$m('mucv').onpointercancel=()=>{if(muDrag){muDrag=null;muChanged()}};
+ // réglages
+ const tw=f=>e=>{const t=muTr();if(!t)return;f(t,e.target);muSave();muRender()};
+ $m('muname').oninput=e=>{const t=muTr();t.name=e.target.value||'Sans nom';const o=[...$m('musel').options].find(q=>q.value===t.id);if(o)o.text=t.name;muSave()};
+ $m('mubpm').oninput=e=>{const t=muTr();t.bpm=+e.target.value;$m('mubpmv').textContent=t.bpm+' BPM';muSave()};
+ $m('musteps').onchange=tw((t,el)=>{t.steps=+el.value;t.ch.forEach(c=>{c.notes=c.notes.filter(n=>n[0]<t.steps)});muReindex()});
+ $m('muscale').onchange=tw((t,el)=>{t.scale=el.value});
+ $m('muroot').onchange=tw((t,el)=>{t.root=+el.value;for(let i=0;i<4;i++)muFit(t,i)});
+ $m('mulock').onchange=tw((t,el)=>{t.lock=el.checked});
+ $m('murv').oninput=e=>{const t=muTr();t.rv=e.target.value/100;$m('murvv').textContent=e.target.value+'%';muSave()};
+ $m('mudl').oninput=e=>{const t=muTr();t.dl=e.target.value/100;$m('mudlv').textContent=e.target.value+'%';muSave()};
+ $m('muw').onchange=tw((t,el)=>{t.ch[muCh].w=el.value});
+ $m('muv').oninput=e=>{const c=muTr().ch[muCh];c.v=e.target.value/100;$m('muvv').textContent=e.target.value+'%';muSave()};
+ $m('mum').onchange=tw((t,el)=>{t.ch[muCh].m=el.checked?1:0;if(muPrev)muReindex()});
+ $m('mua').oninput=e=>{const c=muTr().ch[muCh];c.a=e.target.value/100;$m('muav').textContent=c.a.toFixed(2)+' s';muSave()};
+ $m('mur').oninput=e=>{const c=muTr().ch[muCh];c.r=e.target.value/100;$m('murr').textContent=c.r.toFixed(2)+' s';muSave()};
+ $m('muf').oninput=e=>{const c=muTr().ch[muCh],v=+e.target.value;c.f=v>0?Math.round(200*Math.pow(40,v/100)):0;$m('mufv').textContent=c.f>0?c.f+' Hz':'aucun';muSave()};
+ $m('muoctd').onclick=()=>{muBase[muCh]=clampN(muBase[muCh]-12,0,127-MU_NR+1);muDraw()};
+ $m('muoctu').onclick=()=>{muBase[muCh]=clampN(muBase[muCh]+12,0,127-MU_NR+1);muDraw()};
+ $m('muhasard').onclick=()=>{const t=muTr();muPush();musGen(t,muCh);muFit(t,muCh);muChanged()};
+ $m('muclr').onclick=()=>{const t=muTr();muPush();t.ch[muCh].notes=[];muChanged()};
+ $m('muundo').onclick=()=>{const u=muUndo.pop();if(!u||!MTRACKS[u.id])return;MTRACKS[u.id].ch[u.ch].notes=JSON.parse(u.n);muChanged()};
+ $m('muplay').onclick=()=>{const t=muTr();if(!t)return;muStopPrev();muPrev=musPlay(t,1,.05);if(!muRaf)muRaf=requestAnimationFrame(muLoop)};
+ $m('mustop').onclick=()=>{muStopPrev();muDraw()};
+ // bibliothèque
+ $m('musel').onchange=e=>{muStopPrev();muId=e.target.value;muCh=0;muUndo=[];const t=muTr();for(let i=0;i<4;i++)muFit(t,i);muRender()};
+ $m('munew').onclick=()=>{muStopPrev();const t=musNew();muId=t.id;muCh=0;muUndo=[];for(let i=0;i<4;i++)muFit(t,i);muSave();muRender()};
+ $m('mudup').onclick=()=>{const t=muTr();if(!t)return;const q=mkTrack(JSON.parse(JSON.stringify({...t,id:undefined})));q.name=t.name+' (copie)';MTRACKS[q.id]=q;muId=q.id;muSave();muRender()};
+ $m('mudel').onclick=()=>{const t=muTr();if(!t||!confirm('Supprimer « '+t.name+' » ? Les écrans qui l’utilisent n’auront plus de musique.'))return;muStopPrev();delete MTRACKS[t.id];for(const k in SCREENS)if(SCREENS[k].mus===t.id){delete SCREENS[k].mus}if(MUSDEF===t.id)MUSDEF='';muId=Object.keys(MTRACKS)[0]||null;muSave();try{saveLv()}catch(_){}muRender()};
+ const dl=(name,obj)=>{const url=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+ $m('muexp').onclick=()=>{dl('echo-musique.json',{version:1,music:MTRACKS});muSt('Fichier « echo-musique.json » téléchargé ('+Object.keys(MTRACKS).length+' morceau(x)).')};
+ $m('muexp1').onclick=()=>{const t=muTr();if(!t)return;dl('echo-musique-'+(t.name.toLowerCase().replace(/[^a-z0-9_-]+/g,'_').replace(/^_|_$/g,'')||'morceau')+'.json',{version:1,music:{[t.id]:t}});muSt('Morceau « '+t.name+' » téléchargé.')};
+ $m('muimp').onclick=()=>{$m('mufile').value='';$m('mufile').click()};
+ $m('mufile').onchange=()=>{const f=$m('mufile').files&&$m('mufile').files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const data=JSON.parse(String(rd.result||'')),srcM=data.music||data,repl=$m('murepl').checked,add={};let n=0;
+  for(const id in srcM){const q=srcM[id];if(q&&typeof q==='object'&&Array.isArray(q.ch)&&q.ch.length)add[id]=q}
+  if(Object.keys(add).length&&repl)for(const k in MTRACKS)delete MTRACKS[k];
+  for(const id in add){let nid=id;if(!repl&&MTRACKS[nid]&&JSON.stringify(MTRACKS[nid])!==JSON.stringify(add[id]))nid=id+'_i'+Math.random().toString(36).slice(2,5);const t=mkTrack(add[id]);t.id=nid;MTRACKS[nid]=t;n++}
+  if(n){muStopPrev();sv('echoMusic',MTRACKS);muId=MTRACKS[muId]?muId:Object.keys(MTRACKS)[0];muRender();muSt(n+' morceau(x) chargé(s).')}else muSt('Aucune musique trouvée dans ce fichier.')}catch(_){muSt('Fichier illisible.')}};rd.readAsText(f)};
+ // ouverture / fermeture
+ window.toggleMus=()=>{setOn(muOn?0:1);$m('mus').hidden=!muOn;K={};
+  if(muOn){if(!MTRACKS[muId])muId=Object.keys(MTRACKS)[0]||null;muCh=0;muUndo=[];const t=muTr();if(t)for(let i=0;i<4;i++)muFit(t,i);muRender();if(!muRaf)muRaf=requestAnimationFrame(muLoop)}
+  else{muStopPrev();try{syncScrPanel()}catch(_){}}};
+ Object.entries(MSC).forEach(([k,v])=>$m('muscale').add(new Option(v[0],k)));MNAME.forEach((n,i)=>$m('muroot').add(new Option(n,i)));Object.entries(MWAVES).forEach(([k,v])=>$m('muw').add(new Option(v,k)));
+ $m('muclose').onclick=window.toggleMus;$m('emus').onclick=window.toggleMus;$m('zmed').onclick=window.toggleMus;
+ // écran : musique choisie
+ let zPrev=null;const zStop=()=>{if(zPrev){musStop(zPrev,.15);zPrev=null}};
+ $m('zmus').onchange=e=>scrSet(S=>{S.mus=e.target.value||undefined});
+ $m('zmv').oninput=e=>{$m('zmvv').textContent=e.target.value+'%';scrSet(S=>{S.mv=+e.target.value/100})};
+ $m('zmdef').onchange=e=>{MUSDEF=e.target.value;saveLv()};
+ $m('zmplay').onclick=()=>{if(zPrev){zStop();return}const z=ed.zSel,S=z&&SCREENS[z[0]+','+z[1]]||{},id=S.mus&&S.mus!=='-'?S.mus:(S.mus==='-'?'':MUSDEF),t=id&&MTRACKS[id];if(t)zPrev=musPlay(t,S.mv==null?1:S.mv,.3)};
+ document.getElementById('tools').addEventListener('click',zStop);
+}
 refreshWorldSelects();resizeCanvas();init();try{refreshSaveInfo();if(saveInfo()&&!EMB)toast('Sauvegarde trouvée — Échap › Charger la sauvegarde',5200)}catch(_){}requestAnimationFrame(loop);
 </script>
 </body>

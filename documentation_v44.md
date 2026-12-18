@@ -1,0 +1,314 @@
+# Écho — Les profondeurs : documentation de l'éditeur (v44)
+
+Ce document décrit uniquement l'éditeur de monde intégré au jeu.
+
+## Sommaire
+
+1. Prise en main
+2. Barre d'outils
+3. Terrain et textures
+4. Sélection et copier-coller
+5. Bibliothèque de motifs
+6. Leviers, boutons, pistons, portes logiques
+7. Relier des éléments
+8. Piliers
+9. Éléments à poser
+10. Lumières
+11. Autres outils
+12. Sauvegarde, export et partage
+13. Éditeurs de sons, de musique et de créatures
+14. Raccourcis
+
+---
+
+## 1. Prise en main
+
+- Ouvrir l'éditeur avec le bouton ✎ du jeu, le quitter avec ✕.
+- Choisir un outil dans la barre du haut, puis cliquer ou glisser sur la carte.
+- Annuler avec `Ctrl+Z` ou le bouton ↶ (les dernières modifications sont gardées, quelques dizaines).
+- Supprimer l'élément sélectionné avec `Suppr`, ou avec l'outil « Suppr. clic » (clic sur l'élément).
+
+**Navigation**
+
+| Geste | Effet |
+|---|---|
+| Molette | Zoom |
+| `Ctrl` + molette | Taille du pinceau |
+| Clic molette, ou outil « Main » | Déplacer la vue |
+| Bouton « Tout voir » | Dézoomer sur le monde entier |
+
+**Rangée de réglages**
+
+- ● / ■ : forme du pinceau (rond ou carré).
+- « Repères » : affiche des étiquettes sur les éléments.
+- « Pinceau » : taille du pinceau.
+- ↶ : annuler.
+
+**Réglages du monde**
+
+- « Afficher les touches » : montre ou cache le mur des touches.
+- « Luminosité du monde » : ambiance générale.
+- « Taille du monde » : boutons ×1 (taille d'origine), ×4, ×9, ×12, ou dimensions libres avec « Appliquer ».
+- Ligne « Monde » : choisir, créer ou supprimer un monde.
+
+---
+
+## 2. Barre d'outils
+
+| Outil | Rôle |
+|---|---|
+| Roche | Pose de la roche |
+| Vide | Creuse (efface le terrain) |
+| Creux | Mur creux cassable |
+| Caché | Salle cachée |
+| Sélection | Sélectionner une zone, copier, couper, effacer, enregistrer en motif |
+| Bibliothèque | Poser un motif enregistré |
+| Levier, Bouton, Piston | Mécanismes |
+| Logique | Porte logique ET / OU |
+| Relier | Relier une source à une cible |
+| Son zone | Déclencheur de son au passage |
+| Créature | Insecte ou animal |
+| Touches | Mur des touches d'aide |
+| Écrans | Nom et ambiance de chaque écran |
+| Messages | Textes et tracés permanents à la craie |
+| Lumière | Source de lumière |
+| Éléments | Poser et déplacer piliers, orbes, objets, murs spéciaux |
+| Départ | Point de départ du test |
+| Main | Déplacer la vue |
+| Suppr. clic | Supprimer l'élément cliqué |
+
+Boutons de la rangée de sauvegarde : ▶ tester, 💾 sauvegarder, 📦 HTML jouable, ⤓ exporter, ⤒ importer, ⟲ niveau d'origine, ♫ éditeur de musique, ♪ éditeur de sons, ✕ quitter.
+
+---
+
+## 3. Terrain et textures
+
+Outils **Roche**, **Vide**, **Creux** et **Caché** : clic ou glisser pour peindre, avec la taille et la forme de pinceau choisies.
+
+### Style bloc (outils Roche et Creux)
+
+Le panneau « Style bloc » choisit la texture des cases posées :
+
+- Roche (défaut), Neige, Mousse, Végétation ;
+- « Couleur… » : une couleur libre.
+
+Deux aides :
+
+- **💧 Pipette** : cliquer un bloc existant copie son style dans le panneau.
+- **＋ Enregistrer** : range la couleur choisie dans une **palette de textures** (pastilles). Un clic sur une pastille la sélectionne, la croix la retire.
+
+---
+
+## 4. Sélection et copier-coller
+
+Outil **Sélection** :
+
+1. Glisser un rectangle sur la carte.
+2. Utiliser les boutons du panneau ou les raccourcis :
+
+| Bouton | Raccourci |
+|---|---|
+| Copier | `Ctrl+C` |
+| Couper | `Ctrl+X` |
+| Effacer | `Suppr` |
+| Coller | `Ctrl+V` |
+| ★ Enregistrer en motif | — |
+
+`Échap` annule la sélection.
+
+**Ce qui est copié :** la roche, le vide, les murs creux et les salles cachées, avec leurs textures.
+**Ce qui n'est pas copié :** leviers, boutons, pistons, lumières, piliers, portes (pour ne pas casser les liaisons).
+
+« Coller » passe sur l'outil Bibliothèque avec le contenu copié, prêt à être posé.
+
+---
+
+## 5. Bibliothèque de motifs
+
+Outil **Bibliothèque** : les décors enregistrés sont rangés par catégories repliables.
+
+**Enregistrer un motif** : sélectionner une zone, saisir un nom et une catégorie (facultatifs) dans le panneau Sélection, puis « ★ Enregistrer en motif ». Un nom vide donne « Motif 1 », « Motif 2 »…
+
+**Poser un motif**
+
+1. Cliquer une miniature.
+2. Cliquer sur la carte : le motif se pose centré sur le curseur, avec un aperçu. On peut le poser autant de fois que voulu.
+3. `Ctrl+Z` annule une pose. `Échap` lâche le motif.
+
+**Avant la pose**
+
+- ↻ Pivoter (90°), ↔ miroir gauche/droite, ↕ miroir haut/bas.
+- « Vide inclus » : les cases vides du motif effacent aussi le terrain (par défaut elles le laissent intact).
+- « Texture » : garder celle du motif, ou appliquer celle choisie dans « Style bloc ».
+
+**Gérer la bibliothèque**
+
+- Un clic sur l'en-tête d'une catégorie la replie ou la déplie ; « Tout replier » / « Tout déplier » agissent sur toutes. L'état est mémorisé.
+- Les champs « Nom du motif » et « Catégorie » se remplissent quand on clique un motif ; modifier puis cliquer **✔ Appliquer nom et catégorie**. Une catégorie vide remet le motif dans « Sans catégorie ».
+- **🗑 Supprimer** demande un second clic (« Confirmer ? ») dans les 3 secondes.
+- **⬇ Exporter** : fichier `echo-motifs.json` (motifs, catégories, palette de textures).
+- **⬆ Importer** : ajoute le contenu du fichier à la bibliothèque sans rien remplacer.
+
+---
+
+## 6. Leviers, boutons, pistons, portes logiques
+
+Chaque outil pose l'élément au clic ; un clic sur un élément existant le sélectionne et ouvre son panneau.
+
+**Levier**
+
+- Sens : penche à gauche ou à droite.
+- Caillou : côté d'inclinaison (défaut), tous côtés, jamais.
+- Action : cible (piston, mur cassable, porte, lumière, porte logique).
+- Usage : illimité ou unique (reste actif).
+- « Actif au départ ».
+- « +n cible(s) » : nombre de cibles supplémentaires ; « Vider » les retire.
+
+**Bouton**
+
+- Type : monostable ou bistable.
+- Action, usage (illimité ou unique), « Enfoncé au départ » (bistable), cibles supplémentaires.
+
+**Piston**
+
+- Sens : droite, gauche, bas, haut.
+- Portée : de 1 à 8.
+- « Déplié au départ ».
+- « 👁 Prévisualisation » : montre la course du piston.
+
+**Porte logique**
+
+- Opérateur : ET (toutes les entrées) ou OU (au moins une).
+- Liste des entrées, bouton « Vider ».
+- Action : ce qu'elle commande, avec cibles supplémentaires.
+
+---
+
+## 7. Relier des éléments
+
+Outil **Relier** :
+
+1. Cliquer la source : levier, bouton, pilier ou porte logique.
+2. Cliquer la cible : piston, mur cassable, porte, lumière ou porte logique.
+
+- `Alt` + clic, ou la case « Ajouter une cible », ajoute une cible sans retirer les autres. Une source peut donc commander plusieurs éléments.
+- Les liens sont tracés en pointillés dans l'éditeur.
+- Pour commander une porte logique, la relier comme cible d'une source ; elle devient une entrée.
+
+---
+
+## 8. Piliers
+
+- Cliquer un pilier avec l'outil Éléments ou Relier ouvre son panneau, qui indique son rôle (« Énigme d'origine » ou « Commande : … »).
+- Relié à une cible, un pilier se comporte comme un levier : allumé, il active sa cible ; éteint, il la désactive.
+- Réglages : « Allumé au départ », « Usage » (bascule, ou une seule fois et il reste allumé).
+- « Délier » retire tous les liens et remet le pilier dans l'énigme d'origine.
+- Un pilier relié ne fait plus partie de l'énigme d'origine ; si tous sont reliés, celle-ci ne se déclenche plus.
+
+---
+
+## 9. Éléments à poser
+
+Outil **Éléments** : choisir dans la liste « Poser / Déplacer », puis cliquer sur la carte. Glisser un élément existant le déplace. L'option « ✋ Déplacer seulement » évite de poser par erreur.
+
+- Pilier.
+- Orbes de pouvoir : double saut, ruée, pierre, lumière.
+- Objets : carte, crayon, crayons de couleur, craie, gomme, boussole.
+- Point de contrôle, caillou posé.
+- Mur cassable (bloc), porte (bloc), **mur au poing (bloc, 3 coups)**. Ces blocs se posent un par un ; le mur au poing s'ouvre en le frappant 3 fois de suite, son étiquette indique « Mur au poing ».
+- Stèle séquence, indice piliers, tuile puzzle, plaque note (éléments des énigmes d'origine) ; avec « Mode » (normal, strict, chrono) et « Détours ».
+
+`Maj` + clic droit retire un pilier, une tuile puzzle, une plaque, une orbe ou un point de contrôle.
+
+---
+
+## 10. Lumières
+
+Outil **Lumière** :
+
+- Clic sur la carte : pose une lampe.
+- Clic sur une lampe existante : la sélectionne ; les réglages du panneau s'appliquent à elle, et on peut la déplacer en glissant.
+- Outil « Suppr. clic » : retire une lampe.
+
+| Réglage | Valeurs |
+|---|---|
+| Couleur | libre |
+| Rayon | 60 à 360 |
+| Angle | 20° à 360° (360° = tout autour) |
+| Orientation | 0° = droite, 90° = bas, 270° = haut |
+| Intensité | 10 % à 100 % |
+| La roche bloque la lumière | case à cocher |
+| Commandée (éteinte au début) | case à cocher, à relier ensuite |
+| Ambiance | luminosité générale du monde |
+
+Les derniers réglages sont repris pour la lampe suivante.
+
+---
+
+## 11. Autres outils
+
+**Son zone** — déclenche un son au passage.
+
+- Son à jouer, déclenchement (à chaque passage ou une fois), qui déclenche (personnage, caillou, ou les deux), rayon.
+
+**Créature** — pose un insecte ou un animal.
+
+- Type, ouïe, vitesse, « ne tombe pas des plateformes », zone d'évolution.
+- « ✎ Créatures… » ouvre l'éditeur de créatures.
+
+**Touches** — mur des touches d'aide.
+
+- Poser les touches une par une, choisir l'action, touche large, « ??? tant que non débloquée », supprimer une touche, « Mur d'origine ».
+- Clic = poser ; clic sur une touche = la choisir ; glisser = la déplacer.
+
+**Écrans**
+
+- Nom de l'écran, ambiance sonore (intervalle, volume), musique et son volume, musique par défaut du monde, grille d'écrans, taille d'un écran.
+
+**Messages** — textes ou tracés libres permanents dans le monde.
+
+- Mode Texte ou Tracé libre, message (plusieurs lignes), couleur, taille, inclinaison, « Lumineux (visible dans le noir) ».
+- Clic = poser, clic sur un message = le choisir, glisser = le déplacer.
+
+**Départ** — point de départ du test. **Main** — déplace la vue.
+
+---
+
+## 12. Sauvegarde, export et partage
+
+- **💾 Sauvegarder** : enregistre le monde dans le navigateur.
+- **▶ Tester** : lance le monde en cours.
+- **📦 HTML jouable** : génère un fichier HTML autonome, jouable sans l'éditeur.
+- **⤓ Exporter / ⤒ Importer** : fichier `.json` d'un monde ; l'import accepte aussi un HTML jouable.
+- **⟲** : revenir au niveau d'origine.
+
+La bibliothèque de motifs et la palette de textures ne sont pas contenues dans un monde exporté : pour les partager, utiliser leur propre export (`echo-motifs.json`).
+
+Tout est conservé dans le stockage du navigateur : changer de navigateur ou vider ses données efface mondes, motifs et textures. Pensez à exporter.
+
+---
+
+## 13. Éditeurs de sons, de musique et de créatures
+
+Accessibles depuis la rangée de boutons de l'éditeur.
+
+- **♪ Éditeur de sons** : volumes et réglages des sons du jeu.
+- **♫ Éditeur de musique** : « + Nouvelle » génère un morceau à modifier. Réglages : nom, tempo, longueur, gamme, note de base, réverbération de grotte, écho, instruments par canal (volume, muet, attaque, relâche, filtre). Clic = poser une note (glisser = la rallonger) ; clic sur une note ou clic droit = la retirer ; clic sur le nom d'une note = l'écouter. Boutons : Écouter, Stop, Annuler, Hasard (ce canal), Vider ce canal.
+- **Éditeur de créatures** : partir d'un modèle (Scarabée, Chauve-souris, Luciole) ou créer la sienne.
+- Musiques et créatures s'exportent et s'importent en `.json` (un élément seul ou toute la bibliothèque) ; la case « Remplacer toute la bibliothèque » choisit entre remplacer et ajouter (par défaut : ajouter).
+
+---
+
+## 14. Raccourcis
+
+| Raccourci | Effet |
+|---|---|
+| `Ctrl+Z` | Annuler |
+| `Ctrl+C` / `Ctrl+X` / `Ctrl+V` | Copier / couper / coller la sélection |
+| `Suppr` | Supprimer l'élément sélectionné ; efface la zone avec l'outil Sélection |
+| `Échap` | Annuler la sélection, le motif tenu ou la pipette |
+| Molette | Zoom |
+| `Ctrl` + molette | Taille du pinceau |
+| Clic molette | Déplacer la vue |
+| `Alt` + clic (outil Relier) | Ajouter une cible |
+| `Maj` + clic droit | Retirer un pilier, une tuile, une plaque, une orbe ou un point de contrôle |
