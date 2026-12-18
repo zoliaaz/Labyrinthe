@@ -1,4 +1,4 @@
-# Écho — Les profondeurs : documentation de l'éditeur (v44)
+# Écho — Les profondeurs : documentation de l'éditeur (v45)
 
 Ce document décrit uniquement l'éditeur de monde intégré au jeu.
 
@@ -7,17 +7,18 @@ Ce document décrit uniquement l'éditeur de monde intégré au jeu.
 1. Prise en main
 2. Barre d'outils
 3. Terrain et textures
-4. Sélection et copier-coller
-5. Bibliothèque de motifs
-6. Leviers, boutons, pistons, portes logiques
-7. Relier des éléments
-8. Piliers
-9. Éléments à poser
-10. Lumières
-11. Autres outils
-12. Sauvegarde, export et partage
-13. Éditeurs de sons, de musique et de créatures
-14. Raccourcis
+4. Calques : premier plan et arrière-plan
+5. Sélection et copier-coller
+6. Bibliothèque de motifs
+7. Leviers, boutons, pistons, portes logiques
+8. Relier des éléments
+9. Piliers
+10. Éléments à poser
+11. Lumières
+12. Autres outils
+13. Sauvegarde, export et partage
+14. Éditeurs de sons, de musique et de créatures
+15. Raccourcis
 
 ---
 
@@ -60,7 +61,8 @@ Ce document décrit uniquement l'éditeur de monde intégré au jeu.
 | Roche | Pose de la roche |
 | Vide | Creuse (efface le terrain) |
 | Creux | Mur creux cassable |
-| Caché | Salle cachée |
+| Premier plan | Décor devant le personnage (il passe derrière) |
+| Arrière-plan | Décor derrière le personnage (il passe devant) |
 | Sélection | Sélectionner une zone, copier, couper, effacer, enregistrer en motif |
 | Bibliothèque | Poser un motif enregistré |
 | Levier, Bouton, Piston | Mécanismes |
@@ -83,9 +85,9 @@ Boutons de la rangée de sauvegarde : ▶ tester, 💾 sauvegarder, 📦 HTML jo
 
 ## 3. Terrain et textures
 
-Outils **Roche**, **Vide**, **Creux** et **Caché** : clic ou glisser pour peindre, avec la taille et la forme de pinceau choisies.
+Outils **Roche**, **Vide** et **Creux** : clic ou glisser pour peindre, avec la taille et la forme de pinceau choisies.
 
-### Style bloc (outils Roche et Creux)
+### Style bloc (outils Roche, Creux, Premier plan et Arrière-plan)
 
 Le panneau « Style bloc » choisit la texture des cases posées :
 
@@ -99,7 +101,26 @@ Deux aides :
 
 ---
 
-## 4. Sélection et copier-coller
+## 4. Calques : premier plan et arrière-plan
+
+Deux calques de décor s'ajoutent au terrain. Ils **ne bloquent pas** le personnage.
+
+| Outil | Effet en jeu |
+|---|---|
+| **Premier plan** | Le décor est dessiné devant le personnage, qui passe derrière et disparaît. |
+| **Arrière-plan** | Le décor est dessiné derrière le personnage, qui passe devant. Il n'est visible que dans les zones vides (la roche le recouvre). |
+
+- **Poser** : clic ou glisser, avec la taille et la forme du pinceau.
+- **Effacer** : clic droit (ou `Alt` + clic) avec l'outil du calque ; l'outil Vide n'efface pas les calques.
+- **Texture** : le panneau « Style bloc » s'applique (roche, neige, mousse, végétation, couleur libre), pipette et palette comprises. Avec l'outil Premier plan ou Arrière-plan, la pipette lit le style du calque.
+- **Dans l'éditeur** : le premier plan est dessiné à demi transparent avec une teinte orange, l'arrière-plan avec une teinte bleue, pour les repérer.
+- **Mur caché** : peindre du premier plan avec la texture de la roche voisine crée un mur ou un passage invisible, que le personnage traverse sans se voir. Le calque se règle aussi en couleur ou texture libre, ce qui permet des murs cachés de n'importe quel style.
+- Les calques s'annulent avec `Ctrl+Z`, se copient avec la **Sélection** et s'enregistrent dans les **motifs** ; ils sont inclus dans les mondes exportés et les HTML jouables.
+- Les salles cachées de l'ancien outil « Caché » (qui se révèlent quand un mur creux voisin est cassé) restent fonctionnelles dans les mondes existants, mais l'outil n'est plus proposé.
+
+---
+
+## 5. Sélection et copier-coller
 
 Outil **Sélection** :
 
@@ -116,14 +137,14 @@ Outil **Sélection** :
 
 `Échap` annule la sélection.
 
-**Ce qui est copié :** la roche, le vide, les murs creux et les salles cachées, avec leurs textures.
+**Ce qui est copié :** la roche, le vide, les murs creux, les salles cachées et les deux calques (premier plan, arrière-plan), avec leurs textures.
 **Ce qui n'est pas copié :** leviers, boutons, pistons, lumières, piliers, portes (pour ne pas casser les liaisons).
 
 « Coller » passe sur l'outil Bibliothèque avec le contenu copié, prêt à être posé.
 
 ---
 
-## 5. Bibliothèque de motifs
+## 6. Bibliothèque de motifs
 
 Outil **Bibliothèque** : les décors enregistrés sont rangés par catégories repliables.
 
@@ -151,7 +172,7 @@ Outil **Bibliothèque** : les décors enregistrés sont rangés par catégories 
 
 ---
 
-## 6. Leviers, boutons, pistons, portes logiques
+## 7. Leviers, boutons, pistons, portes logiques
 
 Chaque outil pose l'élément au clic ; un clic sur un élément existant le sélectionne et ouvre son panneau.
 
@@ -184,7 +205,7 @@ Chaque outil pose l'élément au clic ; un clic sur un élément existant le sé
 
 ---
 
-## 7. Relier des éléments
+## 8. Relier des éléments
 
 Outil **Relier** :
 
@@ -197,7 +218,7 @@ Outil **Relier** :
 
 ---
 
-## 8. Piliers
+## 9. Piliers
 
 - Cliquer un pilier avec l'outil Éléments ou Relier ouvre son panneau, qui indique son rôle (« Énigme d'origine » ou « Commande : … »).
 - Relié à une cible, un pilier se comporte comme un levier : allumé, il active sa cible ; éteint, il la désactive.
@@ -207,7 +228,7 @@ Outil **Relier** :
 
 ---
 
-## 9. Éléments à poser
+## 10. Éléments à poser
 
 Outil **Éléments** : choisir dans la liste « Poser / Déplacer », puis cliquer sur la carte. Glisser un élément existant le déplace. L'option « ✋ Déplacer seulement » évite de poser par erreur.
 
@@ -222,7 +243,7 @@ Outil **Éléments** : choisir dans la liste « Poser / Déplacer », puis cliqu
 
 ---
 
-## 10. Lumières
+## 11. Lumières
 
 Outil **Lumière** :
 
@@ -245,7 +266,7 @@ Les derniers réglages sont repris pour la lampe suivante.
 
 ---
 
-## 11. Autres outils
+## 12. Autres outils
 
 **Son zone** — déclenche un son au passage.
 
@@ -274,7 +295,7 @@ Les derniers réglages sont repris pour la lampe suivante.
 
 ---
 
-## 12. Sauvegarde, export et partage
+## 13. Sauvegarde, export et partage
 
 - **💾 Sauvegarder** : enregistre le monde dans le navigateur.
 - **▶ Tester** : lance le monde en cours.
@@ -288,7 +309,7 @@ Tout est conservé dans le stockage du navigateur : changer de navigateur ou vid
 
 ---
 
-## 13. Éditeurs de sons, de musique et de créatures
+## 14. Éditeurs de sons, de musique et de créatures
 
 Accessibles depuis la rangée de boutons de l'éditeur.
 
@@ -299,7 +320,7 @@ Accessibles depuis la rangée de boutons de l'éditeur.
 
 ---
 
-## 14. Raccourcis
+## 15. Raccourcis
 
 | Raccourci | Effet |
 |---|---|
@@ -311,4 +332,5 @@ Accessibles depuis la rangée de boutons de l'éditeur.
 | `Ctrl` + molette | Taille du pinceau |
 | Clic molette | Déplacer la vue |
 | `Alt` + clic (outil Relier) | Ajouter une cible |
+| Clic droit ou `Alt` + clic (outils Premier plan / Arrière-plan) | Effacer le calque |
 | `Maj` + clic droit | Retirer un pilier, une tuile, une plaque, une orbe ou un point de contrôle |
