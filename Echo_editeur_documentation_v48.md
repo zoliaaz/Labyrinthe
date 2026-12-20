@@ -1,4 +1,4 @@
-# Écho — Les profondeurs : documentation de l'éditeur (v45)
+# Écho — Les profondeurs : documentation de l'éditeur (v48)
 
 Ce document décrit uniquement l'éditeur de monde intégré au jeu.
 
@@ -7,7 +7,7 @@ Ce document décrit uniquement l'éditeur de monde intégré au jeu.
 1. Prise en main
 2. Barre d'outils
 3. Terrain et textures
-4. Calques : premier plan et arrière-plan
+4. Calques et eau
 5. Sélection et copier-coller
 6. Bibliothèque de motifs
 7. Leviers, boutons, pistons, portes logiques
@@ -23,6 +23,13 @@ Ce document décrit uniquement l'éditeur de monde intégré au jeu.
 ---
 
 ## 1. Prise en main
+
+**Emplacement des options :** les réglages de l'outil choisi s'affichent, au choix (liste « Options » à côté du bouton ●) :
+
+- **Panneau à gauche** (par défaut sur écran large) : un panneau qui va du haut de l'écran jusqu'à la barre du bas, et défile s'il est long. Le bouton « ▾ Options » le replie (« ▸ Options »). Il disparaît quand l'outil n'a pas de réglages.
+- **En bas** : les réglages restent dans la barre du bas, comme avant.
+
+Le choix est mémorisé. Sur petit écran (moins de 860 px de large), les options sont toujours en bas.
 
 - Ouvrir l'éditeur avec le bouton ✎ du jeu, le quitter avec ✕.
 - Choisir un outil dans la barre du haut, puis cliquer ou glisser sur la carte.
@@ -63,6 +70,7 @@ Ce document décrit uniquement l'éditeur de monde intégré au jeu.
 | Creux | Mur creux cassable |
 | Premier plan | Décor devant le personnage (il passe derrière) |
 | Arrière-plan | Décor derrière le personnage (il passe devant) |
+| Eau | Eau mortelle : le personnage réapparaît d'où il est tombé |
 | Sélection | Sélectionner une zone, copier, couper, effacer, enregistrer en motif |
 | Bibliothèque | Poser un motif enregistré |
 | Levier, Bouton, Piston | Mécanismes |
@@ -101,7 +109,7 @@ Deux aides :
 
 ---
 
-## 4. Calques : premier plan et arrière-plan
+## 4. Calques et eau
 
 Deux calques de décor s'ajoutent au terrain. Ils **ne bloquent pas** le personnage.
 
@@ -117,6 +125,15 @@ Deux calques de décor s'ajoutent au terrain. Ils **ne bloquent pas** le personn
 - **Mur caché** : peindre du premier plan avec la texture de la roche voisine crée un mur ou un passage invisible, que le personnage traverse sans se voir. Le calque se règle aussi en couleur ou texture libre, ce qui permet des murs cachés de n'importe quel style.
 - Les calques s'annulent avec `Ctrl+Z`, se copient avec la **Sélection** et s'enregistrent dans les **motifs** ; ils sont inclus dans les mondes exportés et les HTML jouables.
 - Les salles cachées de l'ancien outil « Caché » (qui se révèlent quand un mur creux voisin est cassé) restent fonctionnelles dans les mondes existants, mais l'outil n'est plus proposé.
+
+### Eau
+
+Outil **Eau** : se pose et s'efface comme les calques (clic ou glisser pour peindre, clic droit ou `Alt` + clic pour effacer).
+
+- En jeu, le personnage qui touche l'eau **meurt** : il coule en s'effaçant, puis réapparaît à l'endroit d'où il est tombé, c'est-à-dire sa dernière position sûre (sol non immergé), avec un court moment d'invulnérabilité.
+- L'eau se dessine par-dessus le terrain (translucide, avec une surface qui ondule), sauf dans la roche. Elle n'ajoute ni courant ni flottaison.
+- Un son « Chute dans l'eau » est joué ; il se règle dans l'éditeur de sons (♪) comme les autres.
+- L'eau se copie avec la Sélection, s'enregistre dans les motifs et dans les mondes exportés.
 
 ---
 
@@ -137,7 +154,7 @@ Outil **Sélection** :
 
 `Échap` annule la sélection.
 
-**Ce qui est copié :** la roche, le vide, les murs creux, les salles cachées et les deux calques (premier plan, arrière-plan), avec leurs textures.
+**Ce qui est copié :** la roche, le vide, les murs creux, les salles cachées, les deux calques (premier plan, arrière-plan) et l'eau, avec leurs textures.
 **Ce qui n'est pas copié :** leviers, boutons, pistons, lumières, piliers, portes (pour ne pas casser les liaisons).
 
 « Coller » passe sur l'outil Bibliothèque avec le contenu copié, prêt à être posé.
@@ -332,5 +349,5 @@ Accessibles depuis la rangée de boutons de l'éditeur.
 | `Ctrl` + molette | Taille du pinceau |
 | Clic molette | Déplacer la vue |
 | `Alt` + clic (outil Relier) | Ajouter une cible |
-| Clic droit ou `Alt` + clic (outils Premier plan / Arrière-plan) | Effacer le calque |
+| Clic droit ou `Alt` + clic (outils Premier plan / Arrière-plan / Eau) | Effacer le calque ou l'eau |
 | `Maj` + clic droit | Retirer un pilier, une tuile, une plaque, une orbe ou un point de contrôle |

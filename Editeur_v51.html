@@ -148,6 +148,28 @@ canvas{position:fixed;inset:0;width:100vw;height:100dvh;display:block;border-rad
 .pill-muted{font-size:10.5px;padding:1px 6px;border-radius:999px;background:#442622;color:#f3a395}
 
 .snd-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 16px;background:#11161a;border-top:1px solid #28323a}
+
+#ctxtoggle{display:none}
+@media (min-width:860px){
+ body.pm-left #ed{backdrop-filter:none}
+ body.pm-left #ctx-panels{position:fixed;left:0;top:auto;bottom:var(--edh,200px);height:auto;max-height:calc(100dvh - var(--edh,200px) - 12px);width:min(250px,32vw);overflow:auto;display:flex;flex-direction:column;align-content:flex-start;gap:8px;padding:10px 10px 10px calc(10px + env(safe-area-inset-left,0px));background:rgba(15,20,24,.97);border-right:1px solid #2c353d;border-top:1px solid #2c353d;border-radius:0 14px 0 0;box-shadow:6px 0 30px rgba(0,0,0,.45);z-index:6}
+ body.pm-left #ctx-panels:not(:has(.ctx-box.active)){display:none}
+ body.pm-left #ctx-panels:has(.ctx-box.active) #ctxtoggle{display:block;align-self:flex-start;padding:4px 12px}
+ body.pm-left #ctx-panels .ctx-box.active{padding:8px 10px;border:1px solid #2c353d;border-radius:10px;background:rgba(255,255,255,.03);gap:8px 12px;flex-wrap:wrap;flex:0 0 auto}
+ body.pm-left #ctx-panels .ctx-box.active>label{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}
+ body.pm-left #ctx-panels .ctx-box.active input[type=range]{flex:1 1 70px;min-width:60px;width:auto}
+ body.pm-left #ctx-panels .ctx-box.active select{max-width:100%;min-width:0}
+ body.pm-left #ctx-panels .ctx-box.active>label select,body.pm-left #ctx-panels .ctx-box.active>label input[type=text]{flex:1 1 auto}
+ body.pm-left #ctx-panels .ctx-box.active>label:has(input[type=checkbox]){justify-content:flex-start}
+ body.pm-left #ctx-panels .ctx-box.active{min-width:0;box-sizing:border-box;max-width:100%}
+ body.pm-left #ctx-panels{overflow-x:hidden}
+ body.pm-left #ctx-panels .ctx-box.active [id$='cols']{display:flex !important;flex-wrap:wrap;max-width:100%;gap:4px}
+ body.pm-left #ctx-panels .ctx-box.active input[type=text],body.pm-left #ctx-panels .ctx-box.active input[type=number]{max-width:100%;width:100%}
+ body.pm-left #ctx-panels .ctx-box.active small{width:100%}
+ body.pm-left #ctx-panels .ctx-box.active #mtlib,body.pm-left #ctx-panels .ctx-box.active #motlib{max-height:170px}
+ body.pm-left #ctx-panels.min .ctx-box.active{display:none}
+ body.pm-left #ctx-panels.min{width:auto;border-radius:0 14px 0 0}
+}
 </style>
 </head>
 <body>
@@ -156,8 +178,9 @@ canvas{position:fixed;inset:0;width:100vw;height:100dvh;display:block;border-rad
 <div id="chalkui" hidden><input id="chtxt" maxlength="14" autocomplete="off" placeholder="Mot court (vide = flèche)"><button id="chok" title="Poser la marque">Poser</button><button id="cher" title="Effacer la marque la plus proche">Effacer</button><button id="chx" title="Fermer">✕</button></div>
 <div id="mapov" hidden><div class="mapbar"><button id="mpmove" class="on" title="Déplacer la carte">✋ Main</button><button id="mppen" title="Dessiner au crayon">✎ Crayon</button><button id="mptxt" title="Écrire un mot sur la carte" hidden>Aa Texte</button><button id="mpera" title="Gomme : efface la partie du trait sous le curseur" hidden>⌫ Gomme</button><span id="mpcols" style="display:flex;gap:6px"></span><button id="mpundo" title="Annuler le dernier trait">↶ Annuler</button><button id="mpzin" title="Zoom +">＋</button><button id="mpzout" title="Zoom −">－</button><button id="mpclose" title="Fermer la carte">✕ Fermer</button></div><div id="mphint"></div><canvas id="mapcv"></canvas></div>
 <div id="ed" hidden>
-<div class="row" id="tools"><button data-t="#" title="Roche">Roche</button><button data-t="." title="Vide">Vide</button><button data-t="B" title="Mur creux cassable">Creux</button><button data-t="F" title="Premier plan : décor dessiné devant le personnage, qui passe derrière (et disparaît). Idéal pour les murs et passages cachés. Clic droit = effacer ce calque.">Premier plan</button><button data-t="A" title="Arrière-plan : décor dessiné derrière le personnage, qui passe devant. Clic droit = effacer ce calque.">Arrière-plan</button><button data-t="C" title="Sélection : glisse un rectangle, puis copie, coupe, efface ou enregistre en motif (Ctrl+C / Ctrl+X / Ctrl+V)">Sélection</button><button data-t="T" title="Bibliothèque de motifs : pose un décor enregistré, en le pivotant ou en le retournant">Bibliothèque</button><button data-t="L" title="Levier (bascule, main ou caillou)">Levier</button><button data-t="K" title="Bouton (monostable/bistable, main ou caillou)">Bouton</button><button data-t="Y" title="Piston (pousse / rétracte)">Piston</button><button data-t="G" title="Porte logique ET / OU">Logique</button><button data-t="R" title="Relier : clique une source (levier, bouton, porte logique), puis sa cible">Relier</button><button data-t="S" title="Déclencheur de son au passage">Son zone</button><button data-t="M" title="Créature : insecte ou animal">Créature</button><button data-t="W" title="Mur des touches : poser les touches une par une">Touches</button><button data-t="Z" title="Écrans : nom et ambiance sonore de chaque écran">Écrans</button><button data-t="N" title="Messages à la craie : textes et tracés permanents dans le monde">Messages</button><button data-t="l" title="Placer une source de lumière">Lumière</button><button data-t="E" title="Déplacer piliers, stèle, orbes et puzzles">Éléments</button><button data-t="s" title="Point de départ du test">Départ</button><button data-t="m" title="Déplacer la vue">Main</button><button data-t="X" title="Supprimer l'élément cliqué (levier, bouton, piston, pilier, orbe, tuile, plaque, zone son, lumière)">Suppr. clic</button></div>
+<div class="row" id="tools"><button data-t="#" title="Roche">Roche</button><button data-t="." title="Vide">Vide</button><button data-t="B" title="Mur creux cassable">Creux</button><button data-t="F" title="Premier plan : décor dessiné devant le personnage, qui passe derrière (et disparaît). Idéal pour les murs et passages cachés. Clic droit = effacer ce calque.">Premier plan</button><button data-t="Q" title="Eau : le personnage qui y tombe meurt et réapparaît à l’endroit d’où il est tombé. Clic droit = effacer.">Eau</button><button data-t="A" title="Arrière-plan : décor dessiné derrière le personnage, qui passe devant. Clic droit = effacer ce calque.">Arrière-plan</button><button data-t="C" title="Sélection : glisse un rectangle, puis copie, coupe, efface ou enregistre en motif (Ctrl+C / Ctrl+X / Ctrl+V)">Sélection</button><button data-t="T" title="Bibliothèque de motifs : pose un décor enregistré, en le pivotant ou en le retournant">Bibliothèque</button><button data-t="L" title="Levier (bascule, main ou caillou)">Levier</button><button data-t="K" title="Bouton (monostable/bistable, main ou caillou)">Bouton</button><button data-t="Y" title="Piston (pousse / rétracte)">Piston</button><button data-t="G" title="Porte logique ET / OU">Logique</button><button data-t="R" title="Relier : clique une source (levier, bouton, porte logique), puis sa cible">Relier</button><button data-t="S" title="Déclencheur de son au passage">Son zone</button><button data-t="M" title="Créature : insecte ou animal">Créature</button><button data-t="W" title="Mur des touches : poser les touches une par une">Touches</button><button data-t="Z" title="Écrans : nom et ambiance sonore de chaque écran">Écrans</button><button data-t="N" title="Messages à la craie : textes et tracés permanents dans le monde">Messages</button><button data-t="l" title="Placer une source de lumière">Lumière</button><button data-t="E" title="Déplacer piliers, stèle, orbes et puzzles">Éléments</button><button data-t="s" title="Point de départ du test">Départ</button><button data-t="m" title="Déplacer la vue">Main</button><button data-t="X" title="Supprimer l'élément cliqué (levier, bouton, piston, pilier, orbe, tuile, plaque, zone son, lumière)">Suppr. clic</button></div>
 <div id="ctx-panels">
+ <button type="button" id="ctxtoggle" title="Réduire ou afficher le panneau d’options">▾ Options</button>
  <div class="row ctx-box" id="mech-picker"><span style="color:#e8b04a;font-weight:600">Élément sélectionné :</span><select id="emechsel" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit"><option value="">— Aucun —</option></select><button type="button" id="efocusmech" title="Centrer la vue sur l'élément sélectionné">🎯</button><button type="button" id="edelmech" title="Supprimer l'élément sélectionné">🗑 Supprimer</button></div>
  <div class="row ctx-box" id="note-opts"><span style="color:#eef3f4;font-weight:600">Message à la craie :</span><select id="enmode" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:5px"><option value="t">Texte</option><option value="s">Tracé libre</option></select><textarea id="entxt" rows="2" maxlength="300" placeholder="Votre message… (Entrée = nouvelle ligne)" style="width:200px;background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:5px;font:inherit"></textarea><span id="encols" style="display:flex;gap:4px"></span><input type="color" id="encol" value="#eef3f4" style="width:34px;height:28px;padding:0;border:0;background:none"><label>Taille <input id="enS" type="range" min="10" max="48" value="18" style="width:70px"> <b id="enSv" style="color:#eef3f4">18</b></label><label>Inclinaison <input id="enR" type="range" min="-30" max="30" value="0" style="width:70px"> <b id="enRv" style="color:#eef3f4">0°</b></label><label><input type="checkbox" id="enG"> Lumineux (visible dans le noir)</label><button id="endel">Supprimer ce message</button><small style="color:#8a99a4">Texte : clic = poser, clic sur un message = le choisir, glisser = le déplacer. Tracé libre : maintenez et dessinez. « Suppr. clic » retire un message ou un tracé. Les messages sont permanents : le joueur ne peut pas les effacer.</small></div>
  <div class="row ctx-box" id="scr-opts"><span style="color:#7ec4e8;font-weight:600">Écran <b id="zname">—</b> :</span><label>Nom <input id="znm" type="text" maxlength="30" style="width:120px;background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:5px"></label><label>Ambiance <select id="zamb" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:5px"></select></label><label>Toutes les <input id="ziv" type="range" min="1" max="20" value="4" style="width:80px"> <b id="zivv" style="color:#7ec4e8">4 s</b></label><label>Volume <input id="zvol" type="range" min="0" max="100" value="50" style="width:70px"> <b id="zvolv" style="color:#7ec4e8">50%</b></label><label>Musique <select id="zmus" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:5px"></select></label><label>Vol. <input id="zmv" type="range" min="0" max="100" value="100" style="width:64px"> <b id="zmvv" style="color:#7ec4e8">100%</b></label><button id="zmplay" title="Écouter">▶</button><label>Musique par défaut du monde <select id="zmdef" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:5px"></select></label><button id="zmed">♫ Éditeur de musique…</button><label><input type="checkbox" id="zgrid"> Grille d’écrans</label><span style="color:#8a99a4">Taille d’un écran :</span><input id="zsw" type="number" min="8" max="128" style="width:58px;background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:5px"><span>×</span><input id="zsh" type="number" min="6" max="96" style="width:58px;background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:5px"><button id="zsap">Appliquer</button><small style="color:#8a99a4">Clic = choisir un écran. Seuls l’écran du joueur et ses voisins sont chargés et actifs.</small></div>
@@ -171,13 +194,13 @@ canvas{position:fixed;inset:0;width:100vw;height:100dvh;display:block;border-rad
  <div class="row ctx-box" id="pillar-opts"><span style="color:#c9d3da;font-weight:600">Pilier :</span><span id="epstat" style="color:#cfd8dc"></span><label><input type="checkbox" id="epstart"> Allumé au départ</label><label>Usage <select id="eponce" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit"><option value="">Bascule (allumé / éteint)</option><option value="1">Une seule fois (reste allumé)</option></select></label><span style="color:#8a99a4">+<b id="epmore" style="color:#c9d3da">0</b> cible(s)</span><button type="button" id="epunlink" title="Retirer tous les liens de ce pilier">Délier</button><small style="color:#8a99a4">Outil Relier : clique ce pilier, puis la cible (piston, porte, mur cassable, lumière, porte logique). Alt + clic = ajouter une cible. Un pilier relié ne fait plus partie de l’énigme d’origine.</small></div>
  <div class="row ctx-box" id="trg-opts"><span style="color:#7ec4e8;font-weight:600">Son zone :</span><label>Son <select id="etrsnd" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit"></select></label><label>Déclenchement <select id="etrmode" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit"><option value="repeat">À chaque passage</option><option value="once">1 fois</option></select></label><label>Déclenche <select id="etrwho" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit"><option value="p">Personnage</option><option value="s">Caillou</option><option value="ps">Personnage ou caillou</option></select></label><label>Rayon <input id="etrrad" type="range" min="16" max="120" value="36" style="width:70px"><b id="etrradv" style="color:#7ec4e8">36</b></label></div>
  <div class="row ctx-box" id="light-opts"><span style="color:#f5dc96;font-weight:600">Lumière :</span><label>Couleur <input type="color" id="elcol" value="#f5dc96" style="width:32px;height:26px;padding:0;border:none;background:none;cursor:pointer"></label><label>Rayon <input id="elrad" type="range" min="60" max="360" value="180" style="width:80px"><b id="elradv" style="color:#f5dc96">180</b></label><label>Angle <input id="elang" type="range" min="20" max="360" value="360" style="width:80px"><b id="elangv" style="color:#f5dc96">360°</b></label><label>Orientation <input id="eldir" type="range" min="0" max="355" step="5" value="90" style="width:80px"><b id="eldirv" style="color:#f5dc96">90°</b></label><label>Intensité <input id="elgain" type="range" min="10" max="100" value="90" style="width:70px"><b id="elgainv" style="color:#f5dc96">90%</b></label><label><input type="checkbox" id="elshadow" checked> La roche bloque la lumière</label><label>Ambiance <input id="elight" type="range" min="20" max="200" value="100" style="width:70px"><b id="elightv" style="color:#e8b04a">100%</b></label><label><input type="checkbox" id="elctl"> Commandée (éteinte au début)</label><small style="color:#8a99a4">Clic = poser · clic sur une lampe = la sélectionner (réglages, glisser pour la déplacer) · Supprimer pour la retirer. Orientation : 0° = droite, 90° = bas. Relie-la avec l'outil Relier.</small></div>
- <div class="row ctx-box" id="lay-opts"><span id="laytitle" style="font-weight:600;color:#e8b04a">Premier plan :</span><span id="laytxt" style="color:#cfd8dc"></span><small style="color:#8a99a4">Clic = poser · clic droit (ou Alt + clic) = effacer ce calque · la texture se choisit dans « Style bloc ». Les calques ne bloquent pas le personnage et se copient avec la Sélection.</small></div>
+ <div class="row ctx-box" id="lay-opts"><span id="laytitle" style="font-weight:600;color:#e8b04a">Premier plan :</span><span id="laytxt" style="color:#cfd8dc"></span><small style="color:#8a99a4">Clic = poser · clic droit (ou Alt + clic) = effacer ce calque · la texture des calques de décor se choisit dans « Style bloc ». Ils ne bloquent pas le personnage et se copient avec la Sélection.</small></div>
  <div class="row ctx-box" id="sel-opts"><span style="color:#7ec4e8;font-weight:600">Sélection :</span><span id="selinfo" style="color:#cfd8dc">Glisse pour sélectionner une zone</span><button type="button" id="selcopy" title="Ctrl+C">Copier</button><button type="button" id="selcut" title="Ctrl+X">Couper</button><button type="button" id="selclr" title="Suppr">Effacer</button><input type="text" id="selname" maxlength="30" placeholder="Nom du motif (facultatif)" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit;width:150px"><input type="text" id="selcat" list="motcats" maxlength="24" placeholder="Catégorie (facultatif)" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit;width:130px"><datalist id="motcats"></datalist><button type="button" id="selsave">★ Enregistrer en motif</button><button type="button" id="selpaste" title="Ctrl+V">Coller</button><small style="color:#8a99a4">Copie le terrain (roche, vide, creux, salles cachées) avec ses textures. Les leviers, pistons, lumières et portes ne sont pas copiés. Échap = annuler la sélection.</small></div>
  <div class="row ctx-box" id="mot-opts"><span style="color:#e8b04a;font-weight:600">Bibliothèque :</span><div id="motlib" style="flex:1 1 100%;max-height:210px;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:2px"></div><button type="button" id="mtfold" title="Replier toutes les catégories">▸ Tout replier</button><button type="button" id="mtunfold" title="Déplier toutes les catégories">▾ Tout déplier</button><button type="button" id="mtrot" title="Pivoter de 90°">↻ Pivoter</button><button type="button" id="mtfh" title="Miroir gauche/droite">↔</button><button type="button" id="mtfv" title="Miroir haut/bas">↕</button><label><input type="checkbox" id="mtvoid"> Vide inclus</label><label>Texture <select id="mttex" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit"><option value="tile">celle du motif</option><option value="current">celle choisie (Style bloc)</option></select></label><input type="text" id="mtname" maxlength="30" placeholder="Nom du motif" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit;width:150px"><input type="text" id="mtcat" list="motcats" maxlength="24" placeholder="Catégorie" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit;width:130px"><button type="button" id="mtrn" title="Applique le nom et la catégorie saisis au motif sélectionné (catégorie vide = sans catégorie)">✔ Appliquer nom et catégorie</button><button type="button" id="mtdel">🗑 Supprimer</button><button type="button" id="mtexp" title="Enregistre la bibliothèque et la palette de textures dans un fichier à partager">⬇ Exporter</button><button type="button" id="mtimp" title="Ajoute les motifs et textures d'un fichier à ta bibliothèque">⬆ Importer</button><input type="file" id="mtfile" accept=".json,application/json" hidden><small style="color:#8a99a4">Clique un motif puis clique sur la carte pour le poser (autant de fois que voulu). « Vide inclus » : les cases vides du motif effacent aussi le terrain. Échap = lâcher le motif.</small></div>
  <div class="row ctx-box" id="style-opts"><span style="color:#cfd8dc;font-weight:600">Style bloc :</span><select id="ebstyle" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit"><option value="default">Roche (défaut)</option><option value="snow">Neige</option><option value="moss">Mousse</option><option value="veg">Végétation</option><option value="custom">Couleur…</option></select><input type="color" id="ebcol" value="#5b7c99" title="Couleur personnalisée" style="width:32px;height:26px;padding:0;border:none;background:none;cursor:pointer"><button type="button" id="ebpip" title="Pipette : clique un bloc pour copier son style">💧 Pipette</button><button type="button" id="ebtexsave" title="Enregistrer cette couleur dans la palette de textures">＋ Enregistrer</button><span id="ebtex" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"></span></div>
  <div class="row ctx-box" id="ent-opts"><span style="color:#7ec4e8;font-weight:600">Poser / Déplacer :</span><select id="eentplace" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit"><option value="">✋ Déplacer seulement</option><option value="pillar">Pilier</option><option value="orb_dj">Orbe pouvoir : Double saut</option><option value="orb_dash">Orbe pouvoir : Ruée</option><option value="orb_st">Orbe pouvoir : Pierre</option><option value="orb_L">Orbe pouvoir : Lumière</option><option value="orb_map">Objet : Carte (papier)</option><option value="orb_pencil">Objet : Crayon</option><option value="orb_pencil2">Objet : Crayons de couleur</option><option value="orb_chalk">Objet : Craie</option><option value="orb_eraser">Objet : Gomme (effacer sur la carte)</option><option value="orb_compass">Objet : Boussole (position sur la carte)</option><option value="checkpoint">Point de contrôle</option><option value="stone">Caillou posé</option><option value="breakwall">Mur cassable (bloc)</option><option value="gate">Porte (bloc)</option><option value="fistwall">Mur au poing (bloc, 3 coups)</option><option value="steleBox">Stèle séquence</option><option value="pillarBox">Indice piliers</option><option value="tile">Tuile puzzle</option><option value="plate">Plaque note</option></select><small style="color:#8a99a4">Choisis un élément puis clique sur la carte pour le poser · glisse un élément pour le déplacer</small><select id="eentsel" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit"></select><button type="button" id="edelent" title="Supprimer l'élément sélectionné">🗑</button><label>Mode <select id="epuzmode" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit"><option value="normal">Normal</option><option value="strict">Strict (reset à l'erreur)</option><option value="timed">Chrono (14s)</option></select></label><label>Détours <input id="epuzshuf" type="range" min="1" max="8" value="4" style="width:55px"><b id="epuzshufv" style="color:#7ec4e8">4</b></label></div>
 </div>
-<div class="row" id="brush-row"><button id="eshape" title="Forme du pinceau : Rond / Carré">●</button><label><input type="checkbox" id="etags" checked> Repères</label><label>Pinceau <input id="esz" type="range" min="0" max="16" value="4"></label><button id="eun" title="Annuler">↶</button><button id="etest" title="Tester">▶</button><button id="esave" title="Sauvegarder ce monde">💾 Sauvegarder</button><button id="ehtml" title="Générer un fichier HTML autonome jouable sans éditeur">📦 HTML jouable</button><button id="eexp" title="Exporter le monde (fichier .json)">⤓</button><button id="eimp" title="Importer un monde (.json ou HTML jouable)">⤒</button><input id="efile" type="file" accept=".json,.html,.htm,application/json,text/html" hidden><button id="edef" title="Niveau d'origine">⟲</button><button id="emus" title="Éditeur de musique">♫</button><button id="esnd" title="Éditeur de sons">♪</button><button id="eout" title="Quitter">✕</button></div>
+<div class="row" id="brush-row"><label title="Où afficher les options de l’outil (écrans larges)">Options <select id="epmode" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit"><option value="left">Panneau à gauche</option><option value="base">En bas</option></select></label><button id="eshape" title="Forme du pinceau : Rond / Carré">●</button><label><input type="checkbox" id="etags" checked> Repères</label><label>Pinceau <input id="esz" type="range" min="0" max="16" value="4"></label><button id="eun" title="Annuler">↶</button><button id="etest" title="Tester">▶</button><button id="esave" title="Sauvegarder ce monde">💾 Sauvegarder</button><button id="ehtml" title="Générer un fichier HTML autonome jouable sans éditeur">📦 HTML jouable</button><button id="eexp" title="Exporter le monde (fichier .json)">⤓</button><button id="eimp" title="Importer un monde (.json ou HTML jouable)">⤒</button><input id="efile" type="file" accept=".json,.html,.htm,application/json,text/html" hidden><button id="edef" title="Niveau d'origine">⟲</button><button id="emus" title="Éditeur de musique">♫</button><button id="esnd" title="Éditeur de sons">♪</button><button id="eout" title="Quitter">✕</button></div>
 <div class="row" id="world-opts"><label><input type="checkbox" id="ekeys" checked> Afficher les touches</label><label>Luminosité du monde <input id="ewl" type="range" min="20" max="200" value="100" style="width:90px"> <b id="ewlv" style="color:#e8b04a">100%</b></label><button id="efit" title="Dézoomer pour voir le monde entier">Tout voir</button><span style="color:#8a99a4">Taille du monde :</span><input id="eww" type="number" min="128" max="640" style="width:66px;background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 6px;font:inherit"><span>×</span><input id="ehh" type="number" min="36" max="192" style="width:62px;background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 6px;font:inherit"><button id="ewap">Appliquer</button><button data-ws="128,36" title="Taille d'origine">×1</button><button data-ws="256,72" title="4 fois la surface">×4</button><button data-ws="384,108" title="9 fois la surface">×9</button><button data-ws="448,128" title="Environ 12 fois la surface">×12</button><small id="ewinfo" style="color:#8a99a4"></small></div>
 <div class="row"><label style="display:flex;align-items:center;gap:6px;flex:1;min-width:180px">Monde <select id="eworld" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:5px 8px;font:inherit;flex:1"></select></label><button id="edelw" title="Supprimer ce monde sauvegardé" style="color:#eb9ca9;border-color:#6b3540">🗑</button><span id="emsg" style="color:#74d6a8;font-size:12px"></span></div>
 <textarea id="edt" hidden rows="3" placeholder="Niveau exporté / à importer"></textarea>
@@ -379,6 +402,7 @@ const SFX0={
  vide:{L:[{f0:70,f1:70,d:.05,g:.02}]},
  casse:{L:[{w:'noise',d:.6,g:1.2,ft:'lowpass',fa:900,fb:900},{f0:60,f1:60,d:.5,g:.35}]},
  porte:{L:[{w:'noise',d:.7,g:3.2,ft:'lowpass',fa:220,fb:220},{f0:60,f1:60,d:.5,g:.35}]},
+ eau:{L:[{w:'noise',at:.02,d:.5,g:.8,ft:'lowpass',fa:1600,fb:260},{f0:240,f1:90,d:.3,g:.12}],rv:.25,rs:.9},
  pilier:{L:[{f0:415,f1:415,d:.4,g:.08}]},
  tuile:{L:[{f0:300,f1:300,d:.3,g:.08}]},
  piston:{L:[{w:'triangle',f0:115,f1:68,d:.18,g:.32},{w:'noise',d:.14,g:.28,ft:'lowpass',fa:620,fb:210}]},
@@ -401,6 +425,7 @@ const ACTION_INFO={
  vide:['Coup dans le vide','Toquer quand il n’y a aucun mur devant soi.'],
  casse:['Mur creux brisé','Quand un mur friable explose.'],
  porte:['Porte qui s’ouvre','Ouverture d’une porte de pierre.'],
+ eau:['Chute dans l’eau','Quand Écho tombe dans l’eau.'],
  pilier:['Pilier','Allumer ou éteindre un pilier d’énigme.'],
  tuile:['Tuile','Activer une tuile lumineuse.'],
  piston:['Piston','Déployer ou rétracter un piston mécanique.'],
@@ -471,7 +496,7 @@ let CPS=[],CP=null,RSH=0,START={x:336,y:981},chOn=0,chMode='chalk',LOGICS=[],DRA
 
 // ===== Créatures : scarabée aveugle (insecte) et chauve-souris (animal) =====
 const inField=e=>{const t=e.target;return !!t&&(t.tagName==='TEXTAREA'||(t.tagName==='INPUT'&&!['range','checkbox','button','color'].includes(t.type)))};
-let MSGS=[],GLOG=new Map(),SAVE_AUTO=ld('echoAutoSave',true)!==false,SCR={w:32,h:18},SCREENS={},pScr=[0,0],ambT=0,ambKey='',UL=Math.max(.2,Math.min(2,+ld('echoUL',1)||1)),MONS=[],SHOWKEYS=true,hasCompass=0,hasEraser=0,FIST=new Set(),LAYF={},LAYB={},LAYCACHE={F:null,B:null},TLIB=null,TEXL=null,LC=null,LPC=new Map(),KEYS=[],PT=11;
+let MSGS=[],GLOG=new Map(),SAVE_AUTO=ld('echoAutoSave',true)!==false,SCR={w:32,h:18},SCREENS={},pScr=[0,0],ambT=0,ambKey='',UL=Math.max(.2,Math.min(2,+ld('echoUL',1)||1)),MONS=[],SHOWKEYS=true,hasCompass=0,hasEraser=0,FIST=new Set(),LAYF={},LAYB={},LAYW={},LAYCACHE={F:null,B:null,Q:null},TLIB=null,TEXL=null,LC=null,LPC=new Map(),KEYS=[],PT=11;
 const KLg=k=>({ArrowLeft:'←',ArrowRight:'→',ArrowUp:'↑',ArrowDown:'↓',' ':'Esp',Enter:'⏎',Shift:'⇧',Mouse0:'ClG',Mouse1:'ClM',Mouse2:'ClD',Mouse3:'S4',Mouse4:'S5'}[k]||String(k).toUpperCase());
 // ===== Messages à la craie (permanents, posés dans l'éditeur) =====
 const NOTE_FONT='"Segoe Script","Bradley Hand","Brush Script MT","Lucida Handwriting",cursive',NCTX=document.createElement('canvas').getContext('2d');
@@ -825,7 +850,7 @@ function init(){
  const wSpawn=(CUR_WORLD!=='original'&&CUR_WORLD!=='draft'&&WORLDS[CUR_WORLD]&&WORLDS[CUR_WORLD].sp)?WORLDS[CUR_WORLD].sp:null;const activeSp=SP||wSpawn;p={x:activeSp?activeSp.x:10*T+16,y:activeSp?activeSp.y:31*T-11,vx:0,vy:0,face:1,g:0,coy:0,aj:0,dash:0,dcd:0,jb:0,ph:0,kn:0,cr:0,tc:0,stun:0,inv:0,ride:null,duck:false};
  hasDJ=hasDash=lights=hasSt=0;CP=null;RSH=0;VIS=1;hasMap=hasPencil=hasPencil2=hasChalk=hasCompass=hasEraser=0;MPV.rc=null;MPV.ghost=null;try{if(chOn)closeTxt();mapOn=0;mapov.hidden=true;showItemBtns();loadMapChalk()}catch(_){}ST=[];gopen={};knk={n:0,t:0};pr=[];done=false;
 
- LEVERS=[];BUTTONS=[];PISTONS=[];TRIGGERS=[];PLACED_LIGHTS=[];TILE_STYLES={};LAYF={};LAYB={};layTouch();EXTRA_LIGHTS=[];LOGICS=[];MONS=[];
+ LEVERS=[];BUTTONS=[];PISTONS=[];TRIGGERS=[];PLACED_LIGHTS=[];TILE_STYLES={};LAYF={};LAYB={};LAYW={};layTouch();EXTRA_LIGHTS=[];LOGICS=[];MONS=[];
  PILLAR_BOX={x:13*T,y:26*T};STELE_BOX={x:36*T,y:8*T};PUZ_TIMER=0;
  ed.puzRuleMode='normal';ed.puzShuffleCount=4;
  const wMech=(CUR_WORLD==='draft'&&DRAFT_MECH)?DRAFT_MECH:((CUR_WORLD!=='original'&&CUR_WORLD!=='draft'&&WORLDS[CUR_WORLD]&&WORLDS[CUR_WORLD].mech)?WORLDS[CUR_WORLD].mech:null);
@@ -835,7 +860,7 @@ function init(){
   PISTONS=(wMech.pistons||[]).map(q=>({...q,ext:q.inv?1:0,curExt:q.inv?1:0}));
   TRIGGERS=(wMech.triggers||[]).map(q=>({...q,_fired:false,_inside:false}));
   PLACED_LIGHTS=(wMech.placedLights||[]).map(q=>({...q,on:!q.ctl}));LOGICS=(wMech.logics||[]).map(q=>({...q,more:(q.more||[]).map(t=>({...t})),ins:Array.isArray(q.ins)?[...q.ins]:[],out:false,op:q.op||'and',targetType:q.targetType||'piston',target:q.target||null,tref:q.tref==null?null:q.tref}));if(Array.isArray(wMech.gates))wMech.gates.forEach(q=>{if(!GT.some(r=>r[2]===q[2]))GT.push([q[0],q[1],q[2]])});if(Array.isArray(wMech.fist))wMech.fist.forEach(id=>FIST.add(id));
-  TILE_STYLES=Object.assign({},wMech.tileStyles||{});LAYF=Object.assign({},wMech.layF||{});LAYB=Object.assign({},wMech.layB||{});layTouch();if(wMech.ctypes){let ch=0;for(const id in wMech.ctypes)if(EMB||!CTYPES[id]){CTYPES[id]=wMech.ctypes[id];ch=1}if(ch)saveCT()}MONS=(wMech.monsters||[]).map(mkMon);
+  TILE_STYLES=Object.assign({},wMech.tileStyles||{});LAYF=Object.assign({},wMech.layF||{});LAYB=Object.assign({},wMech.layB||{});LAYW=Object.assign({},wMech.layW||{});layTouch();if(wMech.ctypes){let ch=0;for(const id in wMech.ctypes)if(EMB||!CTYPES[id]){CTYPES[id]=wMech.ctypes[id];ch=1}if(ch)saveCT()}MONS=(wMech.monsters||[]).map(mkMon);
   if(Array.isArray(wMech.pillars)&&(wMech.pillars.length||wMech.v===2))P=wMech.pillars.map(q=>({x:q.x,y:q.y,lit:!!q.startOn&&!!q.targetType,id:q.id,startOn:!!q.startOn,once:!!q.once,targetType:q.targetType||undefined,target:q.target||null,tref:q.tref==null?null:q.tref,more:(q.more||[]).map(t=>({...t}))}));
   if(Array.isArray(wMech.tiles)&&(wMech.tiles.length||wMech.v===2)){TL=wMech.tiles.map(q=>({x:q.x,y:q.y,s:q.s,c:q.c,lit:!!q.lit}));tilesOk=TL.every(r=>r.lit)}
   if(Array.isArray(wMech.plates)&&(wMech.plates.length||wMech.v===2))PL=wMech.plates.map(q=>({x:q.x,y:q.y,k:q.k}));
@@ -1383,6 +1408,9 @@ function respawnCP(){
 function upd(){
  if(done)return;
  pScr=scrOf(p.x,p.y);ambientTick();musicTick();updateMechs();updMons();carryRide();
+ if(p.drown>0){p.drown--;p.y+=.6;if(p.drown===0)drownRespawn();return}
+ if(p.g&&!waterAt(p.x,p.y)&&!waterAt(p.x,p.y+8)){p.safeX=p.x;p.safeY=p.y}
+ if(waterAt(p.x,p.y)||waterAt(p.x,p.y+8)){startDrown();return}
  if(K.rs){RSH++;if(RSH>=48){respawnCP();RSH=0}}else RSH=0;
  const ax=(K.r?1:0)-(K.l?1:0);if(ax)p.face=ax;
  p.dcd--;
@@ -1499,13 +1527,14 @@ function draw(t){
  drawMechs(t);drawMons(t);drawScreens();drawNoteSel();
  O.forEach(o=>{if(o.c||g[o.y/U|0][o.x/U|0]=='h')return;if(o.t=='st'){const y0=o.y+16;x.fillStyle='#7d8890';x.beginPath();x.moveTo(o.x-10,y0);x.lineTo(o.x-6,y0-10);x.lineTo(o.x+2,y0-13);x.lineTo(o.x+9,y0-7);x.lineTo(o.x+11,y0);x.closePath();x.fill();x.fillStyle='#98a3ab';x.beginPath();x.moveTo(o.x-6,y0-10);x.lineTo(o.x+2,y0-13);x.lineTo(o.x+1,y0-6);x.closePath();x.fill();x.fillStyle='#6a747c';x.beginPath();x.arc(o.x+13,y0-3,4,Math.PI,0);x.fill();return}if(drawItemOrb(o))return;const col=o.t=='L'?'#eaf2f5':o.t=='dj'?'#4fb3a9':o.t=='st'?'#9aa5ad':'#e8b04a';x.save();x.shadowBlur=18;x.shadowColor=col;x.fillStyle=col;x.beginPath();x.arc(o.x,o.y+Math.sin(t/400+o.x)*3,8,0,7);x.fill();x.restore()});
  ST.forEach(s=>{x.fillStyle='#9aa5ad';x.beginPath();x.arc(s.x,s.y,3,0,7);x.fill()});pr.forEach(a=>{x.fillStyle=a.c;x.globalAlpha=Math.min(1,a.l/20);x.fillRect(a.x,a.y,3,3)});x.globalAlpha=1;
- x.save();x.translate(p.x,p.y+11);if(p.inv>0&&(p.inv>>2)%2)x.globalAlpha=.35;x.scale(1+.2*p.cr,1-.38*p.cr);
+ x.save();x.translate(p.x,p.y+11);if(p.inv>0&&(p.inv>>2)%2)x.globalAlpha=.35;if(p.drown>0)x.globalAlpha=Math.max(0,p.drown/36)*.85;x.scale(1+.2*p.cr,1-.38*p.cr);
  const sw=p.g?Math.sin(p.ph):0,sw2=p.g?Math.sin(p.ph+1.6):0;
  x.shadowColor='#cfd8dc';x.shadowBlur=14;x.fillStyle='#f2f6f8';x.beginPath();x.arc(0,-11,11,0,7);x.fill();x.shadowBlur=0;
  x.fillStyle=hasDJ?'#6fd49a':'#f2f6f8';x.beginPath();x.arc(-5+sw*3,-1,3,0,7);x.arc(5-sw*3,-1,3,0,7);x.fill();
  const hx=p.face*(12+(p.kn>0?7*Math.sin(p.kn*.26):0)),hy=-9+sw2*2+p.cr*8;
  x.fillStyle=hasDash?'#e8b04a':'#f2f6f8';x.beginPath();x.arc(hx,hy,2.6,0,7);x.fill();x.fillStyle='#b8c4cb';x.beginPath();x.arc(-p.face*5,hy-sw2*2,2.6,0,7);x.fill();
- x.restore();x.fillStyle='#11161a';x.beginPath();x.arc(p.x+p.face*4*(1+.2*p.cr),p.y+11+(-14+p.cr*5)*(1-.38*p.cr),2,0,7);x.fill();
+ x.restore();if(!(p.drown>0)){x.fillStyle='#11161a';x.beginPath();x.arc(p.x+p.face*4*(1+.2*p.cr),p.y+11+(-14+p.cr*5)*(1-.38*p.cr),2,0,7);x.fill()}
+ if(z>=.3)drawWater(t,cx,cy,vw,vh);
  if(z>=.3)drawLayer('F',cx,cy,vw,vh);
  x.restore();
  if(!edit){
@@ -1556,31 +1585,32 @@ function renderLighting(cx,cy,sx,sy,ls,dkA){
 const TCH='#.Bh';
 const MOT_MAX=256;
 function getLib(){if(!TLIB){TLIB=ld('echoTiles',[]);if(!Array.isArray(TLIB))TLIB=[]}return TLIB}
-function saveLib(){sv('echoTiles',getLib().map(q=>({id:q.id,n:q.n,w:q.w,h:q.h,c:q.c,s:q.s||{},f:q.f||{},b:q.b||{},cat:q.cat||''})))}
+function saveLib(){sv('echoTiles',getLib().map(q=>({id:q.id,n:q.n,w:q.w,h:q.h,c:q.c,s:q.s||{},f:q.f||{},b:q.b||{},wt:q.wt||{},cat:q.cat||''})))}
 function getTex(){if(!TEXL){TEXL=ld('echoTex',[]);if(!Array.isArray(TEXL))TEXL=[]}return TEXL}
 function saveTex(){sv('echoTex',getTex())}
-function cloneStamp(S){return{id:S.id,n:S.n,w:S.w,h:S.h,c:S.c,s:{...(S.s||{})},f:{...(S.f||{})},b:{...(S.b||{})},cat:S.cat||''}}
+function cloneStamp(S){return{id:S.id,n:S.n,w:S.w,h:S.h,c:S.c,s:{...(S.s||{})},f:{...(S.f||{})},b:{...(S.b||{})},wt:{...(S.wt||{})},cat:S.cat||''}}
 function getFold(){return ld('echoMotFold',[])}
 function setFold(a){sv('echoMotFold',a)}
 function stampFromRect(r){
- const w=r[2]-r[0]+1,h=r[3]-r[1]+1;let c='';const sty={},fL={},bL={};
+ const w=r[2]-r[0]+1,h=r[3]-r[1]+1;let c='';const sty={},fL={},bL={},wL={};
  for(let j=r[1];j<=r[3];j++)for(let i=r[0];i<=r[2];i++){
   const ch=g[j][i];c+=TCH.includes(ch)?ch:'.';
-  const sv0=TILE_STYLES[i+','+j];if(sv0&&(ch==='#'||ch==='B'))sty[(j-r[1])*w+(i-r[0])]=sv0;const kk0=i+','+j,ix=(j-r[1])*w+(i-r[0]);if(LAYF[kk0]!==undefined)fL[ix]=LAYF[kk0];if(LAYB[kk0]!==undefined)bL[ix]=LAYB[kk0]}
- return{w,h,c,s:sty,f:fL,b:bL}}
+  const sv0=TILE_STYLES[i+','+j];if(sv0&&(ch==='#'||ch==='B'))sty[(j-r[1])*w+(i-r[0])]=sv0;const kk0=i+','+j,ix=(j-r[1])*w+(i-r[0]);if(LAYF[kk0]!==undefined)fL[ix]=LAYF[kk0];if(LAYB[kk0]!==undefined)bL[ix]=LAYB[kk0];if(LAYW[kk0]!==undefined)wL[ix]='water'}
+ return{w,h,c,s:sty,f:fL,b:bL,wt:wL}}
 function stampXf(S,mode){
  const w=S.w,h=S.h;let nw=w,nh=h,map;
  if(mode==='rot'){nw=h;nh=w;map=(nx,ny)=>[ny,h-1-nx]}
  else if(mode==='fh')map=(nx,ny)=>[w-1-nx,ny];else map=(nx,ny)=>[nx,h-1-ny];
- let c='';const sty={},nf={},nb={};
- for(let ny=0;ny<nh;ny++)for(let nx=0;nx<nw;nx++){const m=map(nx,ny),oi=m[1]*w+m[0],ni=ny*nw+nx;c+=S.c[oi];if(S.s&&S.s[oi])sty[ni]=S.s[oi];if(S.f&&S.f[oi])nf[ni]=S.f[oi];if(S.b&&S.b[oi])nb[ni]=S.b[oi]}
- return{id:S.id,n:S.n,w:nw,h:nh,c,s:sty,f:nf,b:nb,cat:S.cat||''}}
+ let c='';const sty={},nf={},nb={},nt={};
+ for(let ny=0;ny<nh;ny++)for(let nx=0;nx<nw;nx++){const m=map(nx,ny),oi=m[1]*w+m[0],ni=ny*nw+nx;c+=S.c[oi];if(S.s&&S.s[oi])sty[ni]=S.s[oi];if(S.f&&S.f[oi])nf[ni]=S.f[oi];if(S.b&&S.b[oi])nb[ni]=S.b[oi];if(S.wt&&S.wt[oi])nt[ni]=S.wt[oi]}
+ return{id:S.id,n:S.n,w:nw,h:nh,c,s:sty,f:nf,b:nb,wt:nt,cat:S.cat||''}}
 function styleCol(st){return st==='snow'?'#e6eef3':st==='moss'?'#5f8f55':st==='veg'?'#4c9a58':(st&&st[0]==='#')?st:'#7d8a96'}
 function stampCanvas(S){
  if(S._cv)return S._cv;
  const cvs=document.createElement('canvas');cvs.width=S.w*U;cvs.height=S.h*U;const c=cvs.getContext('2d');
  if(S.b)for(const k in S.b){const q=+k;c.fillStyle=dimCol(styleCol(S.b[k]));c.fillRect((q%S.w)*U,((q/S.w)|0)*U,U,U)}
  for(let y=0;y<S.h;y++)for(let xx=0;xx<S.w;xx++){const i=y*S.w+xx,ch=S.c[i];if(ch==='.')continue;c.fillStyle=ch==='#'?styleCol(S.s&&S.s[i]):ch==='B'?'#9c8460':'rgba(216,111,140,.55)';c.fillRect(xx*U,y*U,U,U)}
+ if(S.wt)for(const k in S.wt){const q=+k;c.fillStyle='rgba(60,140,210,.65)';c.fillRect((q%S.w)*U,((q/S.w)|0)*U,U,U)}
  if(S.f)for(const k in S.f){const q=+k;c.fillStyle=styleCol(S.f[k]);c.fillRect((q%S.w)*U,((q/S.w)|0)*U,U,U);c.fillStyle='rgba(232,176,74,.3)';c.fillRect((q%S.w)*U,((q/S.w)|0)*U,U,U)}
  S._cv=cvs;return cvs}
 function stampThumb(S){
@@ -1597,7 +1627,7 @@ function setCellsRec(list){ // list: [i,j,ch,style]
  const rec=[];
  list.forEach(([i,j,ch,sty,lay])=>{
   if(i<1||j<1||i>=W*M-1||j>=H*M-1)return;
-  if(lay){const Lm=lay==='F'?LAYF:LAYB,k0=i+','+j,pv=Lm[k0]===undefined?null:Lm[k0],nv=sty==null?null:sty;if(pv===nv)return;rec.push([i,j,'.',pv,lay]);if(nv==null)delete Lm[k0];else Lm[k0]=nv;layTouch();return}
+  if(lay){const Lm=layMapOf(lay),k0=i+','+j,pv=Lm[k0]===undefined?null:Lm[k0],nv=sty==null?null:sty;if(pv===nv)return;rec.push([i,j,'.',pv,lay]);if(nv==null)delete Lm[k0];else Lm[k0]=nv;layTouch();return}
   const prevCh=g[j][i];if(!TCH.includes(prevCh))return;
   const prevSt=TILE_STYLES[i+','+j]||'default',nst=sty||'default';
   if(prevCh===ch&&prevSt===nst)return;
@@ -1613,7 +1643,7 @@ function selCopy(cut){
  updateToolPanels()}
 function selClear(quiet){
  if(!ed.selR)return;const r=ed.selR,l=[];
- for(let j=r[1];j<=r[3];j++)for(let i=r[0];i<=r[2];i++){l.push([i,j,'.','default']);const k1=i+','+j;if(LAYF[k1]!==undefined)l.push([i,j,'.',null,'F']);if(LAYB[k1]!==undefined)l.push([i,j,'.',null,'A'])}
+ for(let j=r[1];j<=r[3];j++)for(let i=r[0];i<=r[2];i++){l.push([i,j,'.','default']);const k1=i+','+j;if(LAYF[k1]!==undefined)l.push([i,j,'.',null,'F']);if(LAYB[k1]!==undefined)l.push([i,j,'.',null,'A']);if(LAYW[k1]!==undefined)l.push([i,j,'.',null,'Q'])}
  const n=setCellsRec(l);if(!quiet)setEdMsg(n?'Zone effacée (Ctrl+Z pour annuler)':'Rien à effacer');updateToolPanels()}
 function startPaste(){
  if(!ed.clip)return;ed.stamp=cloneStamp(ed.clip);ed.stampId=null;
@@ -1629,7 +1659,7 @@ function placeStamp(wx,wy){
   if(ch==='#'||ch==='B')sty=cur?currentTileStyle():((S.s&&S.s[idx])||'default');
   l.push([i0+xx,j0+y,ch,sty])}
  for(let y=0;y<S.h;y++)for(let xx=0;xx<S.w;xx++){const idx=y*S.w+xx,i=i0+xx,j=j0+y;
-  [['F',S.f],['A',S.b]].forEach(([w,mp])=>{const sv=mp&&mp[idx];if(sv!==undefined)l.push([i,j,'.',cur?currentTileStyle():sv,w]);else if(incl)l.push([i,j,'.',null,w])})}
+  [['F',S.f],['A',S.b],['Q',S.wt]].forEach(([w,mp])=>{const sv=mp&&mp[idx];if(sv!==undefined)l.push([i,j,'.',w==='Q'?'water':(cur?currentTileStyle():sv),w]);else if(incl)l.push([i,j,'.',null,w])})}
  const n=setCellsRec(l);
  setEdMsg(n?'Motif posé (Ctrl+Z pour annuler)':'Rien n’a changé à cet endroit')}
 function drawTileOverlay(){
@@ -1650,7 +1680,7 @@ function pickStyleAt(wx,wy){
  const es=document.getElementById('ebstyle'),ec=document.getElementById('ebcol');
  if(es)es.value=ed.bStyle;if(ec&&ed.bCol)ec.value=ed.bCol;
  setEdMsg('Pipette : style copié ('+(stv==='default'?'roche':stv[0]==='#'?stv:stv)+')');updTilePanels()}
-function cleanLay(mp,n){const o={};if(mp&&typeof mp==='object')for(const k in mp){const v=mp[k],q=+k;if(Number.isInteger(q)&&q>=0&&q<n&&typeof v==='string'&&(v==='default'||['snow','moss','veg'].includes(v)||/^#[0-9a-fA-F]{6}$/.test(v)))o[k]=v}return o}
+function cleanLay(mp,n){const o={};if(mp&&typeof mp==='object')for(const k in mp){const v=mp[k],q=+k;if(Number.isInteger(q)&&q>=0&&q<n&&typeof v==='string'&&(v==='default'||v==='water'||['snow','moss','veg'].includes(v)||/^#[0-9a-fA-F]{6}$/.test(v)))o[k]=v}return o}
 function renderTex(){
  const box=document.getElementById('ebtex');if(!box)return;box.innerHTML='';
  getTex().forEach((t,k)=>{
@@ -1687,7 +1717,7 @@ function renderLib(){
    row.appendChild(b)});
   box.appendChild(row)})}
 function updTilePanels(){
- const lo=document.getElementById('lay-opts');if(lo){const on=ed.tool==='F'||ed.tool==='A';lo.classList.toggle('active',on);if(on){document.getElementById('laytitle').textContent=ed.tool==='F'?'Premier plan :':'Arrière-plan :';document.getElementById('laytxt').textContent=ed.tool==='F'?'le personnage passe derrière (il disparaît) — idéal pour un mur ou un passage caché.':'le personnage passe devant — décor de fond, visible dans les zones vides.'}}
+ const lo=document.getElementById('lay-opts');if(lo){const on=ed.tool==='F'||ed.tool==='A'||ed.tool==='Q';lo.classList.toggle('active',on);if(on){document.getElementById('laytitle').textContent=ed.tool==='F'?'Premier plan :':ed.tool==='A'?'Arrière-plan :':'Eau :';document.getElementById('laytxt').textContent=ed.tool==='F'?'le personnage passe derrière (il disparaît) — idéal pour un mur ou un passage caché.':ed.tool==='A'?'le personnage passe devant — décor de fond, visible dans les zones vides.':'le personnage qui y entre meurt et réapparaît à l’endroit d’où il est tombé (dernier sol sûr). Il se dessine par-dessus le terrain, sauf dans la roche.'}}
  const so=document.getElementById('sel-opts'),mo=document.getElementById('mot-opts');
  if(so){so.classList.toggle('active',ed.tool==='C');
   const r=ed.selR;
@@ -1705,7 +1735,7 @@ function updTilePanels(){
  $('selcopy').onclick=()=>selCopy(false);$('selcut').onclick=()=>selCopy(true);$('selclr').onclick=()=>selClear();$('selpaste').onclick=()=>startPaste();
  $('selsave').onclick=()=>{
   if(!ed.selR)return;const S=stampFromRect(ed.selR);
-  if(S.c.indexOf('#')===-1&&S.c.indexOf('B')===-1&&S.c.indexOf('h')===-1&&!Object.keys(S.f||{}).length&&!Object.keys(S.b||{}).length){setEdMsg('La zone est vide : rien à enregistrer');return}
+  if(S.c.indexOf('#')===-1&&S.c.indexOf('B')===-1&&S.c.indexOf('h')===-1&&!Object.keys(S.f||{}).length&&!Object.keys(S.b||{}).length&&!Object.keys(S.wt||{}).length){setEdMsg('La zone est vide : rien à enregistrer');return}
   const nm=$('selname').value;
   S.id='m'+Date.now().toString(36)+Math.random().toString(36).slice(2,4);S.n=(nm||'').trim().slice(0,30)||('Motif '+(getLib().length+1));S.cat=($('selcat').value||'').trim().slice(0,24);
   getLib().push(S);saveLib();ed.clip=cloneStamp(S);$('selname').value='';setEdMsg('Motif « '+S.n+' » enregistré : il est dans l’outil Bibliothèque ('+getLib().length+' motif(s))');
@@ -1725,7 +1755,7 @@ function updTilePanels(){
   saveLib();renderLib();setEdMsg('Motif « '+S.n+' » '+(cat?'rangé dans « '+cat+' »':'sans catégorie'))};
  let delT=0;$('mtdel').onclick=()=>{const k=getLib().findIndex(q=>q.id===ed.stampId);if(k===-1)return;if(!delT){$('mtdel').textContent='Confirmer ?';delT=setTimeout(()=>{delT=0;$('mtdel').textContent='🗑 Supprimer'},3000);return}clearTimeout(delT);delT=0;$('mtdel').textContent='🗑 Supprimer';getLib().splice(k,1);saveLib();ed.stamp=null;ed.stampId=null;updateToolPanels();setEdMsg('Motif supprimé')};
  $('mtexp').onclick=()=>{
-  const data={format:'echo-motifs',v:1,motifs:getLib().map(q=>({n:q.n,w:q.w,h:q.h,c:q.c,s:q.s||{},f:q.f||{},b:q.b||{},cat:q.cat||''})),textures:getTex()};
+  const data={format:'echo-motifs',v:1,motifs:getLib().map(q=>({n:q.n,w:q.w,h:q.h,c:q.c,s:q.s||{},f:q.f||{},b:q.b||{},wt:q.wt||{},cat:q.cat||''})),textures:getTex()};
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='echo-motifs.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);setEdMsg('Bibliothèque exportée ('+data.motifs.length+' motif(s), '+data.textures.length+' texture(s))')};
  $('mtimp').onclick=()=>$('mtfile').click();
  $('mtfile').onchange=e=>{
@@ -1737,7 +1767,7 @@ function updTilePanels(){
    (d.motifs||[]).forEach(m=>{
     if(!m||!Number.isInteger(m.w)||!Number.isInteger(m.h)||m.w<1||m.h<1||m.w>MOT_MAX||m.h>MOT_MAX||typeof m.c!=='string'||m.c.length!==m.w*m.h||/[^#.Bh]/.test(m.c))return;
     const sty={};if(m.s&&typeof m.s==='object')for(const k in m.s){const v=m.s[k];if(typeof v==='string'&&(['snow','moss','veg'].includes(v)||/^#[0-9a-fA-F]{6}$/.test(v)))sty[k]=v}
-    getLib().push({id:'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),n:String(m.n||'Motif').slice(0,30),w:m.w,h:m.h,c:m.c,s:sty,f:cleanLay(m.f,m.w*m.h),b:cleanLay(m.b,m.w*m.h),cat:String(m.cat||'').slice(0,24)});nm++});
+    getLib().push({id:'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),n:String(m.n||'Motif').slice(0,30),w:m.w,h:m.h,c:m.c,s:sty,f:cleanLay(m.f,m.w*m.h),b:cleanLay(m.b,m.w*m.h),wt:cleanLay(m.wt,m.w*m.h),cat:String(m.cat||'').slice(0,24)});nm++});
    (d.textures||[]).forEach(t=>{if(t&&/^#[0-9a-fA-F]{6}$/.test(t.col)&&!getTex().some(q=>q.col.toLowerCase()===t.col.toLowerCase())){getTex().push({n:String(t.n||t.col).slice(0,24),col:t.col});nt++}});
    saveLib();saveTex();updateToolPanels();setEdMsg('Importé : '+nm+' motif(s), '+nt+' texture(s) ajoutée(s)')
   }catch(err){setEdMsg('Fichier non reconnu (attendu : export de la bibliothèque)')}};
@@ -1749,6 +1779,15 @@ function updTilePanels(){
   if(getTex().some(q=>q.col.toLowerCase()===col.toLowerCase())){setEdMsg('Cette couleur est déjà dans la palette');return}
   getTex().push({n:'Texture '+(getTex().length+1),col});saveTex();renderTex();setEdMsg('Texture enregistrée dans la palette')};
 }
+{
+ const sel=document.getElementById('epmode'),m=ld('echoPanelMode','left');
+ document.body.classList.toggle('pm-left',m!=='base');sel.value=m==='base'?'base':'left';
+ sel.onchange=()=>{sv('echoPanelMode',sel.value);document.body.classList.toggle('pm-left',sel.value==='left')};
+ const ct=document.getElementById('ctxtoggle');
+ ct.onclick=()=>{const pn=document.getElementById('ctx-panels');pn.classList.toggle('min');ct.textContent=pn.classList.contains('min')?'▸ Options':'▾ Options'}}
+{
+ const edEl=document.getElementById('ed'),setH=()=>document.documentElement.style.setProperty('--edh',Math.ceil(edEl.getBoundingClientRect().height)+'px');
+ if(window.ResizeObserver)new ResizeObserver(setH).observe(edEl);setH();addEventListener('resize',setH)}
 let last=0,acc=0;
 function loop(t){
  acc+=Math.min(50,t-last);last=t;
@@ -1869,7 +1908,7 @@ function mechSnapshot(){
   triggers:TRIGGERS.map(q=>({id:q.id,x:q.x,y:q.y,r:q.r,soundId:q.soundId,who:q.who||'p',once:!!q.once})),
   placedLights:PLACED_LIGHTS.map(q=>({id:q.id,x:q.x,y:q.y,r:q.r||180,col:q.col||'#f5dc96',ctl:!!q.ctl,ang:(q.ang>0&&q.ang<360)?q.ang:360,dir:q.dir==null?90:q.dir,gain:q.gain==null?.9:q.gain,shadow:q.shadow!==false})),
   gates:GT.filter(q=>q[2]>4&&gateAlive(q)).map(q=>[q[0],q[1],q[2]]),fist:[...FIST].filter(id=>GT.some(q=>q[2]===id&&gateAlive(q))),
-  tileStyles:{...TILE_STYLES},layF:{...LAYF},layB:{...LAYB},lightScale:ed.lightScale||1,
+  tileStyles:{...TILE_STYLES},layF:{...LAYF},layB:{...LAYB},layW:{...LAYW},lightScale:ed.lightScale||1,
   pillars:P.map(q=>({x:q.x,y:q.y??31*T,...(pLinked(q)?{id:ensurePid(q),targetType:q.targetType,target:q.target||null,tref:rf(q),once:!!q.once,startOn:!!q.startOn,more:mo(q)}:{})})),tiles:TL.map(q=>({x:q.x,y:q.y??30*T,s:q.s,c:q.c,lit:!!q.lit})),plates:PL.map(q=>({x:q.x,y:q.y??12*T,k:q.k})),
   orbs:O.map(q=>({x:q.x,y:q.y,t:q.t})),checkpoints:CPS.map(q=>({x:q.x,y:q.y})),size:{w:W,h:H},notes:MSGS.length?MSGS.map(n=>({k:n.k,x:n.x,y:n.y,t:n.t,c:n.c,s:n.s,r:n.r,g:n.g,w:n.w,p:n.p})):undefined,music:musicSnap(),scr:{w:SCR.w,h:SCR.h},screens:Object.keys(SCREENS).length?SCREENS:undefined,keys:SHOWKEYS?undefined:false,keywall:KEYS.map(k=>({a:k.a,x:k.x,y:k.y,w:k.w,u:k.u})),monsters:MONS.map(q=>({id:q.id,k:q.k,x:Math.round(q.hx),y:Math.round(q.hy),r:q.r0||undefined,s:q.s0,ng:!!q.ng0,z:q.z0||undefined})),ctypes:usedCT(),pillarBox:{...PILLAR_BOX},steleBox:{...STELE_BOX},
   puzRuleMode:ed.puzRuleMode||'normal',puzShuffleCount:ed.puzShuffleCount||4};
@@ -1886,11 +1925,12 @@ function currentTileStyle(){
  if(ed.bStyle==='custom')return ed.bCol||'#5b7c99';
  return ed.bStyle||'default';
 }
-function layTouch(){LAYCACHE.F=null;LAYCACHE.B=null}
-function layArr(w){if(!LAYCACHE[w]){const Mp=w==='F'?LAYF:LAYB,a=[];for(const k in Mp){const q=k.split(',');a.push([+q[0],+q[1],Mp[k]])}LAYCACHE[w]=a}return LAYCACHE[w]}
-function layRestore(it){const Lm=it[4]==='F'?LAYF:LAYB,k=it[0]+','+it[1];if(it[3]==null)delete Lm[k];else Lm[k]=it[3];layTouch()}
+function layTouch(){LAYCACHE.F=null;LAYCACHE.B=null;LAYCACHE.Q=null}
+function layMapOf(c){return c==='F'?LAYF:c==='A'?LAYB:LAYW}
+function layArr(w){if(!LAYCACHE[w]){const Mp=w==='F'?LAYF:w==='Q'?LAYW:LAYB,a=[];for(const k in Mp){const q=k.split(',');a.push([+q[0],+q[1],Mp[k]])}LAYCACHE[w]=a}return LAYCACHE[w]}
+function layRestore(it){const Lm=layMapOf(it[4]),k=it[0]+','+it[1];if(it[3]==null)delete Lm[k];else Lm[k]=it[3];layTouch()}
 function paintLayer(ci,cj,r,t){
- const Lm=t==='F'?LAYF:LAYB,stSel=currentTileStyle();
+ const Lm=layMapOf(t),stSel=t==='Q'?'water':currentTileStyle();
  for(let dj=-r;dj<=r;dj++)for(let di=-r;di<=r;di++){if(ed.shape!='square'&&di*di+dj*dj>r*r)continue;const i=ci+di,j=cj+dj;if(i<1||j<1||i>=W*M-1||j>=H*M-1)continue;
   const k=i+','+j,prev=Lm[k]===undefined?null:Lm[k],nv=ed.lerase?null:stSel;
   if(prev===nv)continue;
@@ -1913,8 +1953,23 @@ function drawLayer(w,cx,cy,vw,vh){
   x.fillStyle=col;x.fillRect(i*U,j*U,U,U);
   if(edit){x.fillStyle=bg?'rgba(126,196,232,.22)':'rgba(232,176,74,.28)';x.fillRect(i*U,j*U,U,U)}}
  x.restore()}
+function drawWater(t,cx,cy,vw,vh){
+ const arr=layArr('Q');if(!arr.length)return;
+ const x0=cx/U-1,y0=cy/U-1,x1=(cx+vw)/U+1,y1=(cy+vh)/U+1,ph=(t||0)/260,tk=((t||0)/400)|0;
+ x.save();
+ for(let q=0;q<arr.length;q++){const a=arr[q],i=a[0],j=a[1];if(i<x0||i>x1||j<y0||j>y1||solid(i,j))continue;
+  const top=LAYW[i+','+(j-1)]===undefined;
+  x.fillStyle=top?'rgba(90,172,228,.64)':'rgba(34,98,162,.6)';x.fillRect(i*U,j*U,U,U);
+  if(top){const o=Math.round(Math.sin(ph+i*.7));x.fillStyle='rgba(196,236,255,.85)';x.fillRect(i*U,j*U+o,U,2)}
+  else if(((hh(i,j)+tk)%13)===0){x.fillStyle='rgba(160,214,255,.4)';x.fillRect(i*U+1,j*U+1,2,2)}}
+ x.restore()}
+function waterAt(wx,wy){const i=wx/U|0,j=wy/U|0;return LAYW[i+','+j]!==undefined&&!solid(i,j)}
+function startDrown(){p.drown=36;p.vx=0;p.vy=0;p.dash=0;dust(p.x,p.y,14,'#9fd8ff');playAction('eau',1,1);noise(p.x,p.y,.5)}
+function drownRespawn(){
+ p.x=(p.safeX!=null)?p.safeX:START.x;p.y=(p.safeY!=null)?p.safeY:START.y;
+ p.vx=0;p.vy=0;p.dash=0;p.inv=70;p.drown=0;dust(p.x,p.y,10,'#cfd8dc')}
 function paint(wx,wy){const ci=Math.floor(wx/U),cj=Math.floor(wy/U),r=ed.size,t=ed.tool;if(t=='s'||t=='m'||t=='L'||t=='K'||t=='Y'||t=='S'||t=='l'||t=='E'||t=='R'||t=='G'||t=='X'||t=='M'||t=='W'||t=='Z'||t=='N'||t=='C'||t=='T')return;
- if(t==='F'||t==='A'){paintLayer(ci,cj,r,t);return}
+ if(t==='F'||t==='A'||t==='Q'){paintLayer(ci,cj,r,t);return}
  const stSel=currentTileStyle();
  for(let dj=-r;dj<=r;dj++)for(let di=-r;di<=r;di++){if(ed.shape!='square'&&di*di+dj*dj>r*r)continue;const i=ci+di,j=cj+dj;if(i<1||j<1||i>=W*M-1||j>=H*M-1)continue;
   const prevSt=TILE_STYLES[i+','+j]||'default';
@@ -2619,7 +2674,7 @@ function updateToolPanels(){
   }
  }
 
- const isBrushTool=['#','.','B','h','F','A'].includes(ed.tool);
+ const isBrushTool=['#','.','B','h','F','A','Q'].includes(ed.tool);
  const esh=document.getElementById('eshape'),esz=document.getElementById('esz');
  if(esh)esh.style.display=isBrushTool?'':'none';
  if(esz&&esz.parentElement)esz.parentElement.style.display=isBrushTool?'':'none';
