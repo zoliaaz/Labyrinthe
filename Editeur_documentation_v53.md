@@ -1,4 +1,4 @@
-# Écho — Les profondeurs : documentation de l'éditeur (v48)
+# Écho — Les profondeurs : documentation de l'éditeur (v53)
 
 Ce document décrit uniquement l'éditeur de monde intégré au jeu.
 
@@ -26,7 +26,7 @@ Ce document décrit uniquement l'éditeur de monde intégré au jeu.
 
 **Emplacement des options :** les réglages de l'outil choisi s'affichent, au choix (liste « Options » à côté du bouton ●) :
 
-- **Panneau à gauche** (par défaut sur écran large) : un panneau qui va du haut de l'écran jusqu'à la barre du bas, et défile s'il est long. Le bouton « ▾ Options » le replie (« ▸ Options »). Il disparaît quand l'outil n'a pas de réglages.
+- **Panneau à gauche** (par défaut sur écran large) : un panneau étroit (environ 250 px) posé juste au-dessus de la barre du bas, dans le coin gauche ; sa hauteur s'adapte à son contenu et il défile s'il est plus long. Le bouton « ▾ Options » le replie (« ▸ Options »). Il disparaît quand l'outil n'a pas de réglages.
 - **En bas** : les réglages restent dans la barre du bas, comme avant.
 
 Le choix est mémorisé. Sur petit écran (moins de 860 px de large), les options sont toujours en bas.
@@ -292,6 +292,7 @@ Les derniers réglages sont repris pour la lampe suivante.
 **Créature** — pose un insecte ou un animal.
 
 - Type, ouïe, vitesse, « ne tombe pas des plateformes », zone d'évolution.
+- **« Vole en permanence (se promène sans alerte) »** (créatures volantes agressives, comme la chauve-souris) : au lieu de dormir accrochée à son point de départ, elle se promène lentement en vol autour de lui (dans sa zone si elle en a une, sinon dans un rayon d'environ 120). Elle reste agressive : un bruit ou la proximité du personnage la lance en chasse, et elle reprend sa promenade ensuite. Réglage à fixer avant de poser la créature.
 - « ✎ Créatures… » ouvre l'éditeur de créatures.
 
 **Touches** — mur des touches d'aide.
@@ -301,7 +302,12 @@ Les derniers réglages sont repris pour la lampe suivante.
 
 **Écrans**
 
-- Nom de l'écran, ambiance sonore (intervalle, volume), musique et son volume, musique par défaut du monde, grille d'écrans, taille d'un écran.
+- Nom de l'écran, musique et son volume, musique par défaut du monde, grille d'écrans, taille d'un écran.
+- **Ambiance sonore à plusieurs sons** (paysage sonore) : chaque écran peut superposer jusqu'à 8 sons d'ambiance. Pour chacun : le son, « Toutes les N s » (1 à 30) et le volume. Les sons se déclenchent au hasard autour de cet intervalle, avec à chaque fois une hauteur, un volume et une position stéréo (gauche/droite) légèrement différents, ce qui donne un rendu vivant et non répétitif.
+- **Sons de nature et d'animaux fournis** : Grillon, Criquet grave, Goutte d'eau, Goutte lointaine, Crapaud, Hibou, Oiseau, Chauve-souris (cri), Insecte volant, Souffle de vent, Ruissellement, Petits pas, Couinement, Craquement de roche, Grondement lointain. Ils sont réglables dans l'éditeur de sons (♪) comme les autres.
+- **Préréglages** (liste « Préréglage… » puis « Appliquer », qui remplace les sons de l'écran) : Grotte humide, Nuit vivante, Souterrain mystérieux, Ruisseau en sous-bois, Forêt calme.
+- « ▶ Écouter l'ambiance » joue le paysage sonore de l'écran choisi pour l'essayer (« ■ Arrêter » pour couper).
+- Les anciennes ambiances à un seul son continuent de fonctionner et se convertissent en une couche dès qu'on les modifie.
 
 **Messages** — textes ou tracés libres permanents dans le monde.
 
@@ -331,7 +337,7 @@ Tout est conservé dans le stockage du navigateur : changer de navigateur ou vid
 Accessibles depuis la rangée de boutons de l'éditeur.
 
 - **♪ Éditeur de sons** : volumes et réglages des sons du jeu.
-- **♫ Éditeur de musique** : « + Nouvelle » génère un morceau à modifier. Réglages : nom, tempo, longueur, gamme, note de base, réverbération de grotte, écho, instruments par canal (volume, muet, attaque, relâche, filtre). Clic = poser une note (glisser = la rallonger) ; clic sur une note ou clic droit = la retirer ; clic sur le nom d'une note = l'écouter. Boutons : Écouter, Stop, Annuler, Hasard (ce canal), Vider ce canal.
+- **♫ Éditeur de musique** : « + Nouvelle » génère un morceau à modifier. Réglages : nom, tempo (40 à 200), longueur (de 1 à **32 mesures**), gamme, note de base, réverbération de grotte, écho, instruments par canal (volume, muet, **attaque jusqu'à 3 s, relâche jusqu'à 6 s**, filtre ; instruments : carré, impulsion, dent de scie, triangle, sinus et **souffle** — un bruit filtré qui prend la hauteur de la note, utile pour le vent et les textures). Longueur des notes : de 1 à **64 pas** (un pas = une double croche ; 16 pas = une mesure). Clic = poser une note (glisser = la rallonger) ; clic sur une note ou clic droit = la retirer ; clic sur le nom d'une note = l'écouter. Boutons : Écouter, Stop, Annuler, Hasard (ce canal), Vider ce canal.
 - **Éditeur de créatures** : partir d'un modèle (Scarabée, Chauve-souris, Luciole) ou créer la sienne.
 - Musiques et créatures s'exportent et s'importent en `.json` (un élément seul ou toute la bibliothèque) ; la case « Remplacer toute la bibliothèque » choisit entre remplacer et ajouter (par défaut : ajouter).
 

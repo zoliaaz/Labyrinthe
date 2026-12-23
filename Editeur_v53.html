@@ -183,9 +183,9 @@ canvas{position:fixed;inset:0;width:100vw;height:100dvh;display:block;border-rad
  <button type="button" id="ctxtoggle" title="Réduire ou afficher le panneau d’options">▾ Options</button>
  <div class="row ctx-box" id="mech-picker"><span style="color:#e8b04a;font-weight:600">Élément sélectionné :</span><select id="emechsel" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit"><option value="">— Aucun —</option></select><button type="button" id="efocusmech" title="Centrer la vue sur l'élément sélectionné">🎯</button><button type="button" id="edelmech" title="Supprimer l'élément sélectionné">🗑 Supprimer</button></div>
  <div class="row ctx-box" id="note-opts"><span style="color:#eef3f4;font-weight:600">Message à la craie :</span><select id="enmode" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:5px"><option value="t">Texte</option><option value="s">Tracé libre</option></select><textarea id="entxt" rows="2" maxlength="300" placeholder="Votre message… (Entrée = nouvelle ligne)" style="width:200px;background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:5px;font:inherit"></textarea><span id="encols" style="display:flex;gap:4px"></span><input type="color" id="encol" value="#eef3f4" style="width:34px;height:28px;padding:0;border:0;background:none"><label>Taille <input id="enS" type="range" min="10" max="48" value="18" style="width:70px"> <b id="enSv" style="color:#eef3f4">18</b></label><label>Inclinaison <input id="enR" type="range" min="-30" max="30" value="0" style="width:70px"> <b id="enRv" style="color:#eef3f4">0°</b></label><label><input type="checkbox" id="enG"> Lumineux (visible dans le noir)</label><button id="endel">Supprimer ce message</button><small style="color:#8a99a4">Texte : clic = poser, clic sur un message = le choisir, glisser = le déplacer. Tracé libre : maintenez et dessinez. « Suppr. clic » retire un message ou un tracé. Les messages sont permanents : le joueur ne peut pas les effacer.</small></div>
- <div class="row ctx-box" id="scr-opts"><span style="color:#7ec4e8;font-weight:600">Écran <b id="zname">—</b> :</span><label>Nom <input id="znm" type="text" maxlength="30" style="width:120px;background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:5px"></label><label>Ambiance <select id="zamb" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:5px"></select></label><label>Toutes les <input id="ziv" type="range" min="1" max="20" value="4" style="width:80px"> <b id="zivv" style="color:#7ec4e8">4 s</b></label><label>Volume <input id="zvol" type="range" min="0" max="100" value="50" style="width:70px"> <b id="zvolv" style="color:#7ec4e8">50%</b></label><label>Musique <select id="zmus" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:5px"></select></label><label>Vol. <input id="zmv" type="range" min="0" max="100" value="100" style="width:64px"> <b id="zmvv" style="color:#7ec4e8">100%</b></label><button id="zmplay" title="Écouter">▶</button><label>Musique par défaut du monde <select id="zmdef" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:5px"></select></label><button id="zmed">♫ Éditeur de musique…</button><label><input type="checkbox" id="zgrid"> Grille d’écrans</label><span style="color:#8a99a4">Taille d’un écran :</span><input id="zsw" type="number" min="8" max="128" style="width:58px;background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:5px"><span>×</span><input id="zsh" type="number" min="6" max="96" style="width:58px;background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:5px"><button id="zsap">Appliquer</button><small style="color:#8a99a4">Clic = choisir un écran. Seuls l’écran du joueur et ses voisins sont chargés et actifs.</small></div>
+ <div class="row ctx-box" id="scr-opts"><span style="color:#7ec4e8;font-weight:600">Écran <b id="zname">—</b> :</span><label>Nom <input id="znm" type="text" maxlength="30" style="width:120px;background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:5px"></label><div id="zlayers" style="display:flex;flex-direction:column;gap:6px;flex:1 1 100%;width:100%"></div><div class="row" style="gap:8px;flex-wrap:wrap;width:100%"><button type="button" id="zadd">＋ Ajouter un son d’ambiance</button><select id="zpre" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:5px"><option value="">Préréglage…</option></select><button type="button" id="zprea" title="Remplace les sons de cet écran par le préréglage">Appliquer</button><button type="button" id="zaplay">▶ Écouter l’ambiance</button></div><small style="color:#8a99a4;width:100%">Chaque son se déclenche au hasard environ « toutes les N s », avec une hauteur, un volume et une position stéréo un peu différents à chaque fois. Superposez plusieurs sons (gouttes, vent, insectes, animaux…) pour un paysage sonore vivant.</small><label>Musique <select id="zmus" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:5px"></select></label><label>Vol. <input id="zmv" type="range" min="0" max="100" value="100" style="width:64px"> <b id="zmvv" style="color:#7ec4e8">100%</b></label><button id="zmplay" title="Écouter">▶</button><label>Musique par défaut du monde <select id="zmdef" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:5px"></select></label><button id="zmed">♫ Éditeur de musique…</button><label><input type="checkbox" id="zgrid"> Grille d’écrans</label><span style="color:#8a99a4">Taille d’un écran :</span><input id="zsw" type="number" min="8" max="128" style="width:58px;background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:5px"><span>×</span><input id="zsh" type="number" min="6" max="96" style="width:58px;background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:5px"><button id="zsap">Appliquer</button><small style="color:#8a99a4">Clic = choisir un écran. Seuls l’écran du joueur et ses voisins sont chargés et actifs.</small></div>
  <div class="row ctx-box" id="keys-opts"><span style="color:#cfd8dc;font-weight:600">Touche du mur :</span><label>Action <select id="ekact" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:5px"></select></label><label style="flex-direction:row;display:flex;gap:6px;align-items:center"><input type="checkbox" id="ekw"> Touche large</label><label style="flex-direction:row;display:flex;gap:6px;align-items:center"><input type="checkbox" id="eku"> ??? tant que non débloquée</label><button id="ekdel">Supprimer cette touche</button><button id="ekreset">Mur d’origine</button><small style="color:#8a99a4">Clic = poser une touche · clic sur une touche = la choisir, glisser = la déplacer · « Suppr. clic » = retirer.</small></div>
- <div class="row ctx-box" id="mon-opts"><span style="color:#d86f8c;font-weight:600">Créature :</span><label>Type <select id="emkind" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:5px"></select></label><button id="emedit" style="background:#222b33;color:#dfe8ec;border:1px solid #3a4650;border-radius:8px;padding:5px 10px;cursor:pointer">✎ Créatures…</button><label>Ouïe <input id="emrad" type="range" min="80" max="520" value="260" style="width:80px"> <b id="emradv" style="color:#d86f8c">260</b></label><label>Vitesse <input id="emspd" type="range" min="50" max="200" value="100" style="width:70px"> <b id="emspdv" style="color:#d86f8c">100%</b></label><label style="display:flex;gap:4px;align-items:center"><input type="checkbox" id="emng"> Ne tombe pas des plateformes (sol)</label><label>Zone <input id="emzone" type="range" min="0" max="600" value="0" style="width:80px"> <b id="emzonev" style="color:#d86f8c">libre</b></label><small style="color:#8a99a4">Clic = poser, clic sur une créature = la retirer. Elle est aveugle : elle réagit aux coups, aux pierres et à la ruée. Une pierre ou une ruée l’assomme.</small></div>
+ <div class="row ctx-box" id="mon-opts"><span style="color:#d86f8c;font-weight:600">Créature :</span><label>Type <select id="emkind" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:5px"></select></label><button id="emedit" style="background:#222b33;color:#dfe8ec;border:1px solid #3a4650;border-radius:8px;padding:5px 10px;cursor:pointer">✎ Créatures…</button><label>Ouïe <input id="emrad" type="range" min="80" max="520" value="260" style="width:80px"> <b id="emradv" style="color:#d86f8c">260</b></label><label>Vitesse <input id="emspd" type="range" min="50" max="200" value="100" style="width:70px"> <b id="emspdv" style="color:#d86f8c">100%</b></label><label style="display:flex;gap:4px;align-items:center"><input type="checkbox" id="emng"> Ne tombe pas des plateformes (sol)</label><label style="display:flex;gap:4px;align-items:center" title="Créature volante agressive : elle se promène en vol près de son point de départ au lieu de dormir, et chasse quand elle est alertée"><input type="checkbox" id="emrm"> Vole en permanence (se promène sans alerte)</label><label>Zone <input id="emzone" type="range" min="0" max="600" value="0" style="width:80px"> <b id="emzonev" style="color:#d86f8c">libre</b></label><small style="color:#8a99a4">Clic = poser, clic sur une créature = la retirer. Elle est aveugle : elle réagit aux coups, aux pierres et à la ruée. Une pierre ou une ruée l’assomme.</small></div>
  <div class="row ctx-box" id="lever-opts"><span style="color:#e8b04a;font-weight:600">Levier :</span><label>Sens <select id="elside" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit"><option value="left">Penche à gauche ↙</option><option value="right">Penche à droite ↘</option></select></label><label>Caillou <select id="elstone" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit"><option value="tilt">Côté d'inclinaison (défaut)</option><option value="any">Tous côtés</option><option value="none">Jamais</option></select></label><label>Action <select id="eltarget" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit"><option value="piston">Piston</option><option value="wall">Mur cassable</option><option value="gate">Porte</option><option value="light">Lumière</option><option value="logic">→ Porte logique</option></select></label><select id="elpistonid" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit"></select><label>Usage <select id="elonce" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit"><option value="">Illimité</option><option value="1">Unique (reste actif)</option></select></label><label><input type="checkbox" id="elstart"> Actif au départ</label><span style="color:#8a99a4">+<b id="elmore" style="color:#6fd49a">0</b> cible(s)</span><button type="button" id="elmoreclr" title="Retirer les cibles supplémentaires">Vider</button></div>
  <div class="row ctx-box" id="piston-opts"><span style="color:#e8b04a;font-weight:600">Piston :</span><label>Sens <select id="epdir" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit"><option value="r">Droite →</option><option value="l">Gauche ←</option><option value="d">Bas ↓</option><option value="u">Haut ↑</option></select></label><label><input type="checkbox" id="epinv"> Déplié au départ</label><label>Portée <input id="eplen" type="range" min="1" max="8" value="3" style="width:70px"><b id="eplenv" style="color:#e8b04a">3</b></label><button type="button" id="eprevbtn" class="on" title="Prévisualiser la course du piston">👁 Prévisualisation</button></div>
  <div class="row ctx-box" id="btn-opts"><span style="color:#6fd49a;font-weight:600">Bouton :</span><label>Type <select id="ebmode" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit"><option value="mono">Monostable</option><option value="bi">Bistable</option></select></label><label>Action <select id="ebtarget" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit"><option value="piston">Piston</option><option value="wall">Mur cassable</option><option value="gate">Porte</option><option value="light">Lumière</option><option value="logic">→ Porte logique</option></select></label><select id="ebpistonid" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit"></select><label>Usage <select id="ebonce" style="background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:4px 8px;font:inherit"><option value="">Illimité</option><option value="1">Unique (reste enfoncé)</option></select></label><label><input type="checkbox" id="ebstart"> Enfoncé au départ (bistable)</label><span style="color:#8a99a4">+<b id="ebmore" style="color:#6fd49a">0</b> cible(s)</span><button type="button" id="ebmoreclr" title="Retirer les cibles supplémentaires">Vider</button></div>
@@ -225,10 +225,10 @@ canvas{position:fixed;inset:0;width:100vw;height:100dvh;display:block;border-rad
 <div class="stick"><div class="row"><select id="musel"></select><button id="munew" class="primary">+ Nouvelle</button><button id="mudup">⧉ Copier</button><button id="mudel" class="danger">Supprimer</button><button id="muclose" aria-label="Fermer">✕</button></div>
 <div class="row"><small>Bibliothèque :</small><button id="muexp">⤓ Sauvegarder (.json)</button><button id="muexp1">⤓ Ce morceau</button><button id="muimp">⤒ Charger (.json)</button><label style="color:#9fb0ba;font:12px system-ui"><input type="checkbox" id="murepl"> Remplacer toute la bibliothèque (sinon : ajouter)</label><input id="mufile" type="file" accept=".json,application/json" hidden></div><small id="mustatus"></small></div>
 <div id="mubody" style="display:grid;gap:10px">
-<div class="row"><label style="flex:2;min-width:150px"><span>Nom</span><input type="text" id="muname" maxlength="40"></label><label style="min-width:130px"><span>Tempo <b id="mubpmv"></b></span><input type="range" id="mubpm" min="50" max="200"></label><label><span>Longueur</span><select id="musteps"><option value="16">1 mesure</option><option value="32">2 mesures</option><option value="48">3 mesures</option><option value="64">4 mesures</option></select></label><label><span>Gamme</span><select id="muscale"></select></label><label><span>Note de base</span><select id="muroot"></select></label><label style="flex-direction:row;display:flex;gap:6px;align-items:center"><input type="checkbox" id="mulock"> Notes de la gamme seulement</label></div>
+<div class="row"><label style="flex:2;min-width:150px"><span>Nom</span><input type="text" id="muname" maxlength="40"></label><label style="min-width:130px"><span>Tempo <b id="mubpmv"></b></span><input type="range" id="mubpm" min="40" max="200"></label><label><span>Longueur</span><select id="musteps"><option value="16">1 mesure</option><option value="32">2 mesures</option><option value="48">3 mesures</option><option value="64">4 mesures</option><option value="96">6 mesures</option><option value="128">8 mesures</option><option value="192">12 mesures</option><option value="256">16 mesures</option><option value="384">24 mesures</option><option value="512">32 mesures</option></select></label><label><span>Gamme</span><select id="muscale"></select></label><label><span>Note de base</span><select id="muroot"></select></label><label style="flex-direction:row;display:flex;gap:6px;align-items:center"><input type="checkbox" id="mulock"> Notes de la gamme seulement</label></div>
 <div class="row"><label style="min-width:170px"><span>Réverbération de grotte <b id="murvv"></b></span><input type="range" id="murv" min="0" max="100"></label><label style="min-width:170px"><span>Écho <b id="mudlv"></b></span><input type="range" id="mudl" min="0" max="80"></label></div>
 <div class="row" id="muchs"></div>
-<div class="row" id="muchopts"><label id="muwl"><span>Instrument</span><select id="muw"></select></label><label style="min-width:110px"><span>Volume <b id="muvv"></b></span><input type="range" id="muv" min="0" max="100"></label><label style="flex-direction:row;display:flex;gap:6px;align-items:center"><input type="checkbox" id="mum"> Muet</label><label class="muenv" style="min-width:100px"><span>Attaque <b id="muav"></b></span><input type="range" id="mua" min="0" max="30"></label><label class="muenv" style="min-width:100px"><span>Relâche <b id="murr"></b></span><input type="range" id="mur" min="3" max="150"></label><label class="muenv" style="min-width:100px"><span>Filtre <b id="mufv"></b></span><input type="range" id="muf" min="0" max="100"></label><label id="muoct"><span>Fenêtre</span><span style="display:flex;gap:4px"><button id="muoctd">▼ octave</button><button id="muoctu">▲ octave</button></span></label><label><span>Longueur des notes</span><select id="mulen"><option value="1">1 pas</option><option value="2">2 pas</option><option value="4" selected>4 pas</option><option value="8">8 pas</option></select></label></div>
+<div class="row" id="muchopts"><label id="muwl"><span>Instrument</span><select id="muw"></select></label><label style="min-width:110px"><span>Volume <b id="muvv"></b></span><input type="range" id="muv" min="0" max="100"></label><label style="flex-direction:row;display:flex;gap:6px;align-items:center"><input type="checkbox" id="mum"> Muet</label><label class="muenv" style="min-width:100px"><span>Attaque <b id="muav"></b></span><input type="range" id="mua" min="0" max="300"></label><label class="muenv" style="min-width:100px"><span>Relâche <b id="murr"></b></span><input type="range" id="mur" min="3" max="600"></label><label class="muenv" style="min-width:100px"><span>Filtre <b id="mufv"></b></span><input type="range" id="muf" min="0" max="100"></label><label id="muoct"><span>Fenêtre</span><span style="display:flex;gap:4px"><button id="muoctd">▼ octave</button><button id="muoctu">▲ octave</button></span></label><label><span>Longueur des notes</span><select id="mulen"><option value="1">1 pas</option><option value="2">2 pas</option><option value="4" selected>4 pas</option><option value="8">8 pas</option><option value="16">16 pas</option><option value="32">32 pas</option><option value="64">64 pas</option></select></label></div>
 <div class="roll" id="muroll"><canvas id="mucv"></canvas></div>
 <div class="row"><button id="muplay" class="primary">▶ Écouter</button><button id="mustop">■ Stop</button><button id="muundo">↶ Annuler</button><button id="muhasard">🎲 Hasard (ce canal)</button><button id="muclr">Vider ce canal</button><small>Clic = poser une note (glisser = la rallonger) · clic sur une note ou clic droit = la retirer · clic sur le nom d’une note = l’écouter.</small></div>
 </div><div id="muempty" hidden><small>Aucune musique pour l’instant. Cliquez sur « + Nouvelle » : un morceau est généré, à vous de le modifier.</small></div>
@@ -403,6 +403,21 @@ const SFX0={
  casse:{L:[{w:'noise',d:.6,g:1.2,ft:'lowpass',fa:900,fb:900},{f0:60,f1:60,d:.5,g:.35}]},
  porte:{L:[{w:'noise',d:.7,g:3.2,ft:'lowpass',fa:220,fb:220},{f0:60,f1:60,d:.5,g:.35}]},
  eau:{L:[{w:'noise',at:.02,d:.5,g:.8,ft:'lowpass',fa:1600,fb:260},{f0:240,f1:90,d:.3,g:.12}],rv:.25,rs:.9},
+ amb_grillon:{L:[{w:'sine',f0:4300,f1:4450,d:.04,g:.1},{w:'sine',f0:4300,f1:4450,d:.04,g:.1,o:.075},{w:'sine',f0:4300,f1:4450,d:.04,g:.1,o:.15},{w:'sine',f0:4350,f1:4500,d:.04,g:.1,o:.4},{w:'sine',f0:4350,f1:4500,d:.04,g:.1,o:.475},{w:'sine',f0:4350,f1:4500,d:.04,g:.1,o:.55}],rv:.2,rs:1.2,hz:.1},
+ amb_criquet:{L:[{w:'sine',f0:2700,f1:2800,d:.03,g:.11},{w:'sine',f0:2700,f1:2800,d:.03,g:.11,o:.05},{w:'sine',f0:2700,f1:2800,d:.03,g:.11,o:.1},{w:'sine',f0:2700,f1:2800,d:.03,g:.11,o:.15},{w:'sine',f0:2700,f1:2800,d:.03,g:.11,o:.2},{w:'sine',f0:2650,f1:2750,d:.03,g:.11,o:.45},{w:'sine',f0:2650,f1:2750,d:.03,g:.11,o:.5},{w:'sine',f0:2650,f1:2750,d:.03,g:.11,o:.55}],rv:.25,rs:1.5,hz:.12},
+ amb_goutte:{L:[{w:'sine',f0:1900,f1:780,d:.09,g:.3},{w:'sine',f0:950,f1:420,d:.16,g:.12,o:.01}],rv:.7,rs:2.6,hz:.3},
+ amb_goutte_creuse:{L:[{w:'sine',f0:1100,f1:450,d:.14,g:.3},{w:'sine',f0:550,f1:260,d:.25,g:.12,o:.02}],rv:1.1,rs:3.8,hz:.25,v:.85},
+ amb_crapaud:{L:[{w:'square',f0:210,f1:150,d:.13,g:.13,ft:'lowpass',fa:700,fb:480,vr:28,vd:14},{w:'square',f0:200,f1:130,d:.17,g:.13,o:.17,ft:'lowpass',fa:650,fb:420,vr:26,vd:12}],rv:.35,rs:1.8,hz:.2},
+ amb_hibou:{L:[{w:'sine',f0:430,f1:400,d:.42,g:.2,at:.07},{w:'sine',f0:860,f1:800,d:.4,g:.035,at:.07},{w:'sine',f0:395,f1:335,d:.75,g:.2,o:.55,at:.09},{w:'sine',f0:790,f1:670,d:.7,g:.03,o:.55,at:.09}],rv:.85,rs:3.2,hz:.06},
+ amb_oiseau:{L:[{w:'sine',f0:3000,f1:4300,d:.07,g:.08},{w:'sine',f0:3200,f1:4400,d:.07,g:.08,o:.09},{w:'sine',f0:3400,f1:4600,d:.07,g:.08,o:.18},{w:'sine',f0:3600,f1:4800,d:.07,g:.08,o:.27},{w:'sine',f0:3300,f1:2700,d:.12,g:.07,o:.4}],rv:.45,rs:2,hz:.3},
+ amb_chauve:{L:[{w:'sine',f0:7200,f1:3000,d:.06,g:.06},{w:'sine',f0:6500,f1:2800,d:.06,g:.06,o:.14},{w:'sine',f0:7000,f1:2900,d:.06,g:.05,o:.3}],rv:.55,rs:2.2,hz:.2},
+ amb_insecte:{L:[{w:'sawtooth',f0:190,f1:270,d:1,g:.05,at:.3,ft:'lowpass',fa:900,fb:900,vr:62,vd:25}],rv:.25,rs:1.4,hz:.3},
+ amb_vent:{L:[{w:'noise',d:3.6,g:.16,at:1.3,ft:'lowpass',fa:260,fb:520,q:.7},{w:'noise',d:3,g:.06,o:.4,at:1,ft:'bandpass',fa:900,fb:500,q:1.4}],rv:.6,rs:3},
+ amb_ruisseau:{L:[{w:'noise',d:2.8,g:.1,at:.6,ft:'bandpass',fa:2600,fb:3200,q:1.1},{w:'noise',d:2.4,g:.07,o:.3,at:.5,ft:'highpass',fa:5000,fb:5000,q:.5}],rv:.3,rs:1.6},
+ amb_trottinement:{L:[{w:'noise',d:.03,g:.13,ft:'bandpass',fa:3200,fb:2200,q:1.5},{w:'noise',d:.03,g:.11,o:.07,ft:'bandpass',fa:3000,fb:2000,q:1.5},{w:'noise',d:.03,g:.12,o:.12,ft:'bandpass',fa:3300,fb:2300,q:1.5},{w:'noise',d:.03,g:.1,o:.2,ft:'bandpass',fa:2900,fb:2100,q:1.5},{w:'noise',d:.03,g:.12,o:.25,ft:'bandpass',fa:3100,fb:2200,q:1.5}],rv:.2,rs:1.2},
+ amb_souris:{L:[{w:'sine',f0:3600,f1:5200,d:.07,g:.09},{w:'sine',f0:3900,f1:5600,d:.06,g:.09,o:.11}],rv:.3,rs:1.5,hz:.25},
+ amb_craquement:{L:[{w:'noise',d:.05,g:.25,ft:'lowpass',fa:900,fb:300},{w:'noise',d:.04,g:.15,o:.09,ft:'lowpass',fa:700,fb:260}],rv:.8,rs:3,hz:.1},
+ amb_grondement:{L:[{w:'noise',d:3.5,g:.22,at:1.4,ft:'lowpass',fa:120,fb:80,q:.8},{w:'sine',f0:55,f1:48,d:3.4,g:.12,at:1.3}],rv:.9,rs:3.5},
  pilier:{L:[{f0:415,f1:415,d:.4,g:.08}]},
  tuile:{L:[{f0:300,f1:300,d:.3,g:.08}]},
  piston:{L:[{w:'triangle',f0:115,f1:68,d:.18,g:.32},{w:'noise',d:.14,g:.28,ft:'lowpass',fa:620,fb:210}]},
@@ -426,6 +441,21 @@ const ACTION_INFO={
  casse:['Mur creux brisé','Quand un mur friable explose.'],
  porte:['Porte qui s’ouvre','Ouverture d’une porte de pierre.'],
  eau:['Chute dans l’eau','Quand Écho tombe dans l’eau.'],
+ amb_grillon:['Grillon','Ambiance : petit chant d’insecte.'],
+ amb_criquet:['Criquet grave','Ambiance : stridulation plus grave.'],
+ amb_goutte:['Goutte d’eau','Ambiance : une goutte dans une grotte.'],
+ amb_goutte_creuse:['Goutte lointaine','Ambiance : goutte qui résonne au loin.'],
+ amb_crapaud:['Crapaud','Ambiance : coassement.'],
+ amb_hibou:['Hibou','Ambiance : ululement lointain.'],
+ amb_oiseau:['Oiseau','Ambiance : petit trille.'],
+ amb_chauve:['Chauve-souris (cri)','Ambiance : cri aigu de chauve-souris.'],
+ amb_insecte:['Insecte volant','Ambiance : bourdonnement qui passe.'],
+ amb_vent:['Souffle de vent','Ambiance : courant d’air.'],
+ amb_ruisseau:['Ruissellement','Ambiance : filet d’eau.'],
+ amb_trottinement:['Petits pas','Ambiance : une bestiole qui trottine.'],
+ amb_souris:['Couinement','Ambiance : petit cri de rongeur.'],
+ amb_craquement:['Craquement de roche','Ambiance : la roche travaille.'],
+ amb_grondement:['Grondement lointain','Ambiance : gronde sourde dans la montagne.'],
  pilier:['Pilier','Allumer ou éteindre un pilier d’énigme.'],
  tuile:['Tuile','Activer une tuile lumineuse.'],
  piston:['Piston','Déployer ou rétracter un piston mécanique.'],
@@ -459,15 +489,15 @@ const crash=(s=1,fc=600)=>{const act=fc<400?'porte':'casse';const sid=getActionS
 let NB=null,IR={};
 const noiseB=a=>NB||(NB=(()=>{const b=a.createBuffer(1,a.sampleRate,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b})());
 const impulse=(a,s)=>{const k=Math.round(s*4);return IR[k]||(IR[k]=(()=>{const n=Math.floor(a.sampleRate*k/4),b=a.createBuffer(2,n,a.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);let p=0;for(let i=0;i<n;i++){p=p*.7+(Math.random()*2-1)*.3;d[i]=p*2.5*Math.pow(1-i/n,3)}}return b})())};
-function sfx(n,s=1,pt=1){try{
+function sfx(n,s=1,pt=1,pan=0){try{
  if(!n)return;
  const d=getSoundDef(n);if(!d)return;
  const a=ctx();if(a.state=='suspended')a.resume();
- const G={...GD,...d},t=a.currentTime+.01,pf=pt*(1+(Math.random()-.5)*G.hz),o=a.createGain();
- o.gain.value=vol.g*s*G.v;o.connect(a.destination);
+ const G={...GD,...d},t=a.currentTime+.01,pf=pt*(1+(Math.random()-.5)*G.hz),o=a.createGain(),DST=(pan&&a.createStereoPanner)?a.createStereoPanner():a.destination;if(DST!==a.destination){DST.pan.value=Math.max(-1,Math.min(1,pan));DST.connect(a.destination)}
+ o.gain.value=vol.g*s*G.v;o.connect(DST);
  let tot=0;
- if(G.rv>0){const c=a.createConvolver(),w=a.createGain();c.buffer=impulse(a,G.rs);w.gain.value=G.rv;o.connect(c);c.connect(w);w.connect(a.destination);tot=Math.max(tot,G.rs)}
- if(G.dl>0){const e=a.createDelay(1),f=a.createGain(),w=a.createGain();e.delayTime.value=G.dt;f.gain.value=.4;w.gain.value=G.dl;o.connect(e);e.connect(f);f.connect(e);e.connect(w);w.connect(a.destination);tot=Math.max(tot,G.dt*7)}
+ if(G.rv>0){const c=a.createConvolver(),w=a.createGain();c.buffer=impulse(a,G.rs);w.gain.value=G.rv;o.connect(c);c.connect(w);w.connect(DST);tot=Math.max(tot,G.rs)}
+ if(G.dl>0){const e=a.createDelay(1),f=a.createGain(),w=a.createGain();e.delayTime.value=G.dt;f.gain.value=.4;w.gain.value=G.dl;o.connect(e);e.connect(f);f.connect(e);e.connect(w);w.connect(DST);tot=Math.max(tot,G.dt*7)}
  d.L.forEach(q=>{
   const l={...LD,...q},t0=t+l.o,t1=t0+Math.max(.02,l.d),gn=a.createGain(),pk=Math.max(.0001,l.g);
   if(l.at>0){gn.gain.setValueAtTime(.0001,t0);gn.gain.linearRampToValueAtTime(pk,t0+Math.min(l.at,l.d*.9))}else gn.gain.setValueAtTime(pk,t0);
@@ -515,14 +545,14 @@ function drawNoteSel(){if(!edit||ed.tool!=='N')return;const n=MSGS[ed.nSel];if(!
 const clampN=(v,a,b)=>Math.max(a,Math.min(b,v));
 const MSC={chrom:['Chromatique',[0,1,2,3,4,5,6,7,8,9,10,11]],maj:['Majeure',[0,2,4,5,7,9,11]],min:['Mineure',[0,2,3,5,7,8,10]],pmin:['Pentatonique mineure',[0,3,5,7,10]],pmaj:['Pentatonique majeure',[0,2,4,7,9]],blues:['Blues',[0,3,5,6,7,10]],dor:['Dorienne (mystérieuse)',[0,2,3,5,7,9,10]],phr:['Phrygienne (sombre)',[0,1,3,5,7,8,10]],hmin:['Mineure harmonique',[0,2,3,5,7,8,11]],whole:['Tons entiers (onirique)',[0,2,4,6,8,10]]};
 const MNAME=['Do','Do♯','Ré','Ré♯','Mi','Fa','Fa♯','Sol','Sol♯','La','La♯','Si'];
-const MWAVES={square:'Carrée (8 bits)',pulse:'Impulsion fine',sawtooth:'Dent de scie',triangle:'Triangle',sine:'Sinus (doux)'};
+const MWAVES={wind:'Souffle (bruit filtré)',square:'Carrée (8 bits)',pulse:'Impulsion fine',sawtooth:'Dent de scie',triangle:'Triangle',sine:'Sinus (doux)'};
 const MDRUMS=['Grosse caisse','Caisse claire','Charley','Tom'];
 let MTRACKS=EMB?{}:ld('echoMusic',{}),MUSDEF='',musCur=null,musKey='\0',MMG=null,PW25=null;
 vol.m=clampN(+ld('echoVm',.5),0,1);
 const mfreq=m=>440*Math.pow(2,(m-69)/12);
-const mkTrack=q=>{const t={id:q.id||('mu_'+Date.now().toString(36)+Math.random().toString(36).slice(2,4)),name:String(q.name||'Musique').slice(0,40),bpm:clampN(+q.bpm||96,50,220),steps:[16,32,48,64].includes(q.steps)?q.steps:32,scale:MSC[q.scale]?q.scale:'min',root:clampN(q.root==null?9:q.root|0,0,11),lock:q.lock!==false,rv:clampN(q.rv==null?.35:+q.rv,0,1),dl:clampN(+q.dl||0,0,.8),ch:[]};
+const mkTrack=q=>{const t={id:q.id||('mu_'+Date.now().toString(36)+Math.random().toString(36).slice(2,4)),name:String(q.name||'Musique').slice(0,40),bpm:clampN(+q.bpm||96,40,220),steps:[16,32,48,64,96,128,192,256,384,512].includes(q.steps)?q.steps:32,scale:MSC[q.scale]?q.scale:'min',root:clampN(q.root==null?9:q.root|0,0,11),lock:q.lock!==false,rv:clampN(q.rv==null?.35:+q.rv,0,1),dl:clampN(+q.dl||0,0,.8),ch:[]};
  const D=[['Mélodie','square',.35],['Harmonie','triangle',.3],['Basse','triangle',.45],['Percussions','drum',.5]];
- D.forEach((d,i)=>{const c=(q.ch&&q.ch[i])||{},w=i===3?'drum':(MWAVES[c.w]?c.w:d[1]);t.ch.push({n:d[0],w,v:clampN(c.v==null?d[2]:+c.v,0,1),m:c.m?1:0,a:clampN(c.a==null?.01:+c.a,0,.3),r:clampN(c.r==null?.25:+c.r,.03,1.5),f:clampN(+c.f||0,0,8000),notes:Array.isArray(c.notes)?c.notes.slice(0,700).map(a=>[a[0]|0,a[1]|0,Math.max(1,a[2]|0)]):[]})});
+ D.forEach((d,i)=>{const c=(q.ch&&q.ch[i])||{},w=i===3?'drum':(MWAVES[c.w]?c.w:d[1]);t.ch.push({n:d[0],w,v:clampN(c.v==null?d[2]:+c.v,0,1),m:c.m?1:0,a:clampN(c.a==null?.01:+c.a,0,3),r:clampN(c.r==null?.25:+c.r,.03,6),f:clampN(+c.f||0,0,8000),notes:Array.isArray(c.notes)?c.notes.slice(0,3000).map(a=>[a[0]|0,a[1]|0,Math.max(1,a[2]|0)]):[]})});
  return t};
 const musIndex=t=>t.ch.map(c=>{const m=new Map();c.notes.forEach(n=>{let l=m.get(n[0]);if(!l){l=[];m.set(n[0],l)}l.push(n)});return m});
 function musMaster(a){if(!MMG||MMG.context!==a){MMG=a.createGain();MMG.connect(a.destination)}MMG.gain.value=vol.m;return MMG}
@@ -532,12 +562,13 @@ function musDrum(a,dest,row,when,v){const pk=Math.max(.001,v*.45),env=(g,p,d)=>{
  else{const s=a.createBufferSource(),g=a.createGain(),f=a.createBiquadFilter();s.buffer=noiseB(a);s.loop=true;f.type=row===1?'bandpass':'highpass';f.frequency.value=row===1?1800:7000;f.Q.value=row===1?.9:.7;env(g,row===1?pk*.9:pk*.6,row===1?.14:.05);s.connect(f);f.connect(g);g.connect(dest);s.start(when,Math.random()*.4);s.stop(when+.2)}}
 function musNote(a,dest,c,n,when,bpm){
  if(c.w==='drum'){musDrum(a,dest,n[1],when,c.v);return}
- const dur=Math.max(.05,n[2]*60/bpm/4),A=Math.max(.003,c.a),R=Math.max(.03,c.r),end=when+dur,t1=when+Math.min(A,dur*.8),pk=Math.max(.001,c.v*.3),o=a.createOscillator(),g=a.createGain();
- if(c.w==='pulse')o.setPeriodicWave(pulseWave(a));else o.type=c.w;
- o.frequency.setValueAtTime(mfreq(n[1]),when);
+ const wind=c.w==='wind',dur=Math.max(.05,n[2]*60/bpm/4),A=Math.max(.003,c.a),R=Math.max(.03,c.r),end=when+dur,t1=when+Math.min(A,dur*.8),pk=Math.max(.001,c.v*.3)*(wind?3:1),g=a.createGain();
+ let o,src;
+ if(wind){o=a.createBufferSource();o.buffer=noiseB(a);o.loop=true;const bp=a.createBiquadFilter();bp.type='bandpass';bp.frequency.value=mfreq(n[1]);bp.Q.value=5;o.connect(bp);src=bp}
+ else{o=a.createOscillator();if(c.w==='pulse')o.setPeriodicWave(pulseWave(a));else o.type=c.w;o.frequency.setValueAtTime(mfreq(n[1]),when);src=o}
  g.gain.setValueAtTime(.0001,when);g.gain.linearRampToValueAtTime(pk,t1);g.gain.setValueAtTime(pk,Math.max(t1,end));g.gain.exponentialRampToValueAtTime(.0001,end+R);
- let out=o;if(c.f>0){const f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=c.f;f.Q.value=1.2;o.connect(f);out=f}
- out.connect(g);g.connect(dest);o.start(when);o.stop(end+R+.05)}
+ let out=src;if(c.f>0){const f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=c.f;f.Q.value=1.2;src.connect(f);out=f}
+ out.connect(g);g.connect(dest);if(wind)o.start(when,Math.random()*.4);else o.start(when);o.stop(end+R+.05)}
 function musSched(P,until){const a=P.a,t=P.t;let g=0;while(P.next<until&&g++<4096){const s=P.step%t.steps;t.ch.forEach((c,i)=>{if(c.m)return;const l=P.idx[i].get(s);if(l)l.forEach(n=>musNote(a,P.out,c,n,P.next,t.bpm))});P.next+=60/t.bpm/4;P.step++}}
 function musPlay(t,vmul,fade){const a=ctx();try{a.resume()}catch(_){}
  const P={t,a,tg:a.createGain(),out:a.createGain(),timer:0,step:0,on:1,next:a.currentTime+.1,t0:a.currentTime+.1,idx:musIndex(t)};
@@ -589,8 +620,13 @@ function loadGame(){let S;try{S=JSON.parse(localStorage.getItem(saveKey())||'nul
 function refreshSaveInfo(){const i=saveInfo(),el=document.getElementById('msaveinfo');if(!el)return;el.textContent=i?'Sauvegarde du '+new Date(i.t).toLocaleString('fr-FR')+' · objets : '+i.items+'/'+i.total:'Aucune sauvegarde pour ce monde.';document.getElementById('mload').disabled=!i;document.getElementById('mdelsave').disabled=!i;document.getElementById('mauto').checked=SAVE_AUTO}
 const scrOf=(x,y)=>[Math.floor(x/(SCR.w*T)),Math.floor(y/(SCR.h*T))];
 const inActive=(x,y)=>{const s=scrOf(x,y);return Math.abs(s[0]-pScr[0])<=1&&Math.abs(s[1]-pScr[1])<=1};
-function ambientTick(){const k=pScr[0]+','+pScr[1],S=SCREENS[k];if(k!==ambKey){ambKey=k;ambT=S&&S.amb?Math.round(40+Math.random()*80):0}
- if(S&&S.amb&&--ambT<=0){ambT=Math.round((S.iv||4)*60*(.6+Math.random()*.8));if(hasSoundDef(S.amb))sfx(S.amb,S.vol==null?.5:S.vol)}}
+function scrLayers(S){return S?(Array.isArray(S.al)?S.al:(S.amb?[{s:S.amb,iv:S.iv||4,v:S.vol==null?.5:S.vol}]:[])):[]}
+let ambTs=[];
+function ambientTick(){
+ const k=pScr[0]+','+pScr[1],S=SCREENS[k],L=scrLayers(S);
+ if(k!==ambKey){ambKey=k;ambTs=L.map(l=>Math.round(30+Math.random()*(l.iv||4)*60*.8))}
+ for(let i=0;i<L.length;i++){const l=L[i];if(ambTs[i]==null)ambTs[i]=60;
+  if(--ambTs[i]<=0){ambTs[i]=Math.round((l.iv||4)*60*(.5+Math.random()));if(hasSoundDef(l.s))sfx(l.s,(l.v==null?.5:l.v)*(.7+Math.random()*.6),1,(Math.random()*2-1)*.8)}}}
 function streamChunks(sx0,sy0,sx1,sy1){
  if(!edit){const sw=SCR.w*T,sh=SCR.h*T,ax0=Math.max(0,(pScr[0]-1)*sw),ay0=Math.max(0,(pScr[1]-1)*sh),ax1=Math.min(W*T,(pScr[0]+2)*sw),ay1=Math.min(H*T,(pScr[1]+2)*sh);
   let best=null,bd=1e18;for(let cy=Math.floor(ay0/CKP);cy<=Math.floor((ay1-1)/CKP);cy++)for(let cx=Math.floor(ax0/CKP);cx<=Math.floor((ax1-1)/CKP);cx++){if(CHK.has(cx+','+cy))continue;const d=(cx*CKP+CKP/2-p.x)**2+(cy*CKP+CKP/2-p.y)**2;if(d<bd){bd=d;best=[cx,cy]}}
@@ -601,7 +637,7 @@ function streamChunks(sx0,sy0,sx1,sy1){
 function drawScreens(){if(!edit||!(ed.tool==='Z'||ed.showScr))return;const sw=SCR.w*T,sh=SCR.h*T,lw=1.5/ed.zoom;x.save();x.lineWidth=lw;x.setLineDash([10/ed.zoom,8/ed.zoom]);x.strokeStyle='rgba(126,196,232,.55)';x.beginPath();
  for(let i=0;i*sw<=W*T;i++){x.moveTo(i*sw,0);x.lineTo(i*sw,H*T)}for(let j=0;j*sh<=H*T;j++){x.moveTo(0,j*sh);x.lineTo(W*T,j*sh)}x.stroke();x.setLineDash([]);
  if(ed.zSel){x.fillStyle='rgba(232,176,74,.13)';x.fillRect(ed.zSel[0]*sw,ed.zSel[1]*sh,sw,sh);x.strokeStyle='#e8b04a';x.lineWidth=2.5/ed.zoom;x.strokeRect(ed.zSel[0]*sw,ed.zSel[1]*sh,sw,sh)}
- if(ed.zoom>.12){x.fillStyle='rgba(207,216,220,.75)';x.font=Math.round(13/ed.zoom)+'px system-ui';x.textAlign='left';x.textBaseline='top';for(let j=0;j*sh<H*T;j++)for(let i=0;i*sw<W*T;i++){const S=SCREENS[i+','+j];x.fillText((S&&S.n?S.n+' ':'')+(S&&S.amb?'♪ ':'')+'('+i+','+j+')',i*sw+8/ed.zoom,j*sh+6/ed.zoom)}}
+ if(ed.zoom>.12){x.fillStyle='rgba(207,216,220,.75)';x.font=Math.round(13/ed.zoom)+'px system-ui';x.textAlign='left';x.textBaseline='top';for(let j=0;j*sh<H*T;j++)for(let i=0;i*sw<W*T;i++){const S=SCREENS[i+','+j];x.fillText((S&&S.n?S.n+' ':'')+(scrLayers(S).length?'♪ ':'')+'('+i+','+j+')',i*sw+8/ed.zoom,j*sh+6/ed.zoom)}}
  x.restore()}
 const KEYLOCK={dash:1,t:1,mp:1,ch:1,rs:1};
 const keyUnlocked=a=>a==='dash'?!!hasDash:a==='t'?!!hasSt:a==='mp'?!!hasMap:a==='ch'?!!hasChalk:a==='rs'?!!CP:true;
@@ -616,8 +652,8 @@ const saveCT=()=>{if(!EMB)sv('echoCreatures',CTYPES)};
 const usedCT=()=>Object.fromEntries([...new Set(MONS.map(q=>q.k))].filter(k=>CTYPES[k]).map(k=>[k,CTYPES[k]]));
 function tinfo(k){const Q=CTYPES[k];if(Q){const fly=Q.mv==='vol';return{n:Q.name,w:Q.cw?Math.max(3,Math.round(Q.cw/2)):Math.max(4,Math.round(Q.w*Q.sc*(Q.ride?.5:.45))),h:Q.ch?Math.max(2,Math.round(Q.ch/2)):Math.max(3,Math.round(Q.h*Q.sc*(Q.ride?.5:.45))),sp:(fly?1.9:.7)*(Q.sp||1),hear:Q.hear||(fly?300:260),fly,zone:Q.zone||0,Q}}const b=MK[k]||MK.beetle;return{n:b.n,w:b.w,h:b.h,sp:b.sp,hear:b.hear,fly:k==='bat',zone:0}}
 const monTypes=()=>[['beetle',MK.beetle.n],['bat',MK.bat.n],...Object.keys(CTYPES).map(k=>[k,CTYPES[k].name])];
-const mkMon=q=>{const k=(q.k in MK||CTYPES[q.k])?q.k:'beetle',b=tinfo(k),s0=q.s||1;return{id:q.id||('mo_'+Date.now()+'_'+Math.random().toString(36).slice(2,5)),k,b,T:b.Q||null,fly:b.fly,w:b.w,h:b.h,hx:q.x,hy:q.y,x:q.x,y:q.y,vx:0,vy:0,face:1,r0:q.r||0,r:q.r||b.hear,s0,s:s0,ng0:!!q.ng,ng:!!q.ng||!!(b.Q&&b.Q.ng),still:!!(b.Q&&b.Q.still&&!b.fly),hj:b.Q?b.Q.hj!==false:true,def:!!(b.Q&&b.Q.def&&!b.fly),h0:b.h,prox:b.Q?(b.Q.prox??(b.fly?46:0)):(b.fly?46:0),harm:!!(b.Q&&b.Q.harmless),fear:!!(b.Q&&b.Q.harmless&&b.Q.fear!==false),ride:!!(b.Q&&b.Q.ride),dx:0,dy:0,fx:0,fy:0,zone:q.z||(b.Q?b.Q.zone||0:0),z0:q.z||0,wm:'pause',pz:Math.random()*6.28,st:(b.Q&&b.Q.harmless)?'wander':(b.fly?'sleep':'patrol'),t:0,stun:0,cd:0,alert:0,ph:Math.random()*6,on:0,sc:0,fc:0,bt:0}};
-function placeMon(k,wx,wy){const b=tinfo(k);let y=wy;if(!b.fly){for(let n=0;n<80;n++){if(msolid(wx,y+b.h+1))break;y+=4}}return{k,x:Math.round(wx),y:Math.round(y),r:ed.mRad||0,s:ed.mSpd||1,ng:!!ed.mNg,z:ed.mZone||0}}
+const mkMon=q=>{const k=(q.k in MK||CTYPES[q.k])?q.k:'beetle',b=tinfo(k),s0=q.s||1;return{id:q.id||('mo_'+Date.now()+'_'+Math.random().toString(36).slice(2,5)),k,b,T:b.Q||null,fly:b.fly,rm:!!q.rm&&!!b.fly,rm0:!!q.rm,w:b.w,h:b.h,hx:q.x,hy:q.y,x:q.x,y:q.y,vx:0,vy:0,face:1,r0:q.r||0,r:q.r||b.hear,s0,s:s0,ng0:!!q.ng,ng:!!q.ng||!!(b.Q&&b.Q.ng),still:!!(b.Q&&b.Q.still&&!b.fly),hj:b.Q?b.Q.hj!==false:true,def:!!(b.Q&&b.Q.def&&!b.fly),h0:b.h,prox:b.Q?(b.Q.prox??(b.fly?46:0)):(b.fly?46:0),harm:!!(b.Q&&b.Q.harmless),fear:!!(b.Q&&b.Q.harmless&&b.Q.fear!==false),ride:!!(b.Q&&b.Q.ride),dx:0,dy:0,fx:0,fy:0,zone:q.z||(b.Q?b.Q.zone||0:0),z0:q.z||0,wm:'pause',pz:Math.random()*6.28,st:(b.Q&&b.Q.harmless)?'wander':(b.fly?(q.rm?'wander':'sleep'):'patrol'),t:0,stun:0,cd:0,alert:0,ph:Math.random()*6,on:0,sc:0,fc:0,bt:0}};
+function placeMon(k,wx,wy){const b=tinfo(k);let y=wy;if(!b.fly){for(let n=0;n<80;n++){if(msolid(wx,y+b.h+1))break;y+=4}}return{k,x:Math.round(wx),y:Math.round(y),r:ed.mRad||0,s:ed.mSpd||1,ng:!!ed.mNg,z:ed.mZone||0,rm:!!ed.mRm}}
 function mHit(m,nx,ny){for(const[a,b] of [[-1,-1],[1,-1],[-1,1],[1,1],[0,-1],[0,1],[-1,0],[1,0]])if(msolid(nx+a*(m.w-.01),ny+b*(m.h-.01)))return true;return !!hitPiston(nx-m.w,ny-m.h,m.w*2,m.h*2)}
 function msnd(act,m,s=1){const d=Math.hypot(p.x-m.x,p.y-m.y),v=Math.max(0,1-d/520)*s;if(v<=.04)return;if(m.T){const ev=({mon_aile:'mon_pas',mon_cri:'mon_alerte'})[act]||act,id=(m.T.snd||{})[ev];if(id==='-')return;if(id&&hasSoundDef(id)){sfx(id,v);return}}playAction(act,v)}
 // bruit émis à (nx,ny) : les créatures aveugles l'entendent à travers la roche
@@ -667,19 +703,21 @@ function steer(m,tx,ty,sp){
 }
 function batAI(m){
  const sp=m.b.sp*m.s;
+ if(m.rm&&m.st==='sleep'){m.st='wander';m.t=0}
  if(m.st==='sleep'){m.vx=m.vy=0;return}
+ if(m.st==='wander'){wanderFly(m);return}
  if(m.st==='fly'){
   if(Math.hypot(p.x-m.x,p.y-m.y)<150){m.tx=p.x;m.ty=p.y;m.t=Math.max(m.t,120)}
   if(--m.t<=0){m.st='back';m.bt=0}
   steer(m,m.tx,m.ty,sp)
  }else if(m.st==='back'){
   steer(m,m.hx,m.hy,sp*.7);m.bt++;
-  if(Math.hypot(m.hx-m.x,m.hy-m.y)<5||m.bt>700){m.x=m.hx;m.y=m.hy;m.st='sleep'}
+  if(Math.hypot(m.hx-m.x,m.hy-m.y)<5||m.bt>700){m.x=m.hx;m.y=m.hy;m.st=m.rm?'wander':'sleep'}
  }
 }
 function wanderFly(m){const sp=m.b.sp*m.s*.4;
  if(m.st==='flee'){const dx=m.x-m.fx,dy=m.y-m.fy,d=Math.hypot(dx,dy)||1;if(--m.t<=0){m.st='wander';m.t=0}else{steer(m,m.x+dx/d*80,m.y+dy/d*80,m.b.sp*m.s*1.5);return}}
- if(--m.t<=0||Math.hypot(m.tx-m.x,m.ty-m.y)<8){const R=m.zone>0?m.zone:90,bx=m.zone>0?m.hx:m.x,by=m.zone>0?m.hy:m.y,a=Math.random()*6.283,r=Math.sqrt(Math.random())*R;m.tx=bx+Math.cos(a)*r;m.ty=by+Math.sin(a)*r*.7;m.t=80+Math.random()*140|0}
+ if(--m.t<=0||Math.hypot(m.tx-m.x,m.ty-m.y)<8){const hm=m.zone>0||m.rm,R=m.zone>0?m.zone:(m.rm?120:90),bx=hm?m.hx:m.x,by=hm?m.hy:m.y,a=Math.random()*6.283,r=Math.sqrt(Math.random())*R;m.tx=bx+Math.cos(a)*r;m.ty=by+Math.sin(a)*r*.7;m.t=80+Math.random()*140|0}
  steer(m,m.tx,m.ty,sp)}
 function updMons(){for(const m of MONS){m.px0=m.x;m.py0=m.y}updMons0();for(const m of MONS){m.dx=m.x-m.px0;m.dy=m.y-m.py0}}
 function updMons0(){
@@ -1717,6 +1755,7 @@ function renderLib(){
    row.appendChild(b)});
   box.appendChild(row)})}
 function updTilePanels(){
+ if(ed.tool!=='Z'&&zAP)zaStop();
  const lo=document.getElementById('lay-opts');if(lo){const on=ed.tool==='F'||ed.tool==='A'||ed.tool==='Q';lo.classList.toggle('active',on);if(on){document.getElementById('laytitle').textContent=ed.tool==='F'?'Premier plan :':ed.tool==='A'?'Arrière-plan :':'Eau :';document.getElementById('laytxt').textContent=ed.tool==='F'?'le personnage passe derrière (il disparaît) — idéal pour un mur ou un passage caché.':ed.tool==='A'?'le personnage passe devant — décor de fond, visible dans les zones vides.':'le personnage qui y entre meurt et réapparaît à l’endroit d’où il est tombé (dernier sol sûr). Il se dessine par-dessus le terrain, sauf dans la roche.'}}
  const so=document.getElementById('sel-opts'),mo=document.getElementById('mot-opts');
  if(so){so.classList.toggle('active',ed.tool==='C');
@@ -1910,7 +1949,7 @@ function mechSnapshot(){
   gates:GT.filter(q=>q[2]>4&&gateAlive(q)).map(q=>[q[0],q[1],q[2]]),fist:[...FIST].filter(id=>GT.some(q=>q[2]===id&&gateAlive(q))),
   tileStyles:{...TILE_STYLES},layF:{...LAYF},layB:{...LAYB},layW:{...LAYW},lightScale:ed.lightScale||1,
   pillars:P.map(q=>({x:q.x,y:q.y??31*T,...(pLinked(q)?{id:ensurePid(q),targetType:q.targetType,target:q.target||null,tref:rf(q),once:!!q.once,startOn:!!q.startOn,more:mo(q)}:{})})),tiles:TL.map(q=>({x:q.x,y:q.y??30*T,s:q.s,c:q.c,lit:!!q.lit})),plates:PL.map(q=>({x:q.x,y:q.y??12*T,k:q.k})),
-  orbs:O.map(q=>({x:q.x,y:q.y,t:q.t})),checkpoints:CPS.map(q=>({x:q.x,y:q.y})),size:{w:W,h:H},notes:MSGS.length?MSGS.map(n=>({k:n.k,x:n.x,y:n.y,t:n.t,c:n.c,s:n.s,r:n.r,g:n.g,w:n.w,p:n.p})):undefined,music:musicSnap(),scr:{w:SCR.w,h:SCR.h},screens:Object.keys(SCREENS).length?SCREENS:undefined,keys:SHOWKEYS?undefined:false,keywall:KEYS.map(k=>({a:k.a,x:k.x,y:k.y,w:k.w,u:k.u})),monsters:MONS.map(q=>({id:q.id,k:q.k,x:Math.round(q.hx),y:Math.round(q.hy),r:q.r0||undefined,s:q.s0,ng:!!q.ng0,z:q.z0||undefined})),ctypes:usedCT(),pillarBox:{...PILLAR_BOX},steleBox:{...STELE_BOX},
+  orbs:O.map(q=>({x:q.x,y:q.y,t:q.t})),checkpoints:CPS.map(q=>({x:q.x,y:q.y})),size:{w:W,h:H},notes:MSGS.length?MSGS.map(n=>({k:n.k,x:n.x,y:n.y,t:n.t,c:n.c,s:n.s,r:n.r,g:n.g,w:n.w,p:n.p})):undefined,music:musicSnap(),scr:{w:SCR.w,h:SCR.h},screens:Object.keys(SCREENS).length?SCREENS:undefined,keys:SHOWKEYS?undefined:false,keywall:KEYS.map(k=>({a:k.a,x:k.x,y:k.y,w:k.w,u:k.u})),monsters:MONS.map(q=>({id:q.id,k:q.k,x:Math.round(q.hx),y:Math.round(q.hy),r:q.r0||undefined,s:q.s0,ng:!!q.ng0,z:q.z0||undefined,rm:q.rm0||undefined})),ctypes:usedCT(),pillarBox:{...PILLAR_BOX},steleBox:{...STELE_BOX},
   puzRuleMode:ed.puzRuleMode||'normal',puzShuffleCount:ed.puzShuffleCount||4};
 }
 function saveLv(){
@@ -3327,7 +3366,7 @@ if(EMB){WORLDS={emb:{name:EMB.name,data:EMB.level,sp:EMB.sp,mech:EMB.mech}};CUR_
 {const emk=document.getElementById('emkind'),emr=document.getElementById('emrad'),emrv=document.getElementById('emradv'),ems=document.getElementById('emspd'),emsv=document.getElementById('emspdv');
  emk.onchange=()=>{ed.mKind=emk.value;ed.mRad=null;emr.value=Math.min(520,tinfo(ed.mKind).hear);emrv.textContent=emr.value;ed.mZone=null;const zz=tinfo(ed.mKind).zone;document.getElementById('emzone').value=zz;document.getElementById('emzonev').textContent=zz?zz:'libre'};
  emr.oninput=()=>{ed.mRad=+emr.value;emrv.textContent=emr.value};
- ems.oninput=()=>{ed.mSpd=+ems.value/100;emsv.textContent=ems.value+'%'};document.getElementById('emng').onchange=e=>{ed.mNg=e.target.checked};document.getElementById('emzone').oninput=e=>{ed.mZone=+e.target.value;document.getElementById('emzonev').textContent=ed.mZone?ed.mZone:'libre'}}
+ ems.oninput=()=>{ed.mSpd=+ems.value/100;emsv.textContent=ems.value+'%'};document.getElementById('emng').onchange=e=>{ed.mNg=e.target.checked};document.getElementById('emrm').onchange=e=>{ed.mRm=e.target.checked};document.getElementById('emzone').oninput=e=>{ed.mZone=+e.target.value;document.getElementById('emzonev').textContent=ed.mZone?ed.mZone:'libre'}}
 
 // ===== Éditeur de créatures : sprites pixel art, comportement et sons =====
 const crEl=id=>document.getElementById(id),crOv=crEl('cre'),crpx=crEl('crpx'),crprev=crEl('crprev');
@@ -3349,7 +3388,7 @@ const crEnsure=Q=>{Q.fr.idle=Q.fr.idle&&Q.fr.idle.length?Q.fr.idle:['.'.repeat(Q
 function crNew(){const id='c_'+Date.now().toString(36)+Math.random().toString(36).slice(2,4);
  const Q={id,name:'Créature '+(Object.keys(CTYPES).length+1),mv:'sol',w:16,h:12,sc:2,pal:[...CR_PAL],fps:8,sp:1,hear:260,ng:false,still:false,snd:{},fr:{}};crStarter(Q);CTYPES[id]=Q;return Q}
 function crSave(struct){saveCT();if(struct){crRebuild()}clearTimeout(crSvT);crSvT=setTimeout(()=>{try{if(MONS.some(m=>m.k===crId))saveLv()}catch(_){}},500)}
-function crRebuild(){MONS=MONS.map(m=>mkMon({id:m.id,k:m.k,x:m.hx,y:m.hy,r:m.r0,s:m.s0,ng:m.ng0,z:m.z0}))}
+function crRebuild(){MONS=MONS.map(m=>mkMon({id:m.id,k:m.k,x:m.hx,y:m.hy,r:m.r0,s:m.s0,ng:m.ng0,z:m.z0,rm:m.rm0}))}
 function crFill(a,w,h,i,j,col){const t=a[j*w+i];if(t===col)return;const st=[[i,j]];while(st.length){const[x0,y0]=st.pop();if(x0<0||y0<0||x0>=w||y0>=h||a[y0*w+x0]!==t)continue;a[y0*w+x0]=col;st.push([x0+1,y0],[x0-1,y0],[x0,y0+1],[x0,y0-1])}}
 function crDrawPx(){const Q=crT();if(!Q)return;const w=Q.w,h=Q.h,cell=Math.max(4,Math.floor(Math.min(440,innerWidth*.86-30)/Math.max(w,h)));crpx.width=w*cell;crpx.height=h*cell;const c=crpx.getContext('2d');
  for(let j=0;j<h;j++)for(let i=0;i<w;i++){c.fillStyle=(i+j)&1?'#161c21':'#11161a';c.fillRect(i*cell,j*cell,cell,cell)}
@@ -3519,25 +3558,52 @@ document.getElementById('ewl').onchange=()=>saveLv();
 document.getElementById('efit').onclick=()=>{ed.zoom=minZoom();ed.vx=0;ed.vy=0;cam.x=0;cam.y=0};
 {const ks=document.getElementById('ekact');Object.keys(ACT).forEach(k=>ks.add(new Option(ACT[k],k)));ed.kAct='l';ed.kW=false;ed.kU=false}
 function updScrPanel(){const el=document.getElementById('scr-opts');if(!el)return;el.classList.toggle('active',ed.tool==='Z');if(ed.tool==='Z')syncScrPanel()}
-function syncScrPanel(){const z=ed.zSel,S=z&&SCREENS[z[0]+','+z[1]]||{},sel=document.getElementById('zamb');
+function syncScrPanel(){const z=ed.zSel,S=z&&SCREENS[z[0]+','+z[1]]||{};
  document.getElementById('zname').textContent=z?'('+z[0]+','+z[1]+')':'—';
- sel.innerHTML='';sel.add(new Option('(aucune)',''));crSndList().forEach(([id,n])=>sel.add(new Option(n,id)));sel.value=S.amb||'';
- document.getElementById('znm').value=S.n||'';document.getElementById('ziv').value=S.iv||4;document.getElementById('zivv').textContent=(S.iv||4)+' s';
- const v=Math.round((S.vol==null?.5:S.vol)*100);document.getElementById('zvol').value=v;document.getElementById('zvolv').textContent=v+'%';
+ document.getElementById('znm').value=S.n||'';renderZLayers();
  document.getElementById('zsw').value=SCR.w;document.getElementById('zsh').value=SCR.h;document.getElementById('zgrid').checked=!!ed.showScr;
- ['znm','zamb','ziv','zvol'].forEach(i=>document.getElementById(i).disabled=!z);
+ ['znm','zadd','zpre','zprea','zaplay'].forEach(i=>document.getElementById(i).disabled=!z);
  const fm=(sel,first,val)=>{sel.innerHTML='';first.forEach(([v,n])=>sel.add(new Option(n,v)));Object.values(MTRACKS).forEach(t=>sel.add(new Option(t.name,t.id)));sel.value=val;if(sel.value!==val)sel.value=first[0][0]};
  fm(document.getElementById('zmus'),[['','(par défaut du monde)'],['-','(silence)']],S.mus||'');
  const mv=Math.round((S.mv==null?1:S.mv)*100);document.getElementById('zmv').value=mv;document.getElementById('zmvv').textContent=mv+'%';
  fm(document.getElementById('zmdef'),[['','(aucune)']],MUSDEF==='-'?'':MUSDEF);
  ['zmus','zmv'].forEach(i=>document.getElementById(i).disabled=!z)}
-function scrSet(f){const z=ed.zSel;if(!z)return;const k=z[0]+','+z[1],S=SCREENS[k]||(SCREENS[k]={});f(S);if(!S.n&&!S.amb&&!S.mus)delete SCREENS[k];saveLv()}
+function scrSet(f){const z=ed.zSel;if(!z)return;const k=z[0]+','+z[1],S=SCREENS[k]||(SCREENS[k]={});f(S);if(!S.n&&!S.amb&&!(S.al&&S.al.length)&&!S.mus)delete SCREENS[k];saveLv()}
 function updKeyPanel(){const el=document.getElementById('keys-opts');if(!el)return;el.classList.toggle('active',ed.tool==='W');if(ed.tool==='W')syncKeyPanel()}
 function syncKeyPanel(){const k=KEYS[ed.kSel],a=k?k.a:ed.kAct,e=document.getElementById('eku');document.getElementById('ekact').value=a;document.getElementById('ekw').checked=k?k.w>26:!!ed.kW;e.checked=k?!!k.u:!!ed.kU;e.disabled=!KEYLOCK[a];document.getElementById('ekdel').disabled=!k}
 document.getElementById('znm').oninput=e=>scrSet(S=>{S.n=e.target.value});
-document.getElementById('zamb').onchange=e=>scrSet(S=>{S.amb=e.target.value||undefined;if(S.amb&&hasSoundDef(S.amb))sfx(S.amb,S.vol==null?.5:S.vol)});
-document.getElementById('ziv').oninput=e=>{document.getElementById('zivv').textContent=e.target.value+' s';scrSet(S=>{S.iv=+e.target.value})};
-document.getElementById('zvol').oninput=e=>{document.getElementById('zvolv').textContent=e.target.value+'%';scrSet(S=>{S.vol=+e.target.value/100})};
+const ZPRE={
+ 'Grotte humide':[['amb_goutte',3.5,.45],['amb_goutte_creuse',6,.35],['amb_vent',7,.4],['amb_chauve',9,.25],['amb_trottinement',14,.25]],
+ 'Nuit vivante':[['amb_grillon',2.2,.35],['amb_criquet',3,.28],['amb_crapaud',6,.35],['amb_hibou',14,.3],['amb_insecte',5,.22],['amb_oiseau',11,.25]],
+ 'Souterrain mystérieux':[['amb_craquement',9,.3],['amb_grondement',20,.35],['amb_goutte_creuse',4,.4],['amb_souris',16,.2],['amb_vent',9,.35]],
+ 'Ruisseau en sous-bois':[['amb_ruisseau',3.5,.4],['amb_goutte',5,.3],['amb_grillon',4,.25],['amb_crapaud',9,.28],['amb_oiseau',12,.22]],
+ 'Forêt calme':[['amb_oiseau',5,.35],['amb_insecte',4,.25],['amb_vent',8,.3],['amb_grillon',6,.2]]};
+function zLayers(){const z=ed.zSel;if(!z)return[];return scrLayers(SCREENS[z[0]+','+z[1]])}
+function zSetLayers(fn){scrSet(S=>{const a=scrLayers(S).map(l=>({...l}));if(S.amb){delete S.amb;delete S.iv;delete S.vol}fn(a);S.al=a.length?a:undefined})}
+function renderZLayers(){
+ const box=document.getElementById('zlayers');if(!box)return;box.innerHTML='';
+ const z=ed.zSel,L=zLayers(),st='background:#12171b;color:#dfe8ec;border:1px solid #2c353d;border-radius:8px;padding:5px';
+ L.forEach((l,i)=>{
+  const row=document.createElement('div');row.style.cssText='display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:6px;border:1px solid #2c353d;border-radius:8px;width:100%;box-sizing:border-box';
+  const sel=document.createElement('select');sel.style.cssText=st+';max-width:100%;min-width:0;flex:1 1 140px';
+  crSndList().forEach(([id,n])=>sel.add(new Option(n,id)));sel.value=l.s;if(sel.value!==l.s){sel.add(new Option(l.s,l.s));sel.value=l.s}
+  sel.onchange=()=>{zSetLayers(a=>{a[i].s=sel.value});const l2=zLayers()[i];if(l2&&hasSoundDef(l2.s))sfx(l2.s,l2.v==null?.5:l2.v)};
+  const mk=(txt,min,max,val,suf,key,div)=>{const lb=document.createElement('label');lb.style.cssText='display:flex;align-items:center;gap:6px';lb.append(txt+' ');const r=document.createElement('input');r.type='range';r.min=min;r.max=max;r.value=val;r.style.cssText='width:80px;flex:1 1 60px';const b=document.createElement('b');b.style.color='#7ec4e8';b.textContent=(div?Math.round(val):val)+suf;r.oninput=()=>{b.textContent=r.value+suf;zSetLayers(a=>{a[i][key]=div?+r.value/100:+r.value})};lb.append(r,b);return lb};
+  const del=document.createElement('button');del.type='button';del.textContent='✕';del.title='Retirer ce son';del.onclick=()=>{zSetLayers(a=>{a.splice(i,1)});renderZLayers()};
+  row.append(sel,mk('Toutes les',1,30,l.iv||4,' s','iv',false),mk('Volume',0,100,Math.round((l.v==null?.5:l.v)*100),'%','v',true),del);box.appendChild(row)});
+ if(!L.length){const e=document.createElement('small');e.style.color='#8a99a4';e.textContent=z?'Aucun son d’ambiance sur cet écran.':'Choisis un écran sur la carte.';box.appendChild(e)}
+ const add=document.getElementById('zadd');if(add)add.disabled=!z||L.length>=8}
+let zAP=null;
+function zaStop(){if(zAP){clearInterval(zAP.t);zAP=null}const b=document.getElementById('zaplay');if(b)b.textContent='▶ Écouter l’ambiance'}
+function zaStart(){
+ zaStop();const L0=zLayers();if(!L0.length)return;
+ const ts=L0.map(l=>Math.round(10+Math.random()*(l.iv||4)*60*.4));
+ zAP={t:setInterval(()=>{if(!edit){zaStop();return}const L=zLayers();for(let i=0;i<L.length;i++){if(ts[i]==null)ts[i]=30;if(--ts[i]<=0){const l=L[i];ts[i]=Math.round((l.iv||4)*60*(.5+Math.random()));if(hasSoundDef(l.s))sfx(l.s,(l.v==null?.5:l.v)*(.7+Math.random()*.6),1,(Math.random()*2-1)*.8)}}},1000/60)};
+ document.getElementById('zaplay').textContent='■ Arrêter'}
+{const zp=document.getElementById('zpre');Object.keys(ZPRE).forEach(k=>zp.add(new Option(k,k)));
+ document.getElementById('zadd').onclick=()=>{zSetLayers(a=>{if(a.length<8)a.push({s:'amb_goutte',iv:4,v:.5})});renderZLayers()};
+ document.getElementById('zprea').onclick=()=>{const k=zp.value;if(!k||!ZPRE[k])return;zSetLayers(a=>{a.length=0;ZPRE[k].forEach(([sd,iv,v])=>a.push({s:sd,iv,v}))});renderZLayers();setEdMsg('Préréglage « '+k+' » appliqué à cet écran')};
+ document.getElementById('zaplay').onclick=()=>{if(zAP)zaStop();else zaStart()}}
 document.getElementById('zgrid').onchange=e=>{ed.showScr=e.target.checked};
 document.getElementById('zsap').onclick=()=>{SCR={w:Math.max(8,Math.min(128,+document.getElementById('zsw').value|0)),h:Math.max(6,Math.min(96,+document.getElementById('zsh').value|0))};ed.zSel=null;saveLv();syncScrPanel();setEdMsg('Écrans de '+SCR.w+' × '+SCR.h+' tuiles. Les réglages par écran sont conservés par numéro.')};
 document.getElementById('ekact').onchange=e=>{const a=e.target.value,k=KEYS[ed.kSel];if(k){k.a=a;k.u=KEYLOCK[a]?1:0;k.w=KEYLOCK[a]?40:26;saveLv()}else{ed.kAct=a;ed.kU=!!KEYLOCK[a];ed.kW=!!KEYLOCK[a]}syncKeyPanel()};
